@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏攻略助手智能体</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn.active {
+            background: #ffd700;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .result-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .result-content {
+            line-height: 1.8;
+            color: #333;
+            white-space: pre-wrap;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60% { content: '...'; }
+            80%, 100% { content: ''; }
+        }
+
+        .error {
+            color: #dc3545;
+            padding: 15px;
+            background: #f8d7da;
+            border-radius: 6px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===== 统一导航栏 ===== */
+        .global-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .global-nav .nav-home {
+            color: rgba(255,255,255,0.95);
+            text-decoration: none;
+            font-size: 0.9em;
+            padding: 6px 14px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+        .global-nav .nav-home:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .global-nav .nav-title {
+            font-weight: bold;
+            font-size: 1.05em;
+            color: #fff;
+        }
+        .global-nav .nav-switch select {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 0.85em;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .global-nav .nav-switch select option {
+            background: #4a3b78;
+            color: #fff;
+        }
+        @media (max-width: 600px) {
+            .global-nav { flex-wrap: wrap; gap: 8px; justify-content: center; }
+            .global-nav .nav-title { font-size: 0.95em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 统一导航栏 -->
+        <nav class="global-nav">
+            <a href="index.html" class="nav-home">🏠 首页</a>
+            <span class="nav-title">通用游戏助手</span>
+            <div class="nav-switch">
+                <select onchange="if(this.value) location.href=this.value">
+                    <option value="">切换游戏</option>
+                    <option value="yanyun-assistant.html">燕云十六声</option>
+                    <option value="azur-lane-assistant.html">碧蓝航线</option>
+                    <option value="game-assistant.html" selected>通用助手</option>
+                </select>
+            </div>
+        </nav>
+
+        <header>
+            <h1>🎮 游戏攻略助手智能体</h1>
+            <p>AI驱动的全方位游戏辅助工具</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('guide')">📚 攻略问答</button>
+            <button class="tab-btn" onclick="switchTab('equipment')">⚔️ 装备推荐</button>
+            <button class="tab-btn" onclick="switchTab('build')">🎯 角色Build</button>
+            <button class="tab-btn" onclick="switchTab('dungeon')">🏰 副本攻略</button>
+            <button class="tab-btn" onclick="switchTab('beginner')">🌟 新手引导</button>
+            <button class="tab-btn" onclick="switchTab('dialogue')">💬 NPC对话</button>
+        </div>
+
+        <!-- 攻略问答 -->
+        <div id="guide" class="tab-content active">
+            <h2 style="margin-bottom: 20px; color: #667eea;">游戏攻略问答</h2>
+            <form onsubmit="submitGuide(event)">
+                <div class="form-group">
+                    <label>游戏名称</label>
+                    <input type="text" id="guide-game" placeholder="例如：原神、魔兽世界、最终幻想14" required>
+                </div>
+                <div class="form-group">
+                    <label>你的问题</label>
+                    <textarea id="guide-question" placeholder="描述你想了解的游戏内容..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">获取攻略</button>
+            </form>
+            <div id="guide-result" class="result-container"></div>
+        </div>
+
+        <!-- 装备推荐 -->
+        <div id="equipment" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #667eea;">装备推荐系统</h2>
+            <form onsubmit="submitEquipment(event)">
+                <div class="form-group">
+                    <label>游戏名称</label>
+                    <input type="text" id="equip-game" placeholder="例如：暗黑破坏神4" required>
+                </div>
+                <div class="form-group">
+                    <label>职业/角色</label>
+                    <input type="text" id="equip-profession" placeholder="例如：野蛮人、法师" required>
+                </div>
+                <div class="form-group">
+                    <label>等级/阶段</label>
+                    <input type="text" id="equip-level" placeholder="例如：60级、后期">
+                </div>
+                <div class="form-group">
+                    <label>预算/稀有度</label>
+                    <input type="text" id="equip-budget" placeholder="例如：平民、传说品质">
+                </div>
+                <div class="form-group">
+                    <label>特殊需求</label>
+                    <textarea id="equip-needs" placeholder="例如：PVP向、高暴击、续航能力强"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">获取装备推荐</button>
+            </form>
+            <div id="equip-result" class="result-container"></div>
+        </div>
+
+        <!-- 角色Build -->
+        <div id="build" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #667eea;">角色Build构建</h2>
+            <form onsubmit="submitBuild(event)">
+                <div class="form-group">
+                    <label>游戏名称</label>
+                    <input type="text" id="build-game" placeholder="例如：流放之路" required>
+                </div>
+                <div class="form-group">
+                    <label>职业/流派</label>
+                    <input type="text" id="build-profession" placeholder="例如：元素使、死灵法师" required>
+                </div>
+                <div class="form-group">
+                    <label>玩法定位</label>
+                    <select id="build-playstyle">
+                        <option value="PVE">PVE（刷图/副本）</option>
+                        <option value="PVP">PVP（竞技场）</option>
+                        <option value="GUILD_WAR">公会战</option>
+                        <option value="RAID">团队副本</option>
+                        <option value="STORY">剧情模式</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>难度偏好</label>
+                    <select id="build-difficulty">
+                        <option value="EASY">简单 - 轻松上手</option>
+                        <option value="NORMAL" selected>普通 - 平衡体验</option>
+                        <option value="HARD">困难 - 挑战自我</option>
+                        <option value="EXPERT">专家 - 极限操作</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">生成Build方案</button>
+            </form>
+            <div id="build-result" class="result-container"></div>
+        </div>
+
+        <!-- 副本攻略 -->
+        <div id="dungeon" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #667eea;">副本详细攻略</h2>
+            <form onsubmit="submitDungeon(event)">
+                <div class="form-group">
+                    <label>游戏名称</label>
+                    <input type="text" id="dungeon-game" placeholder="例如：魔兽世界" required>
+                </div>
+                <div class="form-group">
+                    <label>副本名称</label>
+                    <input type="text" id="dungeon-name" placeholder="例如：熔火之心" required>
+                </div>
+                <div class="form-group">
+                    <label>队伍配置</label>
+                    <input type="text" id="dungeon-team" placeholder="例如：2坦克3治疗5输出">
+                </div>
+                <div class="form-group">
+                    <label>难度等级</label>
+                    <select id="dungeon-difficulty">
+                        <option value="EASY">简单模式</option>
+                        <option value="NORMAL" selected>普通模式</option>
+                        <option value="HARD">困难模式</option>
+                        <option value="NIGHTMARE">噩梦模式</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">获取副本攻略</button>
+            </form>
+            <div id="dungeon-result" class="result-container"></div>
+        </div>
+
+        <!-- 新手引导 -->
+        <div id="beginner" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #667eea;">新手入门指南</h2>
+            <form onsubmit="submitBeginner(event)">
+                <div class="form-group">
+                    <label>游戏名称</label>
+                    <input type="text" id="beginner-game" placeholder="例如：原神" required>
+                </div>
+                <div class="form-group">
+                    <label>玩家背景</label>
+                    <select id="beginner-background">
+                        <option value="完全新手">完全新手 - 第一次接触此类游戏</option>
+                        <option value="有其他游戏经验">有其他游戏经验 - 玩过类似游戏</option>
+                        <option value="回归玩家">回归玩家 - 曾经玩过但很久没玩</option>
+                        <option value="资深玩家">资深玩家 - 想深入了解</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>关注重点</label>
+                    <textarea id="beginner-focus" placeholder="例如：快速升级、资源获取、战斗技巧"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">获取新手指南</button>
+            </form>
+            <div id="beginner-result" class="result-container"></div>
+        </div>
+
+        <!-- NPC对话生成 -->
+        <div id="dialogue" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #667eea;">NPC对话生成器</h2>
+            <form onsubmit="submitDialogue(event)">
+                <div class="form-group">
+                    <label>场景类型</label>
+                    <select id="dialogue-scenario">
+                        <option value="CASUAL_CHAT">闲聊场景</option>
+                        <option value="TASK_QUEST">任务发布</option>
+                        <option value="SHOP_TRADE">商店交易</option>
+                        <option value="STORY_PLOT">剧情对话</option>
+                        <option value="COMBAT_GUIDE">战斗指导</option>
+                        <option value="WORLD_LORE">世界观介绍</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>对话风格</label>
+                    <select id="dialogue-style">
+                        <option value="FRIENDLY">友好热情</option>
+                        <option value="FORMAL">正式严肃</option>
+                        <option value="MYSTERIOUS">神秘莫测</option>
+                        <option value="HUMOROUS">幽默风趣</option>
+                        <option value="SERIOUS">严肃认真</option>
+                        <option value="ARROGANT">傲慢自大</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>玩家输入</label>
+                    <textarea id="dialogue-input" placeholder="玩家说的话或行为..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">生成NPC对话</button>
+            </form>
+            <div id="dialogue-result" class="result-container"></div>
+        </div>
+
+        <!-- 功能介绍 -->
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <div class="feature-title">智能攻略</div>
+                <div class="feature-desc">基于AI的游戏攻略问答，覆盖任务、玩法、系统等各个方面</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚔️</div>
+                <div class="feature-title">装备推荐</div>
+                <div class="feature-desc">根据你的职业、等级和需求，推荐最优装备搭配方案</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Build构建</div>
+                <div class="feature-desc">专业的角色培养方案，包含技能、属性、天赋全方位建议</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏰</div>
+                <div class="feature-title">副本攻略</div>
+                <div class="feature-desc">详细的副本打法指南，Boss机制解析和团队配合建议</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8090/game-assistant';
+
+        function switchTab(tabName) {
+            // 隐藏所有内容
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 移除所有按钮的active状态
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 显示选中的内容
+            document.getElementById(tabName).classList.add('active');
+            
+            // 激活对应的按钮
+            event.target.classList.add('active');
+        }
+
+        async function submitGuide(e) {
+            e.preventDefault();
+            const game = document.getElementById('guide-game').value;
+            const question = document.getElementById('guide-question').value;
+            
+            showLoading('guide-result');
+            
+            try {
+                const response = await fetch(`${API_BASE}/guide?game=${encodeURIComponent(game)}&question=${encodeURIComponent(question)}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult('guide-result', '攻略答案', data.data.content);
+                } else {
+                    showError('guide-result', data.error);
+                }
+            } catch (error) {
+                showError('guide-result', '请求失败：' + error.message);
+            }
+        }
+
+        async function submitEquipment(e) {
+            e.preventDefault();
+            const requestData = {
+                gameName: document.getElementById('equip-game').value,
+                profession: document.getElementById('equip-profession').value,
+                level: document.getElementById('equip-level').value,
+                budget: document.getElementById('equip-budget').value,
+                specialNeeds: document.getElementById('equip-needs').value
+            };
+            
+            showLoading('equip-result');
+            
+            try {
+                const response = await fetch(`${API_BASE}/equipment`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestData)
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult('equip-result', '装备推荐方案', data.data.content);
+                } else {
+                    showError('equip-result', data.error);
+                }
+            } catch (error) {
+                showError('equip-result', '请求失败：' + error.message);
+            }
+        }
+
+        async function submitBuild(e) {
+            e.preventDefault();
+            const requestData = {
+                gameName: document.getElementById('build-game').value,
+                profession: document.getElementById('build-profession').value,
+                playstyle: document.getElementById('build-playstyle').value,
+                difficulty: document.getElementById('build-difficulty').value
+            };
+            
+            showLoading('build-result');
+            
+            try {
+                const response = await fetch(`${API_BASE}/build`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestData)
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult('build-result', '角色Build方案', data.data.content);
+                } else {
+                    showError('build-result', data.error);
+                }
+            } catch (error) {
+                showError('build-result', '请求失败：' + error.message);
+            }
+        }
+
+        async function submitDungeon(e) {
+            e.preventDefault();
+            const requestData = {
+                gameName: document.getElementById('dungeon-game').value,
+                dungeonName: document.getElementById('dungeon-name').value,
+                teamComp: document.getElementById('dungeon-team').value,
+                difficulty: document.getElementById('dungeon-difficulty').value
+            };
+            
+            showLoading('dungeon-result');
+            
+            try {
+                const response = await fetch(`${API_BASE}/dungeon`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestData)
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult('dungeon-result', '副本详细攻略', data.data.content);
+                } else {
+                    showError('dungeon-result', data.error);
+                }
+            } catch (error) {
+                showError('dungeon-result', '请求失败：' + error.message);
+            }
+        }
+
+        async function submitBeginner(e) {
+            e.preventDefault();
+            const requestData = {
+                gameName: document.getElementById('beginner-game').value,
+                playerBackground: document.getElementById('beginner-background').value,
+                focusArea: document.getElementById('beginner-focus').value
+            };
+            
+            showLoading('beginner-result');
+            
+            try {
+                const response = await fetch(`${API_BASE}/beginner`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestData)
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult('beginner-result', '新手入门指南', data.data.content);
+                } else {
+                    showError('beginner-result', data.error);
+                }
+            } catch (error) {
+                showError('beginner-result', '请求失败：' + error.message);
+            }
+        }
+
+        async function submitDialogue(e) {
+            e.preventDefault();
+            const scenario = document.getElementById('dialogue-scenario').value;
+            const style = document.getElementById('dialogue-style').value;
+            const input = document.getElementById('dialogue-input').value || '你好';
+            
+            showLoading('dialogue-result');
+            
+            try {
+                const response = await fetch(
+                    `${API_BASE}/dialogue?scenario=${scenario}&style=${style}&input=${encodeURIComponent(input)}`
+                );
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult('dialogue-result', 'NPC对话', data.data.content);
+                } else {
+                    showError('dialogue-result', data.error);
+                }
+            } catch (error) {
+                showError('dialogue-result', '请求失败：' + error.message);
+            }
+        }
+
+        function showLoading(containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '<div class="loading">AI正在思考中</div>';
+            container.classList.add('show');
+        }
+
+        function showResult(containerId, title, content) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `
+                <div class="result-title">${title}</div>
+                <div class="result-content">${content}</div>
+            `;
+            container.classList.add('show');
+        }
+
+        function showError(containerId, message) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="error">❌ ${message}</div>`;
+            container.classList.add('show');
+        }
+    </script>
+</body>
+</html>

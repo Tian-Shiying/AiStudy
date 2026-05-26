@@ -1,0 +1,460 @@
+[ {
+  "name" : "双联装127mm高平两用炮Mk12",
+  "type" : "MAIN_GUN_DD",
+  "applicableShipTypes" : [ "驱逐", "轻巡" ],
+  "mainStats" : "炮击+15，装填+10",
+  "obtainMethod" : "科技箱/主线",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%8F%8C%E8%81%94%E8%A3%85127mm%E9%AB%98%E5%B9%B3%E4%B8%A4%E7%94%A8%E7%82%AEMk12"
+}, {
+  "name" : "76mm火炮",
+  "type" : "MAIN_GUN_DD",
+  "applicableShipTypes" : [ "驱逐" ],
+  "mainStats" : "极快射速",
+  "obtainMethod" : "科技箱",
+  "tier" : "T3",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/76mm%E7%81%AB%E7%82%AE"
+}, {
+  "name" : "B-13 双联装130mm主炮",
+  "type" : "MAIN_GUN_DD",
+  "applicableShipTypes" : [ "驱逐" ],
+  "mainStats" : "炮击+20",
+  "obtainMethod" : "北联活动",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/B-13+%E5%8F%8C%E8%81%94%E8%A3%85130mm%E4%B8%BB%E7%82%AE"
+}, {
+  "name" : "三联装152mm主炮(MK17)",
+  "type" : "MAIN_GUN_CL",
+  "applicableShipTypes" : [ "轻巡" ],
+  "mainStats" : "炮击+25",
+  "obtainMethod" : "科技箱/主线",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E4%B8%89%E8%81%94%E8%A3%85152mm%E4%B8%BB%E7%82%AE%28MK17%29"
+}, {
+  "name" : "试作型三联装152mm高平两用炮Mk17",
+  "type" : "MAIN_GUN_CL",
+  "applicableShipTypes" : [ "轻巡" ],
+  "mainStats" : "炮击+30，防空+15",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E8%AF%95%E4%BD%9C%E5%9E%8B%E4%B8%89%E8%81%94%E8%A3%85152mm%E9%AB%98%E5%B9%B3%E4%B8%A4%E7%94%A8%E7%82%AEMk17"
+}, {
+  "name" : "双联装TbtsKC36式150mm主炮",
+  "type" : "MAIN_GUN_CL",
+  "applicableShipTypes" : [ "轻巡" ],
+  "mainStats" : "炮击+22",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%8F%8C%E8%81%94%E8%A3%85TbtsKC36%E5%BC%8F150mm%E4%B8%BB%E7%82%AE"
+}, {
+  "name" : "SKC28 150mm三连装炮",
+  "type" : "MAIN_GUN_CL",
+  "applicableShipTypes" : [ "轻巡" ],
+  "mainStats" : "炮击+24",
+  "obtainMethod" : "铁血活动",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/SKC28+150mm%E4%B8%89%E8%BF%9E%E8%A3%85%E7%82%AE"
+}, {
+  "name" : "试作型三联装203mmSKC主炮",
+  "type" : "MAIN_GUN_CA",
+  "applicableShipTypes" : [ "重巡", "超巡" ],
+  "mainStats" : "炮击+35",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E8%AF%95%E4%BD%9C%E5%9E%8B%E4%B8%89%E8%81%94%E8%A3%85203mmSKC%E4%B8%BB%E7%82%AE"
+}, {
+  "name" : "双联装203mmSKC主炮",
+  "type" : "MAIN_GUN_CA",
+  "applicableShipTypes" : [ "重巡" ],
+  "mainStats" : "炮击+30",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%8F%8C%E8%81%94%E8%A3%85203mmSKC%E4%B8%BB%E7%82%AE"
+}, {
+  "name" : "三联装203mm主炮改进型",
+  "type" : "MAIN_GUN_CA",
+  "applicableShipTypes" : [ "重巡" ],
+  "mainStats" : "炮击+28",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E4%B8%89%E8%81%94%E8%A3%85203mm%E4%B8%BB%E7%82%AE%E6%94%B9%E8%BF%9B%E5%9E%8B"
+}, {
+  "name" : "试作型三联装234mm主炮",
+  "type" : "MAIN_GUN_CA",
+  "applicableShipTypes" : [ "重巡" ],
+  "mainStats" : "炮击+38",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E8%AF%95%E4%BD%9C%E5%9E%8B%E4%B8%89%E8%81%94%E8%A3%85234mm%E4%B8%BB%E7%82%AE"
+}, {
+  "name" : "试作型三联装406mm/50主炮",
+  "type" : "MAIN_GUN_BB",
+  "applicableShipTypes" : [ "战列", "战巡", "超巡" ],
+  "mainStats" : "炮击+50",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E8%AF%95%E4%BD%9C%E5%9E%8B%E4%B8%89%E8%81%94%E8%A3%85406mm%2F50%E4%B8%BB%E7%82%AE"
+}, {
+  "name" : "三联装406mm主炮Mk6",
+  "type" : "MAIN_GUN_BB",
+  "applicableShipTypes" : [ "战列", "战巡" ],
+  "mainStats" : "炮击+45",
+  "obtainMethod" : "科技箱/主线",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E4%B8%89%E8%81%94%E8%A3%85406mm%E4%B8%BB%E7%82%AEMk6"
+}, {
+  "name" : "双联装457mm主炮MkA",
+  "type" : "MAIN_GUN_BB",
+  "applicableShipTypes" : [ "战列", "战巡" ],
+  "mainStats" : "炮击+55",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%8F%8C%E8%81%94%E8%A3%85457mm%E4%B8%BB%E7%82%AEMkA"
+}, {
+  "name" : "试作型双联装457mm主炮MkA",
+  "type" : "MAIN_GUN_BB",
+  "applicableShipTypes" : [ "战列", "战巡" ],
+  "mainStats" : "炮击+58",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E8%AF%95%E4%BD%9C%E5%9E%8B%E5%8F%8C%E8%81%94%E8%A3%85457mm%E4%B8%BB%E7%82%AEMkA"
+}, {
+  "name" : "三联装381mm主炮Model1934",
+  "type" : "MAIN_GUN_BB",
+  "applicableShipTypes" : [ "战列", "战巡" ],
+  "mainStats" : "炮击+48",
+  "obtainMethod" : "撒丁活动",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E4%B8%89%E8%81%94%E8%A3%85381mm%E4%B8%BB%E7%82%AEModel1934"
+}, {
+  "name" : "410mm连装炮(三式弹)",
+  "type" : "MAIN_GUN_BB",
+  "applicableShipTypes" : [ "战列", "战巡" ],
+  "mainStats" : "炮击+42，点燃特化",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/410mm%E8%BF%9E%E8%A3%85%E7%82%AE%28%E4%B8%89%E5%BC%8F%E5%BC%B9%29"
+}, {
+  "name" : "五联装533mm磁性鱼雷",
+  "type" : "TORPEDO",
+  "applicableShipTypes" : [ "驱逐", "轻巡", "重巡" ],
+  "mainStats" : "雷击+35",
+  "obtainMethod" : "科技箱/主线",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E4%BA%94%E8%81%94%E8%A3%85533mm%E7%A3%81%E6%80%A7%E9%B1%BC%E9%9B%B7"
+}, {
+  "name" : "四联装533mm磁性鱼雷",
+  "type" : "TORPEDO",
+  "applicableShipTypes" : [ "驱逐", "轻巡", "重巡" ],
+  "mainStats" : "雷击+30",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%9B%9B%E8%81%94%E8%A3%85533mm%E7%A3%81%E6%80%A7%E9%B1%BC%E9%9B%B7"
+}, {
+  "name" : "五联装610mm鱼雷",
+  "type" : "TORPEDO",
+  "applicableShipTypes" : [ "驱逐", "轻巡", "重巡" ],
+  "mainStats" : "雷击+40，无磁性",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E4%BA%94%E8%81%94%E8%A3%85610mm%E9%B1%BC%E9%9B%B7"
+}, {
+  "name" : "四联装533mm鱼雷Mark IX",
+  "type" : "TORPEDO",
+  "applicableShipTypes" : [ "驱逐", "轻巡" ],
+  "mainStats" : "雷击+32",
+  "obtainMethod" : "皇家活动",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%9B%9B%E8%81%94%E8%A3%85533mm%E9%B1%BC%E9%9B%B7Mark+IX"
+}, {
+  "name" : "双联装113mm高射炮",
+  "type" : "ANTI_AIR",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "防空+45",
+  "obtainMethod" : "科技箱/主线",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%8F%8C%E8%81%94%E8%A3%85113mm%E9%AB%98%E5%B0%84%E7%82%AE"
+}, {
+  "name" : "四联40mm博福斯对空机炮",
+  "type" : "ANTI_AIR",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "防空+40",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%9B%9B%E8%81%9440mm%E5%8D%9A%E7%A6%8F%E6%96%AF%E5%AF%B9%E7%A9%BA%E6%9C%BA%E7%82%AE"
+}, {
+  "name" : "双联装134mm高炮(定时引信)",
+  "type" : "ANTI_AIR",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "防空+50，对海+10",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%8F%8C%E8%81%94%E8%A3%85134mm%E9%AB%98%E7%82%AE%28%E5%AE%9A%E6%97%B6%E5%BC%95%E4%BF%A1%29"
+}, {
+  "name" : "六联装40mm博福斯对空机炮",
+  "type" : "ANTI_AIR",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "防空+48",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%85%AD%E8%81%94%E8%A3%8540mm%E5%8D%9A%E7%A6%8F%E6%96%AF%E5%AF%B9%E7%A9%BA%E6%9C%BA%E7%82%AE"
+}, {
+  "name" : "F6F地狱猫(HVAR搭载型)",
+  "type" : "FIGHTER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+25，对空+20",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/F6F%E5%9C%B0%E7%8B%B1%E7%8C%AB%28HVAR%E6%90%AD%E8%BD%BD%E5%9E%8B%29"
+}, {
+  "name" : "F4U(VF-17海盗中队)",
+  "type" : "FIGHTER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+28",
+  "obtainMethod" : "活动",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/F4U%28VF-17%E6%B5%B7%E7%9B%97%E4%B8%AD%E9%98%9F%29"
+}, {
+  "name" : "海大黄蜂",
+  "type" : "FIGHTER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+30",
+  "obtainMethod" : "皇家活动",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E6%B5%B7%E5%A4%A7%E9%BB%84%E8%9C%82"
+}, {
+  "name" : "烈风",
+  "type" : "FIGHTER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+22",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E7%83%88%E9%A3%8E"
+}, {
+  "name" : "试作舰载型FW-190 A-5",
+  "type" : "FIGHTER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+32",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E8%AF%95%E4%BD%9C%E8%88%B0%E8%BD%BD%E5%9E%8BFW-190+A-5"
+}, {
+  "name" : "SB2C地狱俯冲者",
+  "type" : "DIVE_BOMBER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+30，轰炸+25",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/SB2C%E5%9C%B0%E7%8B%B1%E4%BF%AF%E5%86%B2%E8%80%85"
+}, {
+  "name" : "试作舰载型天雷",
+  "type" : "DIVE_BOMBER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+45",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E8%AF%95%E4%BD%9C%E8%88%B0%E8%BD%BD%E5%9E%8B%E5%A4%A9%E9%9B%B7"
+}, {
+  "name" : "BTD-1毁灭者",
+  "type" : "DIVE_BOMBER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+32",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/BTD-1%E6%AF%81%E7%81%AD%E8%80%85"
+}, {
+  "name" : "彗星",
+  "type" : "DIVE_BOMBER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+20",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%BD%97%E6%98%9F"
+}, {
+  "name" : "天山改",
+  "type" : "TORPEDO_BOMBER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+25，雷击+20",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%A4%A9%E5%B1%B1%E6%94%B9"
+}, {
+  "name" : "梭鱼(831中队)",
+  "type" : "TORPEDO_BOMBER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+28，减速",
+  "obtainMethod" : "皇家活动",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E6%A2%AD%E9%B1%BC%28831%E4%B8%AD%E9%98%9F%29"
+}, {
+  "name" : "Ju-87 D-4",
+  "type" : "TORPEDO_BOMBER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+30",
+  "obtainMethod" : "铁血活动",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/Ju-87+D-4"
+}, {
+  "name" : "流星",
+  "type" : "TORPEDO_BOMBER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+35",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E6%B5%81%E6%98%9F"
+}, {
+  "name" : "试作型彩云(舰攻型)",
+  "type" : "TORPEDO_BOMBER",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+38",
+  "obtainMethod" : "科研",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E8%AF%95%E4%BD%9C%E5%9E%8B%E5%BD%A9%E4%BA%91%28%E8%88%B0%E6%94%BB%E5%9E%8B%29"
+}, {
+  "name" : "高性能舵机",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "机动+40，耐久+100",
+  "obtainMethod" : "核心商店",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E9%AB%98%E6%80%A7%E8%83%BD%E8%88%B5%E6%9C%BA"
+}, {
+  "name" : "维修工具",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "耐久+200，每15秒回血",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E7%BB%B4%E4%BF%AE%E5%B7%A5%E5%85%B7"
+}, {
+  "name" : "SG雷达",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "命中+35，机动+15",
+  "obtainMethod" : "科技箱/主线",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/SG%E9%9B%B7%E8%BE%BE"
+}, {
+  "name" : "液压弹射装置",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+40，耐久+50",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E6%B6%B2%E5%8E%8B%E5%BC%B9%E5%B0%84%E8%A3%85%E7%BD%AE"
+}, {
+  "name" : "航空副油箱",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "航母", "轻航" ],
+  "mainStats" : "航空+30，耐久+80",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E8%88%AA%E7%A9%BA%E5%89%AF%E6%B2%B9%E7%AE%B1"
+}, {
+  "name" : "火控雷达",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "命中+30，炮击+15",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E7%81%AB%E6%8E%A7%E9%9B%B7%E8%BE%BE"
+}, {
+  "name" : "防鱼雷隔舱",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "耐久+150，鱼雷减伤",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E9%98%B2%E9%B1%BC%E9%9B%B7%E9%9A%94%E8%88%B1"
+}, {
+  "name" : "改良锅炉",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "耐久+100，航速+3",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E6%94%B9%E8%89%AF%E9%94%85%E7%82%89"
+}, {
+  "name" : "链式装弹机",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "装填+30",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E9%93%BE%E5%BC%8F%E8%A3%85%E5%BC%B9%E6%9C%BA"
+}, {
+  "name" : "珍珠之泪",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "耐久+100，沉船回血",
+  "obtainMethod" : "核心商店",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E7%8F%8D%E7%8F%A0%E4%B9%8B%E6%B3%AA"
+}, {
+  "name" : "小海狸中队队徽",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "航速+5，机动+20",
+  "obtainMethod" : "收藏",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E5%B0%8F%E6%B5%B7%E7%8B%B8%E4%B8%AD%E9%98%9F%E9%98%9F%E5%BE%BD"
+}, {
+  "name" : "灭火器",
+  "type" : "DEVICE",
+  "applicableShipTypes" : [ "全部" ],
+  "mainStats" : "耐久+100，点燃减伤",
+  "obtainMethod" : "科技箱",
+  "tier" : "T0",
+  "imageUrl" : null,
+  "wikiUrl" : "https://wiki.biligame.com/blhx/%E7%81%AD%E7%81%AB%E5%99%A8"
+} ]

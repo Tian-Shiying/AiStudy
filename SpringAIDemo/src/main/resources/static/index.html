@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 游戏攻略助手中心</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ===== Header ===== */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 40px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 12px;
+            text-shadow: 0 0 30px rgba(100, 200, 255, 0.4);
+            background: linear-gradient(135deg, #64c8ff, #a855f7, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.7;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ===== Stats Bar ===== */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 16px 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #64c8ff;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.6;
+            margin-top: 4px;
+        }
+
+        /* ===== Game Cards ===== */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            opacity: 0.8;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255,255,255,0.25);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .game-card.yanyun::before { background: linear-gradient(90deg, #c9a227, #ffd700); }
+        .game-card.azur::before { background: linear-gradient(90deg, #4FC3F7, #29B6F6); }
+        .game-card.generic::before { background: linear-gradient(90deg, #a855f7, #667eea); }
+
+        .game-icon {
+            font-size: 3em;
+            margin-bottom: 16px;
+        }
+
+        .game-card h2 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+        }
+
+        .game-card.yanyun h2 { color: #ffd700; }
+        .game-card.azur h2 { color: #4FC3F7; }
+        .game-card.generic h2 { color: #c084fc; }
+
+        .game-desc {
+            opacity: 0.7;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feature-tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .enter-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .game-card.yanyun .enter-btn {
+            background: linear-gradient(135deg, #c9a227, #b8941f);
+            color: #1a1a2e;
+        }
+
+        .game-card.azur .enter-btn {
+            background: linear-gradient(135deg, #4FC3F7, #29B6F6);
+            color: #0d1b2a;
+        }
+
+        .game-card.generic .enter-btn {
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            color: white;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            opacity: 0.5;
+            font-size: 0.85em;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            .games-grid { grid-template-columns: 1fr; }
+            .stats-bar { gap: 16px; }
+            .stat-item { padding: 12px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 游戏攻略助手中心</h1>
+            <p>AI 智能问答 · 数据图鉴 · 搭配推荐 · 一站式游戏辅助平台</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value">3</div>
+                <div class="stat-label">支持游戏</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">93+</div>
+                <div class="stat-label">数据条目</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">AI</div>
+                <div class="stat-label">智能问答</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">RAG</div>
+                <div class="stat-label">知识增强</div>
+            </div>
+        </div>
+
+        <div class="games-grid">
+            <!-- 燕云十六声 -->
+            <div class="game-card yanyun" onclick="location.href='yanyun-assistant.html'">
+                <div class="game-icon">⚔️</div>
+                <h2>燕云十六声</h2>
+                <p class="game-desc">
+                    深度定制的武侠 RPG 攻略助手。涵盖武学图鉴、心法大全、装备百科、奇术技能、副本攻略、探索任务、Build 搭配推荐与装备对比器。
+                </p>
+                <div class="feature-tags">
+                    <span class="feature-tag">93 条数据</span>
+                    <span class="feature-tag">RAG 增强</span>
+                    <span class="feature-tag">Build 推荐</span>
+                    <span class="feature-tag">装备对比</span>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <a href="yanyun-assistant.html" class="enter-btn">进入助手 →</a>
+                    <a href="yanyun-admin.html" class="enter-btn" style="background: rgba(255,255,255,0.15); color: #fff;">🛠️ 管理后台</a>
+                </div>
+            </div>
+
+            <!-- 碧蓝航线 -->
+            <div class="game-card azur" onclick="location.href='azur-lane-assistant.html'">
+                <div class="game-icon">🚢</div>
+                <h2>碧蓝航线</h2>
+                <p class="game-desc">
+                    舰船攻略与 WIKI 信息助手。支持 BWIKI 动态信息抓取、AI 攻略问答、舰船数据库查询，实时获取最新活动与更新动态。
+                </p>
+                <div class="feature-tags">
+                    <span class="feature-tag">BWIKI 同步</span>
+                    <span class="feature-tag">舰船数据</span>
+                    <span class="feature-tag">AI 问答</span>
+                    <span class="feature-tag">活动追踪</span>
+                </div>
+                <a href="azur-lane-assistant.html" class="enter-btn">进入助手 →</a>
+            </div>
+
+            <!-- 通用游戏助手 -->
+            <div class="game-card generic" onclick="location.href='game-assistant.html'">
+                <div class="game-icon">🎲</div>
+                <h2>通用游戏助手</h2>
+                <p class="game-desc">
+                    支持任意 RPG 游戏的通用攻略助手。提供攻略问答、装备推荐、角色 Build 构建、副本攻略、新手引导和 NPC 对话生成等六大功能模块。
+                </p>
+                <div class="feature-tags">
+                    <span class="feature-tag">全游戏通用</span>
+                    <span class="feature-tag">装备推荐</span>
+                    <span class="feature-tag">Build 构建</span>
+                    <span class="feature-tag">NPC 对话</span>
+                </div>
+                <a href="game-assistant.html" class="enter-btn">进入助手 →</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>基于 Spring AI + DeepSeek 构建 | 数据仅供学习和参考</p>
+        </footer>
+    </div>
+</body>
+</html>

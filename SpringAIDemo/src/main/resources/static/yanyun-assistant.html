@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>燕云十六声攻略助手</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimSun', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #2c2c2c;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== Header ===== */
+        header {
+            text-align: center;
+            color: #c9a227;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 2px solid #c9a227;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-family: 'SimSun', serif;
+            letter-spacing: 4px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.8;
+            color: #e0d5b5;
+        }
+
+        /* ===== Tabs ===== */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            background: rgba(201, 162, 39, 0.15);
+            border: 1px solid #c9a227;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #c9a227;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            background: rgba(201, 162, 39, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #c9a227;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        /* ===== Tab Content ===== */
+        .tab-content {
+            display: none;
+            background: #f5f0e6;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            min-height: 600px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Panel Title ===== */
+        .panel-title {
+            font-size: 1.5em;
+            color: #8b0000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c9a227;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== AI Chat Panel ===== */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 700px;
+            gap: 15px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: #faf8f3;
+            border-radius: 8px;
+            border: 1px solid #d4c5a9;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            max-width: 85%;
+        }
+
+        .message.user {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.ai {
+            margin-right: auto;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .message.user .message-bubble {
+            background: #8b0000;
+            color: white;
+        }
+
+        .message.ai .message-bubble {
+            background: #e8e0d0;
+            color: #2c2c2c;
+            border: 1px solid #d4c5a9;
+        }
+
+        .message-time {
+            font-size: 0.75em;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #c9a227;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #faf8f3;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #8b0000;
+        }
+
+        .btn-send {
+            padding: 12px 28px;
+            background: #8b0000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .btn-send:hover:not(:disabled) {
+            background: #a00000;
+            transform: translateY(-1px);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .typing-indicator {
+            color: #8b0000;
+            font-style: italic;
+            padding: 10px;
+        }
+
+        /* ===== Filter & Search Bar ===== */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-bar input, .filter-bar select {
+            padding: 8px 12px;
+            border: 1px solid #c9a227;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #faf8f3;
+        }
+
+        .filter-bar input { min-width: 200px; }
+        .filter-bar select { min-width: 120px; }
+
+        .btn-search {
+            padding: 8px 20px;
+            background: #c9a227;
+            color: #1a1a2e;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        .btn-search:hover {
+            background: #b8941f;
+        }
+
+        .btn-reset {
+            padding: 8px 16px;
+            background: transparent;
+            color: #8b0000;
+            border: 1px solid #8b0000;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        /* ===== Card Grid ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #faf8f3;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #d4c5a9;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            border-color: #c9a227;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #8b0000;
+        }
+
+        .card-tag {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .tag-weapon { background: #e8d5b7; color: #8b4513; }
+        .tag-heart { background: #d4e5ed; color: #1e5288; }
+        .tag-equip { background: #e0d5e8; color: #5b3a7a; }
+        .tag-rarity-gold { background: linear-gradient(135deg, #ffd700, #ffa500); color: #333; }
+        .tag-rarity-purple { background: linear-gradient(135deg, #da70d6, #9932cc); color: white; }
+        .tag-rarity-blue { background: linear-gradient(135deg, #87ceeb, #4169e1); color: white; }
+        .tag-rarity-normal { background: #ccc; color: #333; }
+
+        .card-body {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .card-body p {
+            margin-bottom: 6px;
+        }
+
+        .card-body .label {
+            font-weight: bold;
+            color: #666;
+        }
+
+        .card-footer {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #d4c5a9;
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        /* ===== Detail Modal ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #f5f0e6;
+            border-radius: 12px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            border: 2px solid #c9a227;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            color: #8b0000;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            color: #8b0000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c9a227;
+        }
+
+        .modal-section {
+            margin-bottom: 16px;
+        }
+
+        .modal-section h4 {
+            color: #c9a227;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .modal-section p, .modal-section li {
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .modal-section ul {
+            padding-left: 20px;
+        }
+
+        .modal-section li {
+            margin-bottom: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .stat-item {
+            background: #faf8f3;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #d4c5a9;
+        }
+
+        .stat-name { font-size: 0.85em; color: #888; }
+        .stat-value { font-size: 1.1em; font-weight: bold; color: #8b0000; }
+
+        /* ===== Loading ===== */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #8b0000;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .empty-state h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #e8e0d0; }
+        ::-webkit-scrollbar-thumb { background: #c9a227; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b8941f; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .card-grid { grid-template-columns: 1fr; }
+            .filter-bar { flex-direction: column; align-items: stretch; }
+            .filter-bar input, .filter-bar select { width: 100%; }
+            .chat-container { height: 500px; }
+        }
+
+        /* ===== 统一导航栏 ===== */
+        .global-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(12px);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .global-nav .nav-home {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.9em;
+            padding: 6px 14px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        .global-nav .nav-home:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .global-nav .nav-title {
+            font-weight: bold;
+            font-size: 1.05em;
+            color: #c9a227;
+        }
+        .global-nav .nav-switch select {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.9);
+            font-size: 0.85em;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .global-nav .nav-switch select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+        @media (max-width: 600px) {
+            .global-nav { flex-wrap: wrap; gap: 8px; justify-content: center; }
+            .global-nav .nav-title { font-size: 0.95em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 统一导航栏 -->
+        <nav class="global-nav">
+            <a href="index.html" class="nav-home">🏠 首页</a>
+            <span class="nav-title">燕云十六声</span>
+            <div class="nav-switch">
+                <select onchange="if(this.value) location.href=this.value">
+                    <option value="">切换游戏</option>
+                    <option value="yanyun-assistant.html" selected>燕云十六声</option>
+                    <option value="azur-lane-assistant.html">碧蓝航线</option>
+                    <option value="game-assistant.html">通用助手</option>
+                </select>
+            </div>
+        </nav>
+
+        <header>
+            <h1>燕云十六声攻略助手</h1>
+            <p>AI 智能问答 · 武学图鉴 · 心法大全 · 装备百科</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="chat">AI 问答</button>
+            <button class="tab-btn" data-tab="martial">武学图鉴</button>
+            <button class="tab-btn" data-tab="heart">心法大全</button>
+            <button class="tab-btn" data-tab="equip">装备百科</button>
+            <button class="tab-btn" data-tab="skill">奇术技能</button>
+            <button class="tab-btn" data-tab="dungeon">副本攻略</button>
+            <button class="tab-btn" data-tab="quest">探索任务</button>
+            <button class="tab-btn" data-tab="build">Build 推荐</button>
+            <button class="tab-btn" data-tab="compare">装备对比</button>
+        </nav>
+
+        <!-- AI 问答面板 -->
+        <div id="chat" class="tab-content active">
+            <div class="panel-title">AI 攻略问答</div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput"
+                           placeholder="输入你的问题，如：九曲惊神枪怎么搭配心法？"
+                           onkeypress="if(event.key==='Enter') sendQuestion()">
+                    <button class="btn-send" id="btnSend" onclick="sendQuestion()">发送</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 武学面板 -->
+        <div id="martial" class="tab-content">
+            <div class="panel-title">武学图鉴</div>
+            <div class="filter-bar">
+                <input type="text" id="martialKeyword" placeholder="搜索武学名称、门派...">
+                <select id="martialWeaponType">
+                    <option value="">全部武器</option>
+                </select>
+                <select id="martialFaction">
+                    <option value="">全部门派</option>
+                </select>
+                <select id="martialDifficulty">
+                    <option value="">全部难度</option>
+                    <option value="简单">简单</option>
+                    <option value="中等">中等</option>
+                    <option value="困难">困难</option>
+                </select>
+                <button class="btn-search" onclick="loadMartialArts()">搜索</button>
+                <button class="btn-reset" onclick="resetMartialFilters()">重置</button>
+            </div>
+            <div id="martialList" class="card-grid"></div>
+        </div>
+
+        <!-- 心法面板 -->
+        <div id="heart" class="tab-content">
+            <div class="panel-title">心法大全</div>
+            <div class="filter-bar">
+                <input type="text" id="heartKeyword" placeholder="搜索心法名称...">
+                <select id="heartType">
+                    <option value="">全部类型</option>
+                    <option value="进攻">进攻</option>
+                    <option value="防御">防御</option>
+                    <option value="辅助">辅助</option>
+                    <option value="通用">通用</option>
+                </select>
+                <select id="heartRarity">
+                    <option value="">全部稀有度</option>
+                    <option value="普通">普通</option>
+                    <option value="稀有">稀有</option>
+                    <option value="珍贵">珍贵</option>
+                </select>
+                <button class="btn-search" onclick="loadHeartMethods()">搜索</button>
+                <button class="btn-reset" onclick="resetHeartFilters()">重置</button>
+            </div>
+            <div id="heartList" class="card-grid"></div>
+        </div>
+
+        <!-- 装备面板 -->
+        <div id="equip" class="tab-content">
+            <div class="panel-title">装备百科</div>
+            <div class="filter-bar">
+                <input type="text" id="equipKeyword" placeholder="搜索装备名称、套装...">
+                <select id="equipSlot">
+                    <option value="">全部部位</option>
+                </select>
+                <select id="equipRarity">
+                    <option value="">全部品质</option>
+                    <option value="白色">白色</option>
+                    <option value="绿色">绿色</option>
+                    <option value="蓝色">蓝色</option>
+                    <option value="紫色">紫色</option>
+                    <option value="金色">金色</option>
+                </select>
+                <button class="btn-search" onclick="loadEquipments()">搜索</button>
+                <button class="btn-reset" onclick="resetEquipFilters()">重置</button>
+            </div>
+            <div id="equipList" class="card-grid"></div>
+        </div>
+
+        <!-- 奇术面板 -->
+        <div id="skill" class="tab-content">
+            <div class="panel-title">奇术技能</div>
+            <div class="filter-bar">
+                <input type="text" id="skillKeyword" placeholder="搜索奇术名称...">
+                <select id="skillType">
+                    <option value="">全部类型</option>
+                    <option value="轻功">轻功</option>
+                    <option value="奇术">奇术</option>
+                </select>
+                <select id="skillCategory">
+                    <option value="">全部功能</option>
+                    <option value="位移">位移</option>
+                    <option value="控制">控制</option>
+                    <option value="伤害">伤害</option>
+                    <option value="辅助">辅助</option>
+                    <option value="探索">探索</option>
+                </select>
+                <button class="btn-search" onclick="loadSkills()">搜索</button>
+                <button class="btn-reset" onclick="resetSkillFilters()">重置</button>
+            </div>
+            <div id="skillList" class="card-grid"></div>
+        </div>
+
+        <!-- 副本面板 -->
+        <div id="dungeon" class="tab-content">
+            <div class="panel-title">副本攻略</div>
+            <div class="filter-bar">
+                <input type="text" id="dungeonKeyword" placeholder="搜索副本名称...">
+                <select id="dungeonType">
+                    <option value="">全部类型</option>
+                    <option value="侠境">侠境</option>
+                    <option value="试剑">试剑</option>
+                    <option value="镇守">镇守</option>
+                    <option value="野外首领">野外首领</option>
+                </select>
+                <select id="dungeonDifficulty">
+                    <option value="">全部难度</option>
+                    <option value="简单">简单</option>
+                    <option value="普通">普通</option>
+                    <option value="困难">困难</option>
+                    <option value="噩梦">噩梦</option>
+                </select>
+                <button class="btn-search" onclick="loadDungeons()">搜索</button>
+                <button class="btn-reset" onclick="resetDungeonFilters()">重置</button>
+            </div>
+            <div id="dungeonList" class="card-grid"></div>
+        </div>
+
+        <!-- 任务面板 -->
+        <div id="quest" class="tab-content">
+            <div class="panel-title">探索任务</div>
+            <div class="filter-bar">
+                <input type="text" id="questKeyword" placeholder="搜索任务名称...">
+                <select id="questType">
+                    <option value="">全部类型</option>
+                    <option value="奇遇">奇遇</option>
+                    <option value="万事知">万事知</option>
+                    <option value="侠迹">侠迹</option>
+                </select>
+                <button class="btn-search" onclick="loadQuests()">搜索</button>
+                <button class="btn-reset" onclick="resetQuestFilters()">重置</button>
+            </div>
+            <div id="questList" class="card-grid"></div>
+        </div>
+
+        <!-- Build 推荐面板 -->
+        <div id="build" class="tab-content">
+            <div class="panel-title">Build 搭配推荐</div>
+            <div class="filter-bar">
+                <select id="buildWeapon">
+                    <option value="">选择武器</option>
+                    <option value="枪">枪</option>
+                    <option value="剑">剑</option>
+                    <option value="双刀">双刀</option>
+                    <option value="伞">伞</option>
+                    <option value="绳镖">绳镖</option>
+                    <option value="陌刀">陌刀</option>
+                    <option value="扇子">扇子</option>
+                    <option value="拳">拳</option>
+                </select>
+                <select id="buildFaction">
+                    <option value="">选择门派</option>
+                    <option value="天泉">天泉</option>
+                    <option value="孤云">孤云</option>
+                    <option value="醉花阴">醉花阴</option>
+                    <option value="狂澜">狂澜</option>
+                </select>
+                <select id="buildScene">
+                    <option value="通用">通用</option>
+                    <option value="PVE">PVE</option>
+                    <option value="PVP">PVP</option>
+                </select>
+                <button class="btn-search" onclick="recommendBuild()">生成推荐</button>
+                <button class="btn-reset" onclick="loadPresetBuilds()">经典预设</button>
+            </div>
+            <div id="buildResult"></div>
+
+            <div class="panel-title" style="margin-top:30px;font-size:1.3em;">⭐ 我的收藏</div>
+            <div id="favoriteBuilds" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- 装备对比面板 -->
+        <div id="compare" class="tab-content">
+            <div class="panel-title">⚔️ 装备对比器</div>
+            <div class="filter-bar">
+                <select id="compareLeft" style="min-width:180px;">
+                    <option value="">选择装备 A</option>
+                </select>
+                <span style="font-size:1.2em;color:#8b0000;font-weight:bold;">VS</span>
+                <select id="compareRight" style="min-width:180px;">
+                    <option value="">选择装备 B</option>
+                </select>
+                <button class="btn-search" onclick="doCompare()">开始对比</button>
+                <button class="btn-reset" onclick="resetCompare()">重置</button>
+            </div>
+            <div id="compareResult"></div>
+        </div>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin + '/yanyun';
+
+        // ===== Tab 切换 =====
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+
+                if (btn.dataset.tab === 'martial' && !martialLoaded) loadMartialArts();
+                if (btn.dataset.tab === 'heart' && !heartLoaded) loadHeartMethods();
+                if (btn.dataset.tab === 'equip' && !equipLoaded) loadEquipments();
+                if (btn.dataset.tab === 'skill' && !skillLoaded) loadSkills();
+                if (btn.dataset.tab === 'dungeon' && !dungeonLoaded) loadDungeons();
+                if (btn.dataset.tab === 'quest' && !questLoaded) loadQuests();
+                if (btn.dataset.tab === 'build' && !buildLoaded) loadPresetBuilds();
+                if (btn.dataset.tab === 'compare' && !compareLoaded) loadCompareOptions();
+            });
+        });
+
+        // ===== 状态标记 =====
+        let martialLoaded = false;
+        let heartLoaded = false;
+        let equipLoaded = false;
+        let skillLoaded = false;
+        let dungeonLoaded = false;
+        let questLoaded = false;
+        let buildLoaded = false;
+        let compareLoaded = false;
+        let chatHistory = [];
+
+        // ===== AI 问答 =====
+        async function sendQuestion() {
+            const input = document.getElementById('chatInput');
+            const btn = document.getElementById('btnSend');
+            const question = input.value.trim();
+            if (!question) return;
+
+            btn.disabled = true;
+            input.value = '';
+            addMessage('user', question);
+            showTyping();
+
+            try {
+                const response = await fetch(`${API_BASE}/guide`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+                const result = await response.json();
+                hideTyping();
+
+                if (result.success) {
+                    addMessage('ai', result.data.content);
+                } else {
+                    addMessage('ai', '抱歉，请求失败：' + result.error);
+                }
+            } catch (e) {
+                hideTyping();
+                addMessage('ai', '网络错误，请稍后重试。');
+            } finally {
+                btn.disabled = false;
+                input.focus();
+            }
+        }
+
+        function addMessage(role, content) {
+            const container = document.getElementById('chatMessages');
+            const time = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            const div = document.createElement('div');
+            div.className = `message ${role}`;
+            div.innerHTML = `
+                <div class="message-bubble">${escapeHtml(content)}</div>
+                <div class="message-time">${time}</div>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            chatHistory.push({ role, content, time });
+        }
+
+        function showTyping() {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'typing-indicator';
+            div.id = 'typingIndicator';
+            div.textContent = '正在思考...';
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function hideTyping() {
+            const el = document.getElementById('typingIndicator');
+            if (el) el.remove();
+        }
+
+        // ===== 武学图鉴 =====
+        async function loadMartialArts() {
+            const listEl = document.getElementById('martialList');
+            listEl.innerHTML = '<div class="loading">加载中...</div>';
+
+            const keyword = document.getElementById('martialKeyword').value;
+            const weaponType = document.getElementById('martialWeaponType').value;
+            const faction = document.getElementById('martialFaction').value;
+            const difficulty = document.getElementById('martialDifficulty').value;
+
+            const params = new URLSearchParams();
+            if (keyword) params.set('keyword', keyword);
+            if (weaponType) params.set('weaponType', weaponType);
+            if (faction) params.set('faction', faction);
+            if (difficulty) params.set('difficulty', difficulty);
+
+            try {
+                const res = await fetch(`${API_BASE}/martial-arts?${params}`);
+                const result = await res.json();
+                martialLoaded = true;
+
+                if (result.success) {
+                    populateSelect('martialWeaponType', [''].concat(result.data.weaponTypes || []), '全部武器');
+                    populateSelect('martialFaction', [''].concat(result.data.factions || []), '全部门派');
+                    renderMartialArts(result.data.list || []);
+                } else {
+                    listEl.innerHTML = `<div class="empty-state"><h3>加载失败</h3><p>${result.error}</p></div>`;
+                }
+            } catch (e) {
+                listEl.innerHTML = '<div class="empty-state"><h3>网络错误</h3><p>请检查后端服务是否运行</p></div>';
+            }
+        }
+
+        function renderMartialArts(list) {
+            const el = document.getElementById('martialList');
+            if (list.length === 0) {
+                el.innerHTML = '<div class="empty-state"><h3>暂无数据</h3><p>尝试调整筛选条件</p></div>';
+                return;
+            }
+            el.innerHTML = list.map(item => `
+                <div class="card" onclick="showMartialDetail('${escapeHtml(item.name)}')">
+                    <div class="card-header">
+                        <span class="card-title">${escapeHtml(item.name)}</span>
+                        <span class="card-tag tag-weapon">${escapeHtml(item.weaponType || '武学')}</span>
+                    </div>
+                    <div class="card-body">
+                        <p><span class="label">门派：</span>${escapeHtml(item.faction || '-')}</p>
+                        <p><span class="label">难度：</span>${escapeHtml(item.difficulty || '-')}</p>
+                        <p><span class="label">场景：</span>${escapeHtml(item.suitFor || '-')}</p>
+                        <p>${escapeHtml(truncate(item.description, 60))}</p>
+                    </div>
+                    <div class="card-footer">获取：${escapeHtml(truncate(item.acquisition, 40))}</div>
+                </div>
+            `).join('');
+        }
+
+        function resetMartialFilters() {
+            document.getElementById('martialKeyword').value = '';
+            document.getElementById('martialWeaponType').value = '';
+            document.getElementById('martialFaction').value = '';
+            document.getElementById('martialDifficulty').value = '';
+            loadMartialArts();
+        }
+
+        async function showMartialDetail(name) {
+            try {
+                const res = await fetch(`${API_BASE}/martial-arts/${encodeURIComponent(name)}`);
+                const result = await res.json();
+                if (result.success) {
+                    const item = result.data.detail;
+                    openModal(`
+                        <div class="modal-title">${escapeHtml(item.name)}</div>
+                        <div class="modal-section">
+                            <span class="card-tag tag-weapon">${escapeHtml(item.weaponType)}</span>
+                            <span class="card-tag" style="background:#f0e68c;color:#333;margin-left:8px;">${escapeHtml(item.faction)}</span>
+                        </div>
+                        <div class="modal-section">
+                            <h4>简介</h4>
+                            <p>${escapeHtml(item.description)}</p>
+                        </div>
+                        <div class="modal-section">
+                            <h4>招式</h4>
+                            <ul>${(item.moves || []).map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>获取途径</h4>
+                            <p>${escapeHtml(item.acquisition)}</p>
+                        </div>
+                        <div class="modal-section">
+                            <p><strong>上手难度：</strong>${escapeHtml(item.difficulty)} &nbsp;|&nbsp;
+                               <strong>适合场景：</strong>${escapeHtml(item.suitFor)}</p>
+                        </div>
+                    `);
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // ===== 心法大全 =====
+        async function loadHeartMethods() {
+            const listEl = document.getElementById('heartList');
+            listEl.innerHTML = '<div class="loading">加载中...</div>';
+
+            const keyword = document.getElementById('heartKeyword').value;
+            const type = document.getElementById('heartType').value;
+            const rarity = document.getElementById('heartRarity').value;
+
+            const params = new URLSearchParams();
+            if (keyword) params.set('keyword', keyword);
+            if (type) params.set('type', type);
+            if (rarity) params.set('rarity', rarity);
+
+            try {
+                const res = await fetch(`${API_BASE}/heart-methods?${params}`);
+                const result = await res.json();
+                heartLoaded = true;
+
+                if (result.success) {
+                    populateSelect('heartType', ['', '进攻', '防御', '辅助', '通用'], null);
+                    renderHeartMethods(result.data.list || []);
+                } else {
+                    listEl.innerHTML = `<div class="empty-state"><h3>加载失败</h3><p>${result.error}</p></div>`;
+                }
+            } catch (e) {
+                listEl.innerHTML = '<div class="empty-state"><h3>网络错误</h3><p>请检查后端服务是否运行</p></div>';
+            }
+        }
+
+        function renderHeartMethods(list) {
+            const el = document.getElementById('heartList');
+            if (list.length === 0) {
+                el.innerHTML = '<div class="empty-state"><h3>暂无数据</h3><p>尝试调整筛选条件</p></div>';
+                return;
+            }
+            el.innerHTML = list.map(item => `
+                <div class="card" onclick="showHeartDetail('${escapeHtml(item.name)}')">
+                    <div class="card-header">
+                        <span class="card-title">${escapeHtml(item.name)}</span>
+                        <span class="card-tag tag-heart">${escapeHtml(item.type || '心法')}</span>
+                    </div>
+                    <div class="card-body">
+                        <p><span class="label">稀有度：</span>${renderRarityTag(item.rarity)}</p>
+                        <p>${escapeHtml(truncate(item.description, 70))}</p>
+                    </div>
+                    <div class="card-footer">获取：${escapeHtml(truncate(item.acquisition, 40))}</div>
+                </div>
+            `).join('');
+        }
+
+        function resetHeartFilters() {
+            document.getElementById('heartKeyword').value = '';
+            document.getElementById('heartType').value = '';
+            document.getElementById('heartRarity').value = '';
+            loadHeartMethods();
+        }
+
+        async function showHeartDetail(name) {
+            try {
+                const res = await fetch(`${API_BASE}/heart-methods/${encodeURIComponent(name)}`);
+                const result = await res.json();
+                if (result.success) {
+                    const item = result.data.detail;
+                    openModal(`
+                        <div class="modal-title">${escapeHtml(item.name)}</div>
+                        <div class="modal-section">
+                            <span class="card-tag tag-heart">${escapeHtml(item.type)}</span>
+                            ${renderRarityTag(item.rarity)}
+                        </div>
+                        <div class="modal-section">
+                            <h4>效果描述</h4>
+                            <p>${escapeHtml(item.description)}</p>
+                        </div>
+                        <div class="modal-section">
+                            <h4>各重效果</h4>
+                            <ul>${(item.effects || []).map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>获取途径</h4>
+                            <p>${escapeHtml(item.acquisition)}</p>
+                        </div>
+                        <div class="modal-section">
+                            <h4>推荐搭配</h4>
+                            <p>${(item.recommendedMartialArts || []).join('、') || '-'}</p>
+                        </div>
+                    `);
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // ===== 装备百科 =====
+        async function loadEquipments() {
+            const listEl = document.getElementById('equipList');
+            listEl.innerHTML = '<div class="loading">加载中...</div>';
+
+            const keyword = document.getElementById('equipKeyword').value;
+            const slot = document.getElementById('equipSlot').value;
+            const rarity = document.getElementById('equipRarity').value;
+
+            const params = new URLSearchParams();
+            if (keyword) params.set('keyword', keyword);
+            if (slot) params.set('slot', slot);
+            if (rarity) params.set('rarity', rarity);
+
+            try {
+                const res = await fetch(`${API_BASE}/equipments?${params}`);
+                const result = await res.json();
+                equipLoaded = true;
+
+                if (result.success) {
+                    populateSelect('equipSlot', [''].concat(result.data.slots || []), '全部部位');
+                    equipScores = result.data.scores || {};
+                    renderEquipments(result.data.list || []);
+                } else {
+                    listEl.innerHTML = `<div class="empty-state"><h3>加载失败</h3><p>${result.error}</p></div>`;
+                }
+            } catch (e) {
+                listEl.innerHTML = '<div class="empty-state"><h3>网络错误</h3><p>请检查后端服务是否运行</p></div>';
+            }
+        }
+
+        let equipScores = {};
+
+        function renderEquipments(list) {
+            const el = document.getElementById('equipList');
+            if (list.length === 0) {
+                el.innerHTML = '<div class="empty-state"><h3>暂无数据</h3><p>尝试调整筛选条件</p></div>';
+                return;
+            }
+            el.innerHTML = list.map(item => {
+                const score = equipScores[item.name] || 0;
+                const scoreBadge = score > 0 ? `<span style="margin-left:8px;padding:2px 8px;background:#8b0000;color:white;border-radius:10px;font-size:0.75em;">${score}分</span>` : '';
+                return `
+                <div class="card" onclick="showEquipDetail('${escapeHtml(item.name)}')">
+                    <div class="card-header">
+                        <span class="card-title">${escapeHtml(item.name)}</span>
+                        <div>${renderRarityTag(item.rarity)}${scoreBadge}</div>
+                    </div>
+                    <div class="card-body">
+                        <p><span class="label">部位：</span>${escapeHtml(item.slot || '-')} &nbsp;|&nbsp;
+                           <span class="label">套装：</span>${escapeHtml(item.setName || '-')}</p>
+                        <p><span class="label">等级要求：</span>${item.levelRequirement || '-'}级</p>
+                    </div>
+                    <div class="card-footer">适用：${escapeHtml(item.suitFaction || '通用')}</div>
+                </div>
+            `}).join('');
+        }
+
+        function resetEquipFilters() {
+            document.getElementById('equipKeyword').value = '';
+            document.getElementById('equipSlot').value = '';
+            document.getElementById('equipRarity').value = '';
+            loadEquipments();
+        }
+
+        async function showEquipDetail(name) {
+            try {
+                const res = await fetch(`${API_BASE}/equipments/${encodeURIComponent(name)}`);
+                const result = await res.json();
+                if (result.success) {
+                    const item = result.data.detail;
+                    const statsHtml = item.baseStats ? Object.entries(item.baseStats)
+                        .map(([k,v]) => `<div class="stat-item"><div class="stat-name">${escapeHtml(k)}</div><div class="stat-value">+${v}</div></div>`).join('') : '';
+                    const bonusHtml = item.bonusStats ? Object.entries(item.bonusStats)
+                        .map(([k,v]) => `<div class="stat-item"><div class="stat-name">${escapeHtml(k)}</div><div class="stat-value">${escapeHtml(v)}</div></div>`).join('') : '';
+
+                    openModal(`
+                        <div class="modal-title">${escapeHtml(item.name)}</div>
+                        <div class="modal-section">
+                            ${renderRarityTag(item.rarity)}
+                            <span class="card-tag tag-equip" style="margin-left:8px;">${escapeHtml(item.slot)}</span>
+                        </div>
+                        <div class="modal-section">
+                            <h4>基础属性</h4>
+                            <div class="stats-grid">${statsHtml || '<p>无</p>'}</div>
+                        </div>
+                        <div class="modal-section">
+                            <h4>附加属性</h4>
+                            <div class="stats-grid">${bonusHtml || '<p>无</p>'}</div>
+                        </div>
+                        ${item.setEffect ? `<div class="modal-section"><h4>套装效果</h4><p>${escapeHtml(item.setEffect)}</p></div>` : ''}
+                        <div class="modal-section">
+                            <h4>获取途径</h4>
+                            <p>${escapeHtml(item.acquisition)}</p>
+                        </div>
+                        <div class="modal-section">
+                            <p><strong>等级要求：</strong>${item.levelRequirement || '-'}级 &nbsp;|&nbsp;
+                               <strong>适用流派：</strong>${escapeHtml(item.suitFaction || '通用')}</p>
+                        </div>
+                    `);
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // ===== 工具函数 =====
+        function openModal(html) {
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('detailModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.id === 'detailModal') {
+                document.getElementById('detailModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function populateSelect(id, values, placeholder) {
+            const sel = document.getElementById(id);
+            const current = sel.value;
+            sel.innerHTML = values.map((v, i) =>
+                `<option value="${escapeHtml(v)}">${i === 0 && placeholder ? placeholder : escapeHtml(v)}</option>`
+            ).join('');
+            sel.value = current;
+        }
+
+        function renderRarityTag(rarity) {
+            const cls = {
+                '金色': 'tag-rarity-gold',
+                '紫色': 'tag-rarity-purple',
+                '蓝色': 'tag-rarity-blue',
+                '绿色': 'tag-rarity-normal',
+                '白色': 'tag-rarity-normal',
+                '普通': 'tag-rarity-normal',
+                '稀有': 'tag-rarity-purple',
+                '珍贵': 'tag-rarity-gold'
+            }[rarity] || 'tag-rarity-normal';
+            return `<span class="card-tag ${cls}">${escapeHtml(rarity || '普通')}</span>`;
+        }
+
+        // ===== 装备对比 =====
+        async function loadCompareOptions() {
+            try {
+                const res = await fetch(`${API_BASE}/equipment-names`);
+                const result = await res.json();
+                if (result.success) {
+                    const names = result.data.names || [];
+                    populateCompareSelect('compareLeft', names);
+                    populateCompareSelect('compareRight', names);
+                    compareLoaded = true;
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        function populateCompareSelect(id, names) {
+            const sel = document.getElementById(id);
+            const current = sel.value;
+            sel.innerHTML = '<option value="">选择装备</option>' +
+                names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+            sel.value = current;
+        }
+
+        async function doCompare() {
+            const left = document.getElementById('compareLeft').value;
+            const right = document.getElementById('compareRight').value;
+            const resultEl = document.getElementById('compareResult');
+
+            if (!left || !right) {
+                resultEl.innerHTML = '<div class="empty-state"><h3>请选择两件装备</h3></div>';
+                return;
+            }
+            if (left === right) {
+                resultEl.innerHTML = '<div class="empty-state"><h3>请选择不同的装备进行对比</h3></div>';
+                return;
+            }
+
+            resultEl.innerHTML = '<div class="loading">正在分析对比...</div>';
+            try {
+                const res = await fetch(`${API_BASE}/compare?left=${encodeURIComponent(left)}&right=${encodeURIComponent(right)}`);
+                const result = await res.json();
+                if (result.success) {
+                    renderComparison(result.data);
+                } else {
+                    resultEl.innerHTML = `<div class="empty-state"><h3>对比失败</h3><p>${escapeHtml(result.error)}</p></div>`;
+                }
+            } catch (e) {
+                resultEl.innerHTML = '<div class="empty-state"><h3>网络错误</h3></div>';
+            }
+        }
+
+        function resetCompare() {
+            document.getElementById('compareLeft').value = '';
+            document.getElementById('compareRight').value = '';
+            document.getElementById('compareResult').innerHTML = '';
+        }
+
+        function renderComparison(data) {
+            const left = data.left;
+            const right = data.right;
+            const diff = data.scoreDiff;
+            const leftWin = diff > 0;
+            const equal = diff === 0;
+
+            let html = '<div style="margin-top:20px;">';
+
+            // 顶部评分对比条
+            html += `<div style="display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:24px;padding:16px;background:#faf8f3;border-radius:8px;border:1px solid #d4c5a9;">`;
+            html += `<div style="text-align:center;"><div style="font-size:0.85em;color:#888;">${escapeHtml(left.name)}</div><div style="font-size:2em;font-weight:bold;color:${leftWin || equal ? '#2e7d32' : '#c62828'};">${data.leftScore}</div></div>`;
+            html += `<div style="font-size:1.5em;font-weight:bold;color:#8b0000;">VS</div>`;
+            html += `<div style="text-align:center;"><div style="font-size:0.85em;color:#888;">${escapeHtml(right.name)}</div><div style="font-size:2em;font-weight:bold;color:${!leftWin && !equal ? '#2e7d32' : '#c62828'};">${data.rightScore}</div></div>`;
+            html += `</div>`;
+
+            // 结论
+            html += `<div style="padding:12px 16px;background:${leftWin ? '#e8f5e9' : equal ? '#fff8e1' : '#ffebee'};border-radius:8px;margin-bottom:20px;border-left:4px solid ${leftWin ? '#2e7d32' : equal ? '#f9a825' : '#c62828'};">`;
+            html += `<strong style="color:#8b0000;">对比结论：</strong>${escapeHtml(data.verdict)}`;
+            html += `</div>`;
+
+            // 详细对比表格
+            html += `<table style="width:100%;border-collapse:collapse;background:#faf8f3;border-radius:8px;overflow:hidden;">`;
+            html += `<thead><tr style="background:#8b0000;color:white;"><th style="padding:10px;text-align:left;">属性</th><th style="padding:10px;text-align:center;">${escapeHtml(left.name)}</th><th style="padding:10px;text-align:center;">${escapeHtml(right.name)}</th><th style="padding:10px;text-align:center;">差异</th></tr></thead><tbody>`;
+
+            // 品质
+            const rarityDiff = rarityOrder(left.rarity) - rarityOrder(right.rarity);
+            html += renderCompareRow('品质', left.rarity, right.rarity, rarityDiff, true);
+
+            // 部位
+            html += renderCompareRow('部位', left.slot, right.slot, 0, false);
+
+            // 等级要求
+            const lvDiff = (left.levelRequirement || 0) - (right.levelRequirement || 0);
+            html += renderCompareRow('等级要求', (left.levelRequirement || '-') + '级', (right.levelRequirement || '-') + '级', lvDiff, false);
+
+            // 套装
+            html += renderCompareRow('套装', left.setName || '无', right.setName || '无', 0, false);
+
+            // 基础属性
+            if (data.baseStatComparison) {
+                for (const [key, vals] of Object.entries(data.baseStatComparison)) {
+                    html += renderCompareRow(key, vals[0], vals[1], vals[2], false);
+                }
+            }
+
+            // 独有附加属性
+            if (data.leftOnlyStats && data.leftOnlyStats.length > 0) {
+                for (const stat of data.leftOnlyStats) {
+                    html += renderCompareRow(stat.split(':')[0], stat.split(':')[1] || '有', '无', 1, false);
+                }
+            }
+            if (data.rightOnlyStats && data.rightOnlyStats.length > 0) {
+                for (const stat of data.rightOnlyStats) {
+                    html += renderCompareRow(stat.split(':')[0], '无', stat.split(':')[1] || '有', -1, false);
+                }
+            }
+
+            html += `</tbody></table>`;
+
+            // 优势项
+            if (data.advantages && data.advantages.length > 0) {
+                html += `<div style="margin-top:20px;padding:16px;background:#faf8f3;border-radius:8px;border:1px solid #d4c5a9;">`;
+                html += `<h4 style="color:#8b0000;margin-bottom:10px;">详细差异</h4>`;
+                html += `<ul style="padding-left:20px;">`;
+                for (const adv of data.advantages) {
+                    const color = adv.includes('较低') || adv.includes('逊于') || adv.startsWith('-') ? '#c62828' : '#2e7d32';
+                    html += `<li style="color:${color};margin-bottom:4px;">${escapeHtml(adv)}</li>`;
+                }
+                html += `</ul></div>`;
+            }
+
+            html += '</div>';
+            document.getElementById('compareResult').innerHTML = html;
+        }
+
+        function renderCompareRow(label, leftVal, rightVal, diff, isText) {
+            let leftStyle = '';
+            let rightStyle = '';
+            if (!isText && diff !== 0) {
+                if (diff > 0) { leftStyle = 'color:#2e7d32;font-weight:bold;'; rightStyle = 'color:#c62828;'; }
+                else { leftStyle = 'color:#c62828;'; rightStyle = 'color:#2e7d32;font-weight:bold;'; }
+            }
+            const diffStr = diff === 0 ? '-' : (diff > 0 ? '+' + diff : diff);
+            const diffStyle = diff > 0 ? 'color:#2e7d32;' : (diff < 0 ? 'color:#c62828;' : 'color:#888;');
+            return `<tr style="border-bottom:1px solid #e8e0d0;"><td style="padding:10px;font-weight:bold;color:#666;">${escapeHtml(label)}</td><td style="padding:10px;text-align:center;${leftStyle}">${escapeHtml(String(leftVal))}</td><td style="padding:10px;text-align:center;${rightStyle}">${escapeHtml(String(rightVal))}</td><td style="padding:10px;text-align:center;${diffStyle}">${diffStr}</td></tr>`;
+        }
+
+        function rarityOrder(rarity) {
+            return {'金色': 5, '紫色': 4, '蓝色': 3, '绿色': 2, '白色': 1}[rarity] || 0;
+        }
+
+        // ===== Build 推荐 =====
+        async function loadPresetBuilds() {
+            const el = document.getElementById('buildResult');
+            el.innerHTML = '<div class="loading">加载预设搭配...</div>';
+            try {
+                const res = await fetch(`${API_BASE}/build/presets`);
+                const result = await res.json();
+                buildLoaded = true;
+                if (result.success) {
+                    renderBuildList(result.data.list || [], true);
+                } else {
+                    el.innerHTML = `<div class="empty-state"><h3>加载失败</h3><p>${escapeHtml(result.error)}</p></div>`;
+                }
+            } catch (e) {
+                el.innerHTML = '<div class="empty-state"><h3>网络错误</h3></div>';
+            }
+            loadFavoriteBuilds();
+        }
+
+        async function recommendBuild() {
+            const weapon = document.getElementById('buildWeapon').value;
+            const faction = document.getElementById('buildFaction').value;
+            const scene = document.getElementById('buildScene').value;
+            const el = document.getElementById('buildResult');
+            el.innerHTML = '<div class="loading">正在生成推荐搭配...</div>';
+
+            try {
+                const res = await fetch(`${API_BASE}/build/recommend?weaponType=${encodeURIComponent(weapon)}&faction=${encodeURIComponent(faction)}&scene=${encodeURIComponent(scene)}`);
+                const result = await res.json();
+                if (result.success && result.data && result.data.recommendation) {
+                    renderBuildList([result.data.recommendation], false);
+                } else {
+                    el.innerHTML = `<div class="empty-state"><h3>生成失败</h3><p>${escapeHtml(result.error || '未找到合适的搭配')}</p></div>`;
+                }
+            } catch (e) {
+                el.innerHTML = '<div class="empty-state"><h3>网络错误</h3></div>';
+            }
+        }
+
+        function renderBuildList(builds, isPreset) {
+            const el = document.getElementById('buildResult');
+            if (builds.length === 0) {
+                el.innerHTML = '<div class="empty-state"><h3>暂无搭配</h3></div>';
+                return;
+            }
+            el.innerHTML = builds.map((b, idx) => renderSingleBuild(b, isPreset, idx)).join('');
+        }
+
+        function renderSingleBuild(b, isPreset, idx) {
+            let html = `<div style="background:#faf8f3;border-radius:8px;padding:20px;margin-bottom:16px;border:1px solid #d4c5a9;">`;
+
+            // 头部
+            html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:2px solid #c9a227;padding-bottom:10px;">`;
+            html += `<div><div style="font-size:1.3em;font-weight:bold;color:#8b0000;">${escapeHtml(b.name)}</div>`;
+            html += `<div style="font-size:0.85em;color:#888;margin-top:4px;">${escapeHtml(b.scene || '通用')} · 难度：${escapeHtml(b.difficulty || '未知')}</div></div>`;
+            html += `<div style="text-align:right;"><div style="font-size:1.5em;font-weight:bold;color:#c9a227;">${b.overallScore || '-'}分</div>`;
+            html += `<div style="font-size:0.8em;color:#888;">综合评分</div></div>`;
+            html += `</div>`;
+
+            // 描述
+            if (b.description) {
+                html += `<div style="margin-bottom:12px;color:#555;line-height:1.6;">${escapeHtml(b.description)}</div>`;
+            }
+
+            // 核心武学
+            if (b.coreMartialArt) {
+                html += `<div style="margin-bottom:10px;"><strong style="color:#8b0000;">核心武学：</strong>`;
+                html += `<span class="card-tag tag-weapon">${escapeHtml(b.coreMartialArt.name)}</span>`;
+                html += `<span style="color:#888;font-size:0.85em;margin-left:8px;">${escapeHtml(b.coreMartialArt.weaponType)} · ${escapeHtml(b.coreMartialArt.faction || '')}</span></div>`;
+            }
+
+            // 心法
+            if (b.heartMethods && b.heartMethods.length > 0) {
+                html += `<div style="margin-bottom:10px;"><strong style="color:#8b0000;">心法搭配：</strong>`;
+                b.heartMethods.forEach(h => {
+                    html += `<span class="card-tag tag-heart" style="margin-right:6px;">${escapeHtml(h.name)}</span>`;
+                });
+                html += `</div>`;
+            }
+
+            // 装备
+            if (b.equipments && b.equipments.length > 0) {
+                html += `<div style="margin-bottom:10px;"><strong style="color:#8b0000;">推荐装备：</strong>`;
+                b.equipments.forEach(e => {
+                    html += `<span class="card-tag tag-equip" style="margin-right:6px;">${escapeHtml(e.name)}</span>`;
+                });
+                html += `</div>`;
+            }
+
+            // 属性优先级
+            if (b.statPriority && b.statPriority.length > 0) {
+                html += `<div style="margin-bottom:10px;"><strong style="color:#8b0000;">属性优先级：</strong>`;
+                html += b.statPriority.map(s => `<span style="color:#c9a227;font-weight:bold;">${escapeHtml(s)}</span>`).join(' > ');
+                html += `</div>`;
+            }
+
+            // 策略
+            if (b.strategy) {
+                html += `<div style="background:#f0ebe0;padding:10px 12px;border-radius:6px;margin-top:10px;color:#555;font-size:0.9em;line-height:1.6;"><strong>战斗策略：</strong>${escapeHtml(b.strategy)}</div>`;
+            }
+
+            // 保存按钮（仅非预设展示）
+            if (!isPreset) {
+                html += `<div style="margin-top:12px;text-align:right;">`;
+                html += `<button class="btn-search" onclick='saveBuildToFavorites(${JSON.stringify(b).replace(/'/g, "&#39;")})'>⭐ 保存到收藏</button>`;
+                html += `</div>`;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        // ===== Build 收藏 =====
+        const FAVORITE_KEY = 'yanyun_favorite_builds';
+
+        function saveBuildToFavorites(build) {
+            const favorites = JSON.parse(localStorage.getItem(FAVORITE_KEY) || '[]');
+            const record = {
+                id: Date.now(),
+                name: build.name,
+                savedAt: new Date().toLocaleString('zh-CN'),
+                scene: build.scene,
+                difficulty: build.difficulty,
+                coreMartialArt: build.coreMartialArt ? { name: build.coreMartialArt.name, weaponType: build.coreMartialArt.weaponType, faction: build.coreMartialArt.faction } : null,
+                heartMethods: (build.heartMethods || []).map(h => ({ name: h.name, type: h.type })),
+                equipments: (build.equipments || []).map(e => ({ name: e.name, slot: e.slot, rarity: e.rarity })),
+                statPriority: build.statPriority || [],
+                strategy: build.strategy || '',
+                description: build.description || ''
+            };
+            favorites.unshift(record);
+            if (favorites.length > 20) favorites.pop(); // 最多保存20个
+            localStorage.setItem(FAVORITE_KEY, JSON.stringify(favorites));
+            loadFavoriteBuilds();
+            alert('已保存到收藏！');
+        }
+
+        function loadFavoriteBuilds() {
+            const el = document.getElementById('favoriteBuilds');
+            const favorites = JSON.parse(localStorage.getItem(FAVORITE_KEY) || '[]');
+            if (favorites.length === 0) {
+                el.innerHTML = '<div class="empty-state" style="padding:30px;"><p>暂无收藏的 Build，生成推荐后可点击保存</p></div>';
+                return;
+            }
+            el.innerHTML = favorites.map(f => renderFavoriteItem(f)).join('');
+        }
+
+        function renderFavoriteItem(f) {
+            let html = `<div style="background:#faf8f3;border-radius:8px;padding:16px;margin-bottom:10px;border:1px solid #d4c5a9;display:flex;justify-content:space-between;align-items:flex-start;">`;
+            html += `<div style="flex:1;">`;
+            html += `<div style="font-weight:bold;color:#8b0000;margin-bottom:4px;">${escapeHtml(f.name)}</div>`;
+            html += `<div style="font-size:0.8em;color:#888;margin-bottom:6px;">收藏于 ${escapeHtml(f.savedAt)} · ${escapeHtml(f.scene || '通用')}</div>`;
+            if (f.coreMartialArt) {
+                html += `<div style="font-size:0.9em;color:#555;">核心：${escapeHtml(f.coreMartialArt.name)}`;
+                if (f.heartMethods && f.heartMethods.length > 0) {
+                    html += ` · 心法：${f.heartMethods.map(h => escapeHtml(h.name)).join('、')}`;
+                }
+                html += `</div>`;
+            }
+            if (f.statPriority && f.statPriority.length > 0) {
+                html += `<div style="font-size:0.85em;color:#888;margin-top:4px;">属性：${f.statPriority.map(s => escapeHtml(s)).join(' > ')}</div>`;
+            }
+            html += `</div>`;
+            html += `<div style="display:flex;flex-direction:column;gap:6px;">`;
+            html += `<button class="btn-reset" style="font-size:0.8em;padding:4px 10px;" onclick="deleteFavoriteBuild(${f.id})">删除</button>`;
+            html += `</div>`;
+            html += `</div>`;
+            return html;
+        }
+
+        function deleteFavoriteBuild(id) {
+            if (!confirm('确定删除这条收藏吗？')) return;
+            let favorites = JSON.parse(localStorage.getItem(FAVORITE_KEY) || '[]');
+            favorites = favorites.filter(f => f.id !== id);
+            localStorage.setItem(FAVORITE_KEY, JSON.stringify(favorites));
+            loadFavoriteBuilds();
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function truncate(text, maxLen) {
+            if (!text) return '';
+            return text.length > maxLen ? text.substring(0, maxLen) + '...' : text;
+        }
+
+        // 欢迎消息
+        addMessage('ai', '你好，少侠！我是燕云十六声攻略助手，可以为你解答武学搭配、心法选择、装备构建、副本攻略、奇术获取、探索任务等各类问题。\n\n你可以问我：\n• 九曲惊神枪怎么搭配心法？\n• 煞地惊雷副本怎么打？\n• 新手推荐什么武学？\n• 狮吼正声怎么获取？\n\n也可以点击下方标签浏览武学、心法、装备、奇术、副本、任务等完整图鉴数据。');
+    </script>
+</body>
+</html>

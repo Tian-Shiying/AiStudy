@@ -1,0 +1,152 @@
+[
+  {
+    "name": "狮吼正声",
+    "type": "奇术",
+    "category": "控制",
+    "description": "发出震耳欲聋的狮吼，对周围敌人造成音波伤害并使其眩晕。",
+    "effect": "造成范围音波伤害，眩晕敌人2秒，可打断部分技能。",
+    "acquisition": "将军祠内击钟习得",
+    "cooldown": "30秒",
+    "cost": "内力50"
+  },
+  {
+    "name": "凌云踏",
+    "type": "轻功",
+    "category": "位移",
+    "description": "基础轻功，可在空中短暂滑翔，大幅提升探索效率。",
+    "effect": "在空中按住跳跃键滑翔，滑翔距离与内力相关。",
+    "acquisition": "主线任务获取",
+    "cooldown": "无",
+    "cost": "持续消耗内力"
+  },
+  {
+    "name": "金蟾腾跃",
+    "type": "轻功",
+    "category": "位移",
+    "description": "进阶轻功，可在空中进行二次跳跃，配合凌云踏可实现长距离飞行。",
+    "effect": "空中按跳跃键进行二段跳，二段跳高度更高。",
+    "acquisition": "支线任务或奇遇获取",
+    "cooldown": "3秒",
+    "cost": "内力30"
+  },
+  {
+    "name": "飒沓流星",
+    "type": "轻功",
+    "category": "位移",
+    "description": "高速冲刺轻功，可快速接近敌人或脱离战斗。",
+    "effect": "向指定方向高速冲刺一段距离，期间无敌。",
+    "acquisition": "高级江湖任务获取",
+    "cooldown": "8秒",
+    "cost": "内力40"
+  },
+  {
+    "name": "杳无形",
+    "type": "轻功",
+    "category": "辅助",
+    "description": "隐身轻功，可在短时间内隐身，适合潜行和偷袭。",
+    "effect": "进入隐身状态5秒，隐身期间移动速度降低20%，攻击或受击显形。",
+    "acquisition": "江湖奇遇获取",
+    "cooldown": "20秒",
+    "cost": "内力60"
+  },
+  {
+    "name": "蛤蟆功",
+    "type": "奇术",
+    "category": "伤害",
+    "description": "蓄力后发出强力气功波，对直线敌人造成巨额伤害。",
+    "effect": "蓄力1.5秒后发出气功波，造成300%攻击力伤害，可穿透敌人。",
+    "acquisition": "野外首领掉落或奇遇",
+    "cooldown": "25秒",
+    "cost": "内力80"
+  },
+  {
+    "name": "神龙吐火",
+    "type": "奇术",
+    "category": "伤害",
+    "description": "喷吐火焰，对前方扇形区域造成持续火属性伤害。",
+    "effect": "前方扇形区域持续喷火3秒，每秒造成100%攻击力火伤，附加灼烧。",
+    "acquisition": "火系副本或奇遇",
+    "cooldown": "20秒",
+    "cost": "内力70 + 火材料"
+  },
+  {
+    "name": "太白醉月",
+    "type": "奇术",
+    "category": "辅助",
+    "description": "饮酒后进入醉态，短时间内大幅提升攻击力但降低命中率。",
+    "effect": "攻击力+30%，命中率-10%，持续15秒。",
+    "acquisition": "酒馆任务或奇遇",
+    "cooldown": "45秒",
+    "cost": "酒1瓶"
+  },
+  {
+    "name": "摄星拿月",
+    "type": "奇术",
+    "category": "探索",
+    "description": "隔空取物之术，可偷取NPC物品或远程拾取宝箱。",
+    "effect": "对目标使用可偷取物品，对宝箱使用可远程开启。",
+    "acquisition": "主线剧情任务获取",
+    "cooldown": "10秒",
+    "cost": "内力20"
+  },
+  {
+    "name": "听风辨位",
+    "type": "奇术",
+    "category": "探索",
+    "description": "感知周围隐藏的物品和敌人，探索时极为实用。",
+    "effect": "显示周围30米内的宝箱、蹊跷、隐藏敌人位置，持续10秒。",
+    "acquisition": "探索任务或奇遇",
+    "cooldown": "15秒",
+    "cost": "内力30"
+  },
+  {
+    "name": "萤火晖夜",
+    "type": "奇术",
+    "category": "探索",
+    "description": "召唤萤火照亮黑暗区域，夜间探索和地下洞穴必备。",
+    "effect": "召唤萤火跟随玩家30秒，照亮周围区域，可驱散部分黑暗诅咒。",
+    "acquisition": "夜间探索任务获取",
+    "cooldown": "60秒",
+    "cost": "内力40"
+  },
+  {
+    "name": "点穴",
+    "type": "奇术",
+    "category": "控制",
+    "description": "点中敌人穴位使其定身，是百鬼打穴手的基础技法。",
+    "effect": "定身目标3秒，定身期间目标无法移动和攻击。",
+    "acquisition": "百鬼打穴手配套习得",
+    "cooldown": "12秒",
+    "cost": "内力35"
+  },
+  {
+    "name": "金钟罩",
+    "type": "奇术",
+    "category": "辅助",
+    "description": "运转内力形成护体金钟，短时间内免疫控制并减伤。",
+    "effect": "免疫控制5秒，受到伤害降低50%。",
+    "acquisition": "天泉门派任务获取",
+    "cooldown": "40秒",
+    "cost": "内力80"
+  },
+  {
+    "name": "回春术",
+    "type": "奇术",
+    "category": "辅助",
+    "description": "运转内力治疗自身，单体恢复技能。",
+    "effect": "恢复自身30%气血，可驱散1个负面状态。",
+    "acquisition": "醉花阴门派或药师任务",
+    "cooldown": "25秒",
+    "cost": "内力60"
+  },
+  {
+    "name": "乘风",
+    "type": "奇术",
+    "category": "位移",
+    "description": "借助风力快速移动，可在水面上短暂滑行。",
+    "effect": "向指定方向快速移动，可跨越水面和较宽沟壑。",
+    "acquisition": "开封地区探索任务获取",
+    "cooldown": "6秒",
+    "cost": "内力25"
+  }
+]
