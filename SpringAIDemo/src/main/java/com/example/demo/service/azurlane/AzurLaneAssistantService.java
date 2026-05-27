@@ -1,43 +1,37 @@
-package com.example.demo.service.impl;
+package com.example.demo.service.azurlane;
 
 import com.example.demo.config.GameAssistantConfig;
-import com.example.demo.service.AzurLaneAssistantService;
-import com.example.demo.service.WikiCrawlerService;
+import com.example.demo.service.wiki.WikiCrawlerService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
-import lombok.RequiredArgsConstructor;
 import org.springframework.ai.deepseek.DeepSeekChatModel;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
 /**
- * 碧蓝航线攻略助手服务实现类
+ * 碧蓝航线攻略助手服务
  * 组合 WIKI 抓取服务与 DeepSeek AI 模型提供问答能力
  */
 @Service
 @RequiredArgsConstructor
-public class AzurLaneAssistantServiceImpl implements AzurLaneAssistantService {
+public class AzurLaneAssistantService {
 
     private final DeepSeekChatModel chatModel;
     private final WikiCrawlerService wikiCrawlerService;
 
-    @Override
     public String askGuide(String question) {
         String promptText = buildPrompt(question);
         return chatModel.call(promptText);
     }
 
-    @Override
     public Flux<ChatResponse> askGuideStream(String question) {
         String promptText = buildPrompt(question);
         Prompt prompt = new Prompt(new UserMessage(promptText));
         return chatModel.stream(prompt);
     }
 
-    /**
-     * 构建 Prompt 文本
-     */
     private String buildPrompt(String question) {
         WikiCrawlerService.WikiInfo wikiInfo = wikiCrawlerService.fetchWikiInfo();
         String wikiContext = buildWikiContext(wikiInfo);
@@ -50,19 +44,14 @@ public class AzurLaneAssistantServiceImpl implements AzurLaneAssistantService {
         );
     }
 
-    @Override
     public WikiCrawlerService.WikiInfo getCurrentWikiInfo() {
         return wikiCrawlerService.fetchWikiInfo();
     }
 
-    @Override
     public WikiCrawlerService.WikiInfo refreshWikiInfo() {
         return wikiCrawlerService.refreshWikiInfo();
     }
 
-    /**
-     * 构建 WIKI 上下文字符串
-     */
     private String buildWikiContext(WikiCrawlerService.WikiInfo wikiInfo) {
         String formatted = wikiInfo.toFormattedString();
         if (formatted.isBlank()) {

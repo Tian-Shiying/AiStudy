@@ -1,6 +1,6 @@
 package com.example.demo.controller;
 
-import com.example.demo.service.GameAssistantService;
+import com.example.demo.service.game.GameAssistantService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.web.bind.annotation.*;

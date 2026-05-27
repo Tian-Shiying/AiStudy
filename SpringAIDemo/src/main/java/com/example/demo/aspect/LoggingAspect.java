@@ -1,4 +1,4 @@
-package com.example.demo.config;
+package com.example.demo.aspect;
 
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -25,9 +25,9 @@ public class LoggingAspect {
     }
 
     /**
-     * 拦截 WikiCrawlerServiceImpl 的所有公共方法
+     * 拦截 WikiCrawlerService 的所有公共方法
      */
-    @Around("execution(* com.example.demo.service.impl.WikiCrawlerServiceImpl.*(..))")
+    @Around("execution(* com.example.demo.service.wiki.WikiCrawlerService.*(..))")
     public Object logWikiService(ProceedingJoinPoint joinPoint) throws Throwable {
         return logServiceExecution(joinPoint, "[Wiki-Crawl]");
     }

@@ -1,7 +1,7 @@
 package com.example.demo.controller;
 
-import com.example.demo.service.AzurLaneAssistantService;
-import com.example.demo.service.WikiCrawlerService;
+import com.example.demo.service.azurlane.AzurLaneAssistantService;
+import com.example.demo.service.wiki.WikiCrawlerService;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
