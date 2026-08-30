@@ -34,9 +34,6 @@
         .refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
         /* AI 问答 */
-        .mode-switch { display: flex; gap: 8px; margin-bottom: 15px; }
-        .mode-btn { flex: 1; padding: 9px; background: #f0f0f0; border: 2px solid transparent; border-radius: 8px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
-        .mode-btn.active { background: #e3f2fd; border-color: #4FC3F7; color: #1565C0; font-weight: bold; }
         textarea { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; transition: border-color 0.3s; resize: vertical; min-height: 90px; font-family: inherit; }
         textarea:focus { outline: none; border-color: #4FC3F7; }
         .submit-btn { background: linear-gradient(135deg, #4FC3F7 0%, #29B6F6 100%); color: white; padding: 12px 28px; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; transition: all 0.3s; width: 100%; font-weight: bold; margin-top: 10px; }
@@ -114,6 +111,64 @@
         .modal-tag { padding: 3px 10px; border-radius: 12px; font-size: 12px; }
         .modal-tag.rarity { color: white; font-weight: bold; }
 
+        /* 对比器 */
+        .compare-inputs { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+        .compare-inputs select { flex: 1; min-width: 140px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+        .compare-btn { background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%); color: white; padding: 10px 24px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: bold; }
+        .compare-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,152,0,0.4); }
+        .compare-result { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .compare-card { background: #f8f9fa; border-radius: 10px; padding: 16px; border: 2px solid #e0e0e0; }
+        .compare-card.winner { border-color: #4CAF50; background: #f1f8e9; }
+        .compare-card h4 { color: #1e3c72; margin-bottom: 10px; font-size: 16px; }
+        .compare-card .adv-list { list-style: none; padding: 0; }
+        .compare-card .adv-list li { padding: 4px 0; color: #2e7d32; font-size: 13px; }
+        .compare-card .adv-list li::before { content: '✓ '; }
+        .compare-verdict { grid-column: 1 / -1; background: #e3f2fd; border-radius: 10px; padding: 14px; margin-top: 4px; }
+        .compare-verdict h4 { color: #1565C0; margin-bottom: 6px; }
+        .compare-verdict p { font-size: 14px; color: #333; line-height: 1.6; }
+        .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+        .compare-row-label { grid-column: 1 / -1; font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 2px; }
+        .compare-row-left, .compare-row-right { font-size: 13px; color: #333; padding: 6px 10px; background: #fff; border-radius: 6px; }
+
+        /* 舰队编成 */
+        .scene-select { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .scene-btn { padding: 8px 16px; border: 2px solid #ddd; border-radius: 20px; background: white; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+        .scene-btn:hover { border-color: #4FC3F7; }
+        .scene-btn.active { background: linear-gradient(135deg, #4FC3F7 0%, #29B6F6 100%); color: white; border-color: #29B6F6; }
+        .fleet-section { margin-bottom: 16px; }
+        .fleet-section-title { font-size: 15px; font-weight: bold; color: #1e3c72; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        .fleet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+        .fleet-card { background: white; border-radius: 10px; padding: 12px; border: 2px solid #e0e0e0; text-align: center; }
+        .fleet-card .fleet-name { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+        .fleet-card .fleet-type { font-size: 12px; color: #666; background: #f0f0f0; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+        .fleet-card .fleet-role { font-size: 11px; color: #4FC3F7; margin-top: 4px; }
+        .fleet-tips { background: #fff8e1; border-radius: 8px; padding: 12px; margin-top: 12px; }
+        .fleet-tips h4 { color: #e65100; margin-bottom: 8px; font-size: 14px; }
+        .fleet-tips ul { margin-left: 16px; font-size: 13px; color: #333; }
+        .fleet-tips li { margin: 3px 0; }
+        .fleet-strategy { background: #e8f5e9; border-radius: 8px; padding: 12px; margin-top: 12px; }
+        .fleet-strategy h4 { color: #2e7d32; margin-bottom: 8px; font-size: 14px; }
+        .fleet-strategy p { font-size: 13px; color: #333; line-height: 1.7; }
+
+        /* 装备推荐 */
+        .equip-rec-input { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .equip-rec-input select { flex: 1; min-width: 180px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+        .equip-rec-btn { background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%); color: white; padding: 10px 24px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: bold; }
+        .equip-rec-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(156,39,176,0.4); }
+        .equip-rec-result { display: none; }
+        .equip-rec-result.show { display: block; }
+        .equip-slot { margin-bottom: 14px; }
+        .equip-slot-title { font-size: 14px; font-weight: bold; color: #1e3c72; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .equip-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+        .equip-rec-card { background: white; border-radius: 8px; padding: 10px; border: 2px solid #e0e0e0; font-size: 13px; }
+        .equip-rec-card.t0 { border-color: #ff9800; }
+        .equip-rec-card .rec-name { font-weight: bold; color: #333; margin-bottom: 3px; }
+        .equip-rec-card .rec-stats { color: #4CAF50; font-size: 12px; }
+        .equip-rec-card .rec-obtain { color: #999; font-size: 11px; margin-top: 3px; }
+        .equip-strategy { background: #f3e5f5; border-radius: 8px; padding: 12px; margin-top: 12px; }
+        .equip-strategy h4 { color: #7b1fa2; margin-bottom: 6px; font-size: 14px; }
+        .equip-strategy p { font-size: 13px; color: #333; line-height: 1.7; white-space: pre-wrap; }
+
         @media (max-width: 600px) {
             .tab-btn { font-size: 12px; padding: 8px 4px; }
             .ship-grid { grid-template-columns: repeat(2, 1fr); }
@@ -166,9 +221,62 @@
             background: #1e3c72;
             color: #fff;
         }
+        /* ===== 聊天式 AI 面板 ===== */
+        .chat-layout { display: flex; gap: 16px; height: 720px; }
+        .chat-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .chat-sidebar { width: 260px; display: flex; flex-direction: column; gap: 12px; }
+        .chat-messages { flex: 1; overflow-y: auto; padding: 16px; background: #f8fbff; border-radius: 10px; border: 1px solid #e3f2fd; }
+        .message { margin-bottom: 14px; max-width: 88%; animation: fadeIn 0.25s; }
+        .message.user { margin-left: auto; text-align: right; }
+        .message.ai { margin-right: auto; }
+        .message-bubble { display: inline-block; padding: 11px 15px; border-radius: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; text-align: left; }
+        .message.user .message-bubble { background: linear-gradient(135deg, #4FC3F7 0%, #29B6F6 100%); color: white; border-bottom-right-radius: 4px; }
+        .message.ai .message-bubble { background: white; color: #333; border: 1px solid #e3f2fd; border-bottom-left-radius: 4px; }
+        .message-time { font-size: 0.7em; color: #999; margin-top: 4px; }
+        .chat-input-area { display: flex; gap: 8px; margin-top: 12px; align-items: flex-start; }
+        .chat-input { flex: 1; padding: 10px 14px; border: 2px solid #ddd; border-radius: 10px; font-size: 14px; font-family: inherit; resize: none; min-height: 54px; max-height: 120px; }
+        .chat-input:focus { outline: none; border-color: #4FC3F7; }
+        .chat-actions { display: flex; gap: 8px; }
+        .chat-actions button { padding: 10px 16px; border: none; border-radius: 8px; font-size: 13px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .btn-send { background: linear-gradient(135deg, #4FC3F7 0%, #29B6F6 100%); color: white; font-weight: bold; }
+        .btn-send:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(79,195,247,0.35); }
+        .btn-send:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-clear { background: #f5f5f5; color: #666; border: 1px solid #ddd !important; }
+        .btn-clear:hover { background: #eee; }
+        .btn-stop { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a !important; }
+        .quick-questions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .quick-questions button { padding: 6px 12px; background: #e3f2fd; color: #1565C0; border: none; border-radius: 16px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+        .quick-questions button:hover { background: #bbdefb; }
+        .chat-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .chat-toolbar-title { font-size: 1.1em; color: #333; font-weight: bold; }
+        .chat-toolbar-links a { font-size: 12px; color: #0277bd; text-decoration: none; margin-left: 10px; background: #e1f5fe; padding: 4px 10px; border-radius: 6px; }
+        .chat-toolbar-links a:hover { background: #b3e5fc; }
+        .sidebar-card { background: #f8fbff; border-radius: 10px; padding: 12px; border: 1px solid #e3f2fd; flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+        .sidebar-card h4 { color: #1e3c72; font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        .sidebar-list { overflow-y: auto; flex: 1; }
+        .sidebar-item { padding: 8px; background: white; border-radius: 6px; margin-bottom: 6px; font-size: 12px; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; }
+        .sidebar-item:hover { border-color: #4FC3F7; }
+        .sidebar-item-title { color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sidebar-item-meta { color: #999; font-size: 11px; margin-top: 2px; }
+        .empty-sidebar { color: #999; text-align: center; padding: 20px; font-size: 12px; }
+        .msg-actions { margin-top: 8px; display: flex; gap: 6px; }
+        .msg-actions button { padding: 4px 10px; font-size: 11px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer; color: #666; }
+        .msg-actions button:hover { background: #f0f7ff; border-color: #4FC3F7; color: #1565C0; }
+        .typing { display: flex; gap: 4px; align-items: center; padding: 12px 16px; }
+        .typing span { width: 7px; height: 7px; background: #4FC3F7; border-radius: 50%; animation: typing 1.2s infinite ease-in-out; }
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing { 0%,80%,100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+
+        @media (max-width: 900px) {
+            .chat-layout { flex-direction: column; height: auto; }
+            .chat-sidebar { width: 100%; flex-direction: row; }
+            .sidebar-card { flex: 1; min-height: 160px; }
+        }
         @media (max-width: 600px) {
             .global-nav { flex-wrap: wrap; gap: 8px; justify-content: center; }
             .global-nav .nav-title { font-size: 0.95em; }
+            .chat-sidebar { flex-direction: column; }
         }
     </style>
 </head>
@@ -183,7 +291,9 @@
                     <option value="">切换游戏</option>
                     <option value="yanyun-assistant.html">燕云十六声</option>
                     <option value="azur-lane-assistant.html" selected>碧蓝航线</option>
+                    <option value="wuthering-assistant.html">鸣潮</option>
                     <option value="game-assistant.html">通用助手</option>
+                    <option value="user-center.html">👤 用户中心</option>
                 </select>
             </div>
         </nav>
@@ -195,10 +305,15 @@
 
         <!-- Tab 导航 -->
         <div class="tab-nav">
-            <button class="tab-btn active" onclick="switchTab('wiki')">📋 WIKI信息</button>
+            <button class="tab-btn active" onclick="switchTab('wiki')">📋 WIKI</button>
             <button class="tab-btn" onclick="switchTab('chat')">💬 AI问答</button>
-            <button class="tab-btn" onclick="switchTab('ships')">🚢 舰船图鉴</button>
-            <button class="tab-btn" onclick="switchTab('equip')">⚔️ 装备图鉴</button>
+            <button class="tab-btn" onclick="switchTab('ships')">🚢 舰船</button>
+            <button class="tab-btn" onclick="switchTab('equip')">⚔️ 装备</button>
+            <button class="tab-btn" onclick="switchTab('compare')">⚖️ 对比</button>
+            <button class="tab-btn" onclick="switchTab('fleet')">🛡️ 编成</button>
+            <button class="tab-btn" onclick="switchTab('equiprec')">🎯 推荐</button>
+            <button class="tab-btn" onclick="switchTab('planning')">🔬 科研&建造</button>
+            <button class="tab-btn" onclick="switchTab('faq')">❓ 新手FAQ</button>
         </div>
 
         <!-- WIKI 面板 -->
@@ -210,6 +325,25 @@
                     <button class="refresh-btn" id="refresh-btn" onclick="refreshWiki()">🔄 刷新</button>
                 </div>
                 <div class="wiki-content empty" id="wiki-content">正在获取 WIKI 信息...</div>
+            </div>
+            <!-- 数据概览 -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0;">
+                <div style="background:#f0f7ff;border-radius:10px;padding:14px;text-align:center;">
+                    <div style="font-size:1.6em;font-weight:bold;color:#1e3c72;" id="stat-ships">—</div>
+                    <div style="font-size:0.8em;color:#666;margin-top:4px;">收录舰船</div>
+                </div>
+                <div style="background:#f0f7ff;border-radius:10px;padding:14px;text-align:center;">
+                    <div style="font-size:1.6em;font-weight:bold;color:#1e3c72;" id="stat-equips">—</div>
+                    <div style="font-size:0.8em;color:#666;margin-top:4px;">收录装备</div>
+                </div>
+                <div style="background:#f0f7ff;border-radius:10px;padding:14px;text-align:center;">
+                    <div style="font-size:1.6em;font-weight:bold;color:#1e3c72;" id="stat-factions">—</div>
+                    <div style="font-size:0.8em;color:#666;margin-top:4px;">阵营</div>
+                </div>
+                <div style="background:#f0f7ff;border-radius:10px;padding:14px;text-align:center;">
+                    <div style="font-size:1.6em;font-weight:bold;color:#1e3c72;" id="stat-types">—</div>
+                    <div style="font-size:0.8em;color:#666;margin-top:4px;">舰种</div>
+                </div>
             </div>
             <div class="tips">
                 <strong>💡 WIKI 信息说明</strong>
@@ -223,26 +357,47 @@
 
         <!-- AI 问答面板 -->
         <div id="panel-chat" class="panel">
-            <div class="mode-switch">
-                <button class="mode-btn active" id="mode-sync" onclick="switchMode('sync')">💬 同步问答</button>
-                <button class="mode-btn" id="mode-stream" onclick="switchMode('stream')">⚡ 流式问答</button>
+            <div class="quick-questions">
+                <button onclick="askQuick('新手怎么开局？')">🌱 新手开局</button>
+                <button onclick="askQuick('每日该做什么？')">📅 每日任务</button>
+                <button onclick="askQuick('当前有什么活动？')">🎉 当前活动</button>
+                <button onclick="askQuick('推荐一套推图阵容')">🛡️ 推图阵容</button>
+                <button onclick="askQuick('推荐一艘值得培养的战列舰')">⚓ 战列推荐</button>
             </div>
-            <div class="form-group">
-                <label>你的问题</label>
-                <textarea id="question-input" placeholder="例如：当前有什么活动？&#10;例如：今天该打什么副本？&#10;例如：新手怎么开局？"></textarea>
-            </div>
-            <button class="submit-btn" id="submit-btn" onclick="submitQuestion()">获取攻略</button>
-            <div id="result-container" class="result-container">
-                <div class="result-title">攻略答案</div>
-                <div class="result-content" id="result-content"></div>
-            </div>
-            <div class="tips" style="margin-top:20px">
-                <strong>💡 提问小贴士</strong>
-                <ul>
-                    <li>活动相关问题会优先结合 WIKI 最新活动信息回答</li>
-                    <li>可以询问当前活动的时间、奖励、推荐打法</li>
-                    <li>也可以问舰船培养、装备搭配、舰队编成等通用问题</li>
-                </ul>
+            <div class="chat-layout">
+                <div class="chat-main">
+                    <div class="chat-toolbar">
+                        <span class="chat-toolbar-title">💬 AI 攻略问答</span>
+                        <div class="chat-toolbar-links">
+                            <a href="user-center.html?tab=history">💬 问答历史</a>
+                            <a href="user-center.html">⭐ 我的收藏</a>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai">
+                            <div class="message-bubble">你好，指挥官！我是碧蓝航线攻略助手，可以帮你解答活动攻略、舰船培养、装备搭配、舰队编成等问题。有什么可以帮你的吗？</div>
+                            <div class="message-time">刚刚</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <textarea class="chat-input" id="chat-input" placeholder="输入你的问题，按 Enter 发送..." onkeydown="handleChatKey(event)"></textarea>
+                        <div class="chat-actions">
+                            <button class="btn-send" id="btn-send" onclick="sendChat()">发送</button>
+                            <button class="btn-stop" id="btn-stop" onclick="stopChat()" style="display:none;">停止</button>
+                            <button class="btn-clear" onclick="clearChat()">清空</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-sidebar">
+                    <div class="sidebar-card">
+                        <h4>🕐 最近问答</h4>
+                        <div class="sidebar-list" id="sidebar-history"><div class="empty-sidebar">加载中...</div></div>
+                    </div>
+                    <div class="sidebar-card">
+                        <h4>⭐ 我的收藏</h4>
+                        <div class="sidebar-list" id="sidebar-favorites"><div class="empty-sidebar">加载中...</div></div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -259,6 +414,10 @@
                 <select id="ship-rarity-filter" onchange="filterShips()">
                     <option value="">全部稀有度</option>
                 </select>
+                <label style="display:flex;align-items:center;gap:6px;color:#fff;font-size:0.9em;cursor:pointer;">
+                    <input type="checkbox" id="ship-buildable-filter" onchange="filterShips()" style="cursor:pointer;">
+                    仅可建造
+                </label>
                 <button class="clear-btn" onclick="clearShipFilters()">清除筛选</button>
                 <span class="count-badge" id="ship-count">加载中...</span>
             </div>
@@ -277,6 +436,124 @@
             </div>
             <div class="equip-grid" id="equip-grid">加载中...</div>
         </div>
+
+        <!-- 舰船/装备对比器面板 -->
+        <div id="panel-compare" class="panel">
+            <div class="scene-select" style="margin-bottom:16px;">
+                <button class="scene-btn active" data-compare="ship" onclick="switchCompareMode(this)">🚢 舰船对比</button>
+                <button class="scene-btn" data-compare="equipment" onclick="switchCompareMode(this)">⚔️ 装备对比</button>
+            </div>
+            <div id="compare-ship-section">
+                <h3 style="color:#1e3c72;margin-bottom:12px;">⚖️ 舰船对比器</h3>
+                <div class="compare-inputs">
+                    <select id="compare-left">
+                        <option value="">选择舰船 A</option>
+                    </select>
+                    <span style="font-size:18px;color:#999;">VS</span>
+                    <select id="compare-right">
+                        <option value="">选择舰船 B</option>
+                    </select>
+                    <button class="compare-btn" onclick="doCompare()">开始对比</button>
+                </div>
+                <div id="compare-result"></div>
+            </div>
+            <div id="compare-equipment-section" style="display:none;">
+                <h3 style="color:#1e3c72;margin-bottom:12px;">⚔️ 装备对比器</h3>
+                <div class="compare-inputs">
+                    <select id="compare-equip-left">
+                        <option value="">选择装备 A</option>
+                    </select>
+                    <span style="font-size:18px;color:#999;">VS</span>
+                    <select id="compare-equip-right">
+                        <option value="">选择装备 B</option>
+                    </select>
+                    <button class="compare-btn" onclick="doEquipmentCompare()">开始对比</button>
+                </div>
+                <div id="compare-equip-result"></div>
+            </div>
+            <div class="tips" style="margin-top:16px">
+                <strong>💡 对比说明</strong>
+                <ul>
+                    <li>舰船对比维度：稀有度、舰种、定位、获取方式、特殊标签</li>
+                    <li>装备对比维度：类型、属性、适用舰种、获取方式、评级</li>
+                    <li>优势项用 ✓ 标记，帮助快速决策培养/获取方向</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 舰队编成面板 -->
+        <div id="panel-fleet" class="panel">
+            <h3 style="color:#1e3c72;margin-bottom:12px;">🛡️ 舰队编成推荐</h3>
+            <div class="scene-select">
+                <button class="scene-btn active" data-scene="general" onclick="switchScene(this)">📖 通用推图</button>
+                <button class="scene-btn" data-scene="boss" onclick="switchScene(this)">👹 BOSS战</button>
+                <button class="scene-btn" data-scene="farming" onclick="switchScene(this)">⚡ 低耗速刷</button>
+                <button class="scene-btn" data-scene="exercise" onclick="switchScene(this)">⚔️ 演习</button>
+                <button class="scene-btn" data-scene="sub" onclick="switchScene(this)">🔱 潜艇</button>
+            </div>
+            <div id="fleet-result"></div>
+            <div class="tips" style="margin-top:16px">
+                <strong>💡 编成说明</strong>
+                <ul>
+                    <li>推荐编队基于内置规则算法，根据舰船定位智能匹配</li>
+                    <li>不同场景侧重点不同：BOSS战重输出、低耗重省油、演习重先手</li>
+                    <li>实际编队请结合自己船坞和培养进度调整</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 装备推荐面板 -->
+        <div id="panel-equiprec" class="panel">
+            <h3 style="color:#1e3c72;margin-bottom:12px;">🎯 装备推荐</h3>
+            <div class="equip-rec-input">
+                <select id="equiprec-ship">
+                    <option value="">选择舰船</option>
+                </select>
+                <button class="equip-rec-btn" onclick="doEquipRecommend()">获取推荐</button>
+            </div>
+            <div id="equiprec-result" class="equip-rec-result"></div>
+            <div class="tips" style="margin-top:16px">
+                <strong>💡 推荐说明</strong>
+                <ul>
+                    <li>根据舰船类型和定位推荐适配装备</li>
+                    <li>T0装备优先推荐，兼顾获取难度</li>
+                    <li>承伤船优先生存设备，输出船优先攻击设备</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 科研 & 建造面板 -->
+        <div id="panel-planning" class="panel">
+            <h3 style="color:#1e3c72;margin-bottom:12px;">🔬 科研 & 建造规划</h3>
+            <div class="scene-select" style="margin-bottom:16px;">
+                <button class="scene-btn active" data-plan="research" onclick="switchPlan(this)">🔬 科研推荐</button>
+                <button class="scene-btn" data-plan="build-heavy" onclick="switchPlan(this)">⚓ 重型建造</button>
+                <button class="scene-btn" data-plan="build-light" onclick="switchPlan(this)">🌊 轻型建造</button>
+                <button class="scene-btn" data-plan="build-special" onclick="switchPlan(this)">✈️ 特型建造</button>
+            </div>
+            <div id="planning-result"></div>
+            <div class="tips" style="margin-top:16px">
+                <strong>💡 规划说明</strong>
+                <ul>
+                    <li>科研推荐基于舰船稀有度和定位排序，优先追赶高强度科研船</li>
+                    <li>建造推荐按建造池分类，方便你集中资源抽取目标舰船</li>
+                    <li>实际规划请结合自己船坞和培养进度调整</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 新手 FAQ 面板 -->
+        <div id="panel-faq" class="panel">
+            <h3 style="color:#1e3c72;margin-bottom:12px;">❓ 新手常见问题</h3>
+            <div id="faq-list"></div>
+            <div class="tips" style="margin-top:16px">
+                <strong>💡 还有更多问题？</strong>
+                <ul>
+                    <li>点击上方任意问题查看答案</li>
+                    <li>也可以直接在“AI问答”面板输入你的问题，我会结合 WIKI 信息为你解答</li>
+                </ul>
+            </div>
+        </div>
     </div>
 
     <!-- 舰船详情弹窗 -->
@@ -290,13 +567,43 @@
 
     <script>
         const API_BASE = `${window.location.protocol}//${window.location.host}/azur-lane`;
-        let currentMode = 'sync';
         let allShips = [];
         let allEquipments = [];
         let shipTypes = [];
         let shipFactions = [];
         let shipRarities = [];
         let equipTypes = [];
+
+        // ==================== 聊天状态 ====================
+        let chatHistory = [];
+        let chatAbortController = null;
+        let currentAssistantMessage = null;
+
+        // ==================== 用户系统通用工具 ====================
+        function getDeviceId() {
+            let id = localStorage.getItem('game_assistant_device_id');
+            if (!id) {
+                id = 'dev_' + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+                localStorage.setItem('game_assistant_device_id', id);
+            }
+            return id;
+        }
+        async function saveFavorite(type, title, content, sourceGame, relatedName, tags) {
+            const item = { deviceId: getDeviceId(), type, title, content, sourceGame, relatedName: relatedName || '', tags: tags || [], createTime: Date.now() };
+            try {
+                await fetch('/user/favorites', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });
+            } catch (e) { console.warn('同步收藏失败', e); }
+        }
+        async function saveChatHistory(game, question, answer) {
+            const item = { deviceId: getDeviceId(), game, question, answer, timestamp: Date.now() };
+            try {
+                await fetch('/user/history', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });
+            } catch (e) { console.warn('同步历史失败', e); }
+        }
+        function escapeJs(str) {
+            if (!str) return '';
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n').replace(/\r/g, '\\r');
+        }
 
         // ==================== Tab 切换 ====================
         function switchTab(tab) {
@@ -306,6 +613,14 @@
             document.getElementById('panel-' + tab).classList.add('active');
             if (tab === 'ships' && allShips.length === 0) loadShips();
             if (tab === 'equip' && allEquipments.length === 0) loadEquipments();
+            if (tab === 'compare' && allShips.length === 0) loadShips().then(() => { populateCompareSelects(); populateEquipmentCompareSelects(); });
+            if (tab === 'compare' && allShips.length > 0) { populateCompareSelects(); populateEquipmentCompareSelects(); }
+            if (tab === 'fleet') loadFleet('general');
+            if (tab === 'equiprec' && allShips.length === 0) loadShips().then(() => populateEquipRecSelect());
+            if (tab === 'equiprec' && allShips.length > 0) populateEquipRecSelect();
+            if (tab === 'chat') { loadSidebarHistory(); loadSidebarFavorites(); }
+            if (tab === 'planning') loadPlanning('research');
+            if (tab === 'faq') renderFaq();
         }
 
         // ==================== WIKI ====================
@@ -331,6 +646,27 @@
             } catch (e) { document.getElementById('wiki-content').textContent = '加载失败：' + e.message; }
         }
 
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API_BASE}/wiki-data/stats`);
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('stat-ships').textContent = data.data.shipCount || 0;
+                    document.getElementById('stat-equips').textContent = data.data.equipmentCount || 0;
+                }
+            } catch (e) { console.warn('加载统计失败', e); }
+            try {
+                const [fRes, tRes] = await Promise.all([
+                    fetch(`${API_BASE}/ships/factions`),
+                    fetch(`${API_BASE}/ships/types`)
+                ]);
+                const fData = await fRes.json();
+                const tData = await tRes.json();
+                if (fData.success) document.getElementById('stat-factions').textContent = fData.data.length || 0;
+                if (tData.success) document.getElementById('stat-types').textContent = tData.data.length || 0;
+            } catch (e) { console.warn('加载分类统计失败', e); }
+        }
+
         async function refreshWiki() {
             const btn = document.getElementById('refresh-btn');
             btn.disabled = true; btn.textContent = '刷新中...';
@@ -347,42 +683,66 @@
             finally { btn.disabled = false; btn.textContent = '🔄 刷新'; }
         }
 
-        // ==================== AI 问答 ====================
-        function switchMode(mode) {
-            currentMode = mode;
-            document.getElementById('mode-sync').classList.toggle('active', mode === 'sync');
-            document.getElementById('mode-stream').classList.toggle('active', mode === 'stream');
+        // ==================== AI 问答（聊天式 + 多轮对话） ====================
+        function handleChatKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendChat();
+            }
         }
 
-        async function submitQuestion() {
-            const question = document.getElementById('question-input').value.trim();
-            if (!question) { alert('请输入问题'); return; }
-            const btn = document.getElementById('submit-btn');
-            const container = document.getElementById('result-container');
-            const content = document.getElementById('result-content');
-            btn.disabled = true;
-            container.classList.add('show');
-            if (currentMode === 'sync') { content.innerHTML = '<div class="loading">AI思考中</div>'; await submitSync(question); }
-            else { content.innerHTML = '<div class="loading">AI输出中</div>'; await submitStream(question); }
-            btn.disabled = false;
+        function askQuick(question) {
+            document.getElementById('chat-input').value = question;
+            sendChat();
         }
 
-        async function submitSync(question) {
-            try {
-                const res = await fetch(`${API_BASE}/guide?question=${encodeURIComponent(question)}`);
-                const data = await res.json();
-                document.getElementById('result-content').innerHTML = data.success ? renderMarkdown(data.data.content) : `<div class="error">${data.error}</div>`;
-            } catch (e) { document.getElementById('result-content').innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        function clearChat() {
+            if (!confirm('确定要清空当前对话吗？')) return;
+            chatHistory = [];
+            currentAssistantMessage = null;
+            document.getElementById('chat-messages').innerHTML = `
+                <div class="message ai">
+                    <div class="message-bubble">你好，指挥官！我是碧蓝航线攻略助手，可以帮你解答活动攻略、舰船培养、装备搭配、舰队编成等问题。有什么可以帮你的吗？</div>
+                    <div class="message-time">刚刚</div>
+                </div>`;
         }
 
-        async function submitStream(question) {
-            const content = document.getElementById('result-content');
+        function stopChat() {
+            if (chatAbortController) {
+                chatAbortController.abort();
+                chatAbortController = null;
+            }
+            document.getElementById('btn-send').disabled = false;
+            document.getElementById('btn-stop').style.display = 'none';
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chat-input');
+            const question = input.value.trim();
+            if (!question) return;
+
+            input.value = '';
+            appendMessage('user', question);
+            chatHistory.push({ role: 'user', content: question });
+
+            const sendBtn = document.getElementById('btn-send');
+            const stopBtn = document.getElementById('btn-stop');
+            sendBtn.disabled = true;
+            stopBtn.style.display = 'inline-block';
+
+            const msgEl = appendMessage('ai', '', true);
+            currentAssistantMessage = msgEl;
             let fullText = '';
+            chatAbortController = new AbortController();
+
             try {
-                const res = await fetch(`${API_BASE}/guide/stream?question=${encodeURIComponent(question)}`);
+                const historyParam = encodeURIComponent(JSON.stringify(chatHistory.slice(-6)));
+                const res = await fetch(`${API_BASE}/guide/stream?question=${encodeURIComponent(question)}&history=${historyParam}`, {
+                    signal: chatAbortController.signal
+                });
                 const reader = res.body.getReader();
                 const decoder = new TextDecoder();
-                content.innerHTML = '';
+
                 while (true) {
                     const { done, value } = await reader.read();
                     if (done) break;
@@ -394,18 +754,146 @@
                             try {
                                 const json = JSON.parse(ds);
                                 const c = extractContent(json);
-                                if (c) { fullText += c; content.innerHTML = renderMarkdown(fullText); }
+                                if (c) {
+                                    fullText += c;
+                                    updateMessageContent(msgEl, fullText, question);
+                                }
                             } catch (e) {}
                         }
                     }
                 }
-            } catch (e) { if (!fullText) content.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+
+                if (fullText) {
+                    chatHistory.push({ role: 'assistant', content: fullText });
+                    saveChatHistory('碧蓝航线', question, fullText);
+                    updateMessageContent(msgEl, fullText, question, true);
+                    loadSidebarHistory();
+                } else {
+                    updateMessageContent(msgEl, '抱歉，暂时没有获得有效回答，请稍后再试。', question, true);
+                }
+            } catch (e) {
+                if (e.name === 'AbortError') {
+                    updateMessageContent(msgEl, fullText || '（已停止生成）', question, true);
+                    if (fullText) chatHistory.push({ role: 'assistant', content: fullText });
+                } else {
+                    updateMessageContent(msgEl, `请求失败：${e.message}`, question, true);
+                }
+            } finally {
+                chatAbortController = null;
+                sendBtn.disabled = false;
+                stopBtn.style.display = 'none';
+                currentAssistantMessage = null;
+            }
+        }
+
+        function appendMessage(role, text, typing = false) {
+            const container = document.getElementById('chat-messages');
+            const time = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            const bubble = document.createElement('div');
+            bubble.className = `message ${role}`;
+            if (typing) {
+                bubble.innerHTML = `<div class="message-bubble"><div class="typing"><span></span><span></span><span></span></div></div><div class="message-time">${time}</div>`;
+            } else {
+                bubble.innerHTML = `<div class="message-bubble">${text ? renderMarkdown(text) : ''}</div><div class="message-time">${time}</div>`;
+            }
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+            return bubble;
+        }
+
+        function updateMessageContent(msgEl, text, question, finished = false) {
+            const bubble = msgEl.querySelector('.message-bubble');
+            if (finished) {
+                const title = 'AI问答：' + (question.length > 20 ? question.substring(0, 20) + '...' : question);
+                bubble.innerHTML = renderMarkdown(text) + renderMessageActions(question, text, title);
+            } else {
+                bubble.innerHTML = renderMarkdown(text) + '<div class="typing" style="margin-top:8px;"><span></span><span></span><span></span></div>';
+            }
+            const container = document.getElementById('chat-messages');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function renderMessageActions(question, answer, title) {
+            return `<div class="msg-actions">
+                <button onclick="copyText('${escapeJs(answer)}')">📋 复制</button>
+                <button onclick="saveFavorite('answer','${escapeJs(title)}','${escapeJs(answer)}','azur-lane','${escapeJs(question)}',['Answer','碧蓝航线'])">⭐ 收藏</button>
+                <button onclick="regenerateAnswer('${escapeJs(question)}')">🔄 重新生成</button>
+                <button onclick="exportChatMarkdown()">📄 导出</button>
+            </div>`;
+        }
+
+        function regenerateAnswer(question) {
+            document.getElementById('chat-input').value = question;
+            // 移除上一轮助手回复
+            if (chatHistory.length >= 2 && chatHistory[chatHistory.length - 1].role === 'assistant') {
+                chatHistory.pop();
+            }
+            const msgs = document.getElementById('chat-messages');
+            if (msgs.lastElementChild && msgs.lastElementChild.classList.contains('ai')) {
+                msgs.removeChild(msgs.lastElementChild);
+            }
+            sendChat();
         }
 
         function extractContent(json) {
             if (json.result?.output?.message?.content) return json.result.output.message.content;
             if (json.choices?.[0]?.delta?.content) return json.choices[0].delta.content;
             return '';
+        }
+
+        function exportChatMarkdown() {
+            let md = '# 碧蓝航线 AI 问答记录\n\n';
+            chatHistory.forEach(h => {
+                md += h.role === 'user' ? `## 问\n${h.content}\n\n` : `## 答\n${h.content}\n\n`;
+            });
+            const blob = new Blob([md], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `azur-lane-chat-${Date.now()}.md`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ==================== 侧边栏：最近问答 & 我的收藏 ====================
+        async function loadSidebarHistory() {
+            const div = document.getElementById('sidebar-history');
+            try {
+                const res = await fetch(`/user/history?deviceId=${getDeviceId()}&game=碧蓝航线`);
+                const data = await res.json();
+                if (data.success && data.data.histories?.length) {
+                    div.innerHTML = data.data.histories.slice(0, 8).map(h => `
+                        <div class="sidebar-item" onclick="askQuick('${escapeJs(h.question)}')">
+                            <div class="sidebar-item-title">${escapeHtml(h.question)}</div>
+                            <div class="sidebar-item-meta">${new Date(h.timestamp).toLocaleString('zh-CN')}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    div.innerHTML = '<div class="empty-sidebar">暂无问答历史</div>';
+                }
+            } catch (e) {
+                div.innerHTML = '<div class="empty-sidebar">加载失败</div>';
+            }
+        }
+
+        async function loadSidebarFavorites() {
+            const div = document.getElementById('sidebar-favorites');
+            try {
+                const res = await fetch(`/user/favorites?deviceId=${getDeviceId()}&sourceGame=azur-lane`);
+                const data = await res.json();
+                if (data.success && data.data.favorites?.length) {
+                    div.innerHTML = data.data.favorites.slice(0, 8).map(f => `
+                        <div class="sidebar-item" onclick="location.href='user-center.html'">
+                            <div class="sidebar-item-title">${escapeHtml(f.title)}</div>
+                            <div class="sidebar-item-meta">${f.type || '收藏'} · ${new Date(f.createTime).toLocaleDateString('zh-CN')}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    div.innerHTML = '<div class="empty-sidebar">暂无收藏</div>';
+                }
+            } catch (e) {
+                div.innerHTML = '<div class="empty-sidebar">加载失败</div>';
+            }
         }
 
         // ==================== 舰船图鉴 ====================
@@ -452,8 +940,12 @@
                 const tags = [];
                 if (s.research) tags.push('<span class="tag-research">科研</span>');
                 if (s.retrofittable) tags.push('<span class="tag-retrofit">改造</span>');
+                const imgHtml = s.imageUrl
+                    ? `<img src="${s.imageUrl}" alt="${s.name}" style="width:48px;height:48px;border-radius:8px;object-fit:cover;margin-bottom:6px;background:#f0f0f0;">`
+                    : `<div style="width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#4FC3F7,#29B6F6);color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;margin-bottom:6px;">${s.name.charAt(0)}</div>`;
                 return `<div class="ship-card ${rarityClass}" onclick="showShipDetail('${s.name}')">
                     <div class="rarity-bar"></div>
+                    <div style="text-align:center;">${imgHtml}</div>
                     <div class="ship-name">${s.name}${tags.join('')}</div>
                     <div>
                         <span class="ship-type">${s.type?.displayName || ''}</span>
@@ -470,12 +962,14 @@
             const type = document.getElementById('ship-type-filter').value;
             const faction = document.getElementById('ship-faction-filter').value;
             const rarity = document.getElementById('ship-rarity-filter').value;
+            const buildable = document.getElementById('ship-buildable-filter').checked;
 
             const filtered = allShips.filter(s => {
                 if (kw && !s.name.toLowerCase().includes(kw)) return false;
                 if (type && s.type?.displayName !== type) return false;
                 if (faction && s.faction?.displayName !== faction) return false;
                 if (rarity && s.rarity?.displayName !== rarity) return false;
+                if (buildable && s.obtainMethod && !s.obtainMethod.includes('建造')) return false;
                 return true;
             });
             renderShips(filtered);
@@ -486,12 +980,26 @@
             document.getElementById('ship-type-filter').value = '';
             document.getElementById('ship-faction-filter').value = '';
             document.getElementById('ship-rarity-filter').value = '';
+            document.getElementById('ship-buildable-filter').checked = false;
             renderShips(allShips);
         }
 
-        function showShipDetail(name) {
+        async function showShipDetail(name) {
+            // 优先调用后端API获取最新数据
+            try {
+                const res = await fetch(`${API_BASE}/ships/${encodeURIComponent(name)}`);
+                const result = await res.json();
+                if (result.success && result.data) {
+                    renderShipModal(result.data);
+                    return;
+                }
+            } catch (e) { console.warn('后端API调用失败，回退本地数据', e); }
+            // 回退到本地数据
             const ship = allShips.find(s => s.name === name);
-            if (!ship) return;
+            if (ship) renderShipModal(ship);
+        }
+
+        function renderShipModal(ship) {
             document.getElementById('modal-title').textContent = ship.name;
             const rarityColor = ship.rarity?.colorHex || '#999';
             document.getElementById('modal-body').innerHTML = `
@@ -502,10 +1010,12 @@
                     ${ship.research ? '<span class="modal-tag" style="background:#fff3e0;color:#e65100">科研</span>' : ''}
                     ${ship.retrofittable ? '<span class="modal-tag" style="background:#e8f5e9;color:#2e7d32">可改造</span>' : ''}
                     ${ship.meta ? '<span class="modal-tag" style="background:#ffebee;color:#c62828">META</span>' : ''}
+                    ${ship.collab ? '<span class="modal-tag" style="background:#fce4ec;color:#880e4f">联动</span>' : ''}
                 </div>
                 <div class="modal-section"><div class="modal-section-label">定位</div><div class="modal-section-value">${ship.role || '—'}</div></div>
                 <div class="modal-section"><div class="modal-section-label">获取方式</div><div class="modal-section-value">${ship.obtainMethod || '—'}</div></div>
                 <div class="modal-section"><div class="modal-section-label">技能</div><div class="modal-section-value">${(ship.skills || []).join('、') || '—'}</div></div>
+                <div class="modal-section"><div class="modal-section-label">技能描述</div><div class="modal-section-value">${ship.skillDesc || '—'}</div></div>
                 <div class="modal-section"><div class="modal-section-label">画师 / CV</div><div class="modal-section-value">${ship.artist || '?'} / ${ship.cv || '?'}</div></div>
                 <div class="modal-section"><div class="modal-section-label">BWIKI</div><div class="modal-section-value"><a href="${ship.wikiUrl}" target="_blank" style="color:#4FC3F7">查看详情 →</a></div></div>
             `;
@@ -514,6 +1024,255 @@
 
         function closeModal(e) {
             if (!e || e.target.id === 'ship-modal') document.getElementById('ship-modal').classList.remove('show');
+        }
+
+        // ==================== 舰船对比器 ====================
+        function populateCompareSelects() {
+            const left = document.getElementById('compare-left');
+            const right = document.getElementById('compare-right');
+            const opts = '<option value="">选择舰船</option>' + allShips.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+            left.innerHTML = opts;
+            right.innerHTML = opts;
+        }
+
+        async function doCompare() {
+            const left = document.getElementById('compare-left').value;
+            const right = document.getElementById('compare-right').value;
+            if (!left || !right) { alert('请选择两艘舰船'); return; }
+            if (left === right) { alert('请选择不同的舰船进行对比'); return; }
+            const resultDiv = document.getElementById('compare-result');
+            resultDiv.innerHTML = '<div class="loading">对比分析中...</div>';
+            try {
+                const res = await fetch(`${API_BASE}/compare?left=${encodeURIComponent(left)}&right=${encodeURIComponent(right)}`);
+                const data = await res.json();
+                if (data.success) renderCompareResult(data.data);
+                else resultDiv.innerHTML = `<div class="error">${data.error || '对比失败'}</div>`;
+            } catch (e) { resultDiv.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        function renderCompareResult(r) {
+            const leftWin = r.leftAdvantages.length > r.rightAdvantages.length;
+            const rightWin = r.rightAdvantages.length > r.leftAdvantages.length;
+            document.getElementById('compare-result').innerHTML = `
+                <div class="compare-result">
+                    <div class="compare-card ${leftWin ? 'winner' : ''}">
+                        <h4>${r.left.name} ${leftWin ? '🏆' : ''}</h4>
+                        <div class="modal-tags" style="margin-bottom:8px;">
+                            <span class="modal-tag rarity" style="background:${r.left.rarity?.colorHex||'#999'}">${r.left.rarity?.displayName||''}</span>
+                            <span class="modal-tag" style="background:#e3f2fd;color:#1565c0">${r.left.type?.displayName||''}</span>
+                        </div>
+                        <div class="modal-section"><div class="modal-section-label">定位</div><div class="modal-section-value">${r.left.role||'—'}</div></div>
+                        <div class="modal-section"><div class="modal-section-label">获取</div><div class="modal-section-value">${r.left.obtainMethod||'—'}</div></div>
+                        <div class="modal-section"><div class="modal-section-label">技能数</div><div class="modal-section-value">${r.leftSkillCount}</div></div>
+                        ${r.leftAdvantages.length ? '<ul class="adv-list">' + r.leftAdvantages.map(a => `<li>${a}</li>`).join('') + '</ul>' : '<p style="color:#999;font-size:12px;">无明显优势</p>'}
+                    </div>
+                    <div class="compare-card ${rightWin ? 'winner' : ''}">
+                        <h4>${r.right.name} ${rightWin ? '🏆' : ''}</h4>
+                        <div class="modal-tags" style="margin-bottom:8px;">
+                            <span class="modal-tag rarity" style="background:${r.right.rarity?.colorHex||'#999'}">${r.right.rarity?.displayName||''}</span>
+                            <span class="modal-tag" style="background:#e3f2fd;color:#1565c0">${r.right.type?.displayName||''}</span>
+                        </div>
+                        <div class="modal-section"><div class="modal-section-label">定位</div><div class="modal-section-value">${r.right.role||'—'}</div></div>
+                        <div class="modal-section"><div class="modal-section-label">获取</div><div class="modal-section-value">${r.right.obtainMethod||'—'}</div></div>
+                        <div class="modal-section"><div class="modal-section-label">技能数</div><div class="modal-section-value">${r.rightSkillCount}</div></div>
+                        ${r.rightAdvantages.length ? '<ul class="adv-list">' + r.rightAdvantages.map(a => `<li>${a}</li>`).join('') + '</ul>' : '<p style="color:#999;font-size:12px;">无明显优势</p>'}
+                    </div>
+                    <div class="compare-verdict">
+                        <h4>📊 对比结论</h4>
+                        <p><strong>稀有度：</strong>${r.rarityVerdict}</p>
+                        <p><strong>舰种：</strong>${r.typeVerdict}</p>
+                        <p><strong>定位：</strong>${r.roleVerdict}</p>
+                        <p><strong>获取：</strong>${r.obtainVerdict}</p>
+                        <p style="margin-top:8px;color:#1565C0;font-weight:bold;">${r.verdict}</p>
+                    </div>
+                    <div style="grid-column:1 / -1;text-align:center;margin-top:8px;">
+                        <button class="compare-btn" onclick="saveFavorite('compare','碧蓝航线对比：${escapeJs(r.left.name)} vs ${escapeJs(r.right.name)}','${escapeJs(JSON.stringify(r))}','azur-lane','${escapeJs(r.left.name)} vs ${escapeJs(r.right.name)}',['Compare','碧蓝航线'])" style="margin-right:8px;">⭐ 收藏对比</button>
+                        <button class="clear-btn" onclick="copyText('${escapeJs(r.verdict)}')">📋 复制结论</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchCompareMode(btn) {
+            document.querySelectorAll('#panel-compare .scene-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const mode = btn.dataset.compare;
+            document.getElementById('compare-ship-section').style.display = mode === 'ship' ? 'block' : 'none';
+            document.getElementById('compare-equipment-section').style.display = mode === 'equipment' ? 'block' : 'none';
+        }
+
+        function populateEquipmentCompareSelects() {
+            const left = document.getElementById('compare-equip-left');
+            const right = document.getElementById('compare-equip-right');
+            const opts = '<option value="">选择装备</option>' + allEquipments.map(e => `<option value="${e.name}">${e.name}</option>`).join('');
+            left.innerHTML = opts;
+            right.innerHTML = opts;
+        }
+
+        async function doEquipmentCompare() {
+            const left = document.getElementById('compare-equip-left').value;
+            const right = document.getElementById('compare-equip-right').value;
+            if (!left || !right) { alert('请选择两件装备'); return; }
+            if (left === right) { alert('请选择不同的装备进行对比'); return; }
+            const resultDiv = document.getElementById('compare-equip-result');
+            resultDiv.innerHTML = '<div class="loading">对比分析中...</div>';
+            try {
+                const res = await fetch(`${API_BASE}/compare/equipment?left=${encodeURIComponent(left)}&right=${encodeURIComponent(right)}`);
+                const data = await res.json();
+                if (data.success) renderEquipmentCompareResult(data.data);
+                else resultDiv.innerHTML = `<div class="error">${data.error || '对比失败'}</div>`;
+            } catch (e) { resultDiv.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        function renderEquipmentCompareResult(r) {
+            const leftWin = r.leftAdvantages.length > r.rightAdvantages.length;
+            const rightWin = r.rightAdvantages.length > r.leftAdvantages.length;
+            document.getElementById('compare-equip-result').innerHTML = `
+                <div class="compare-result">
+                    <div class="compare-card ${leftWin ? 'winner' : ''}">
+                        <h4>${r.left.name} ${leftWin ? '🏆' : ''}</h4>
+                        <div class="modal-tags" style="margin-bottom:8px;">
+                            <span class="modal-tag" style="background:#e3f2fd;color:#1565c0">${r.left.type?.displayName||''}</span>
+                            <span class="modal-tag" style="background:#fff3e0;color:#e65100">${r.left.tier||''}</span>
+                        </div>
+                        <div class="modal-section"><div class="modal-section-label">主属性</div><div class="modal-section-value">${r.left.mainStats||'—'}</div></div>
+                        <div class="modal-section"><div class="modal-section-label">获取</div><div class="modal-section-value">${r.left.obtainMethod||'—'}</div></div>
+                        ${r.leftAdvantages.length ? '<ul class="adv-list">' + r.leftAdvantages.map(a => `<li>${a}</li>`).join('') + '</ul>' : '<p style="color:#999;font-size:12px;">无明显优势</p>'}
+                    </div>
+                    <div class="compare-card ${rightWin ? 'winner' : ''}">
+                        <h4>${r.right.name} ${rightWin ? '🏆' : ''}</h4>
+                        <div class="modal-tags" style="margin-bottom:8px;">
+                            <span class="modal-tag" style="background:#e3f2fd;color:#1565c0">${r.right.type?.displayName||''}</span>
+                            <span class="modal-tag" style="background:#fff3e0;color:#e65100">${r.right.tier||''}</span>
+                        </div>
+                        <div class="modal-section"><div class="modal-section-label">主属性</div><div class="modal-section-value">${r.right.mainStats||'—'}</div></div>
+                        <div class="modal-section"><div class="modal-section-label">获取</div><div class="modal-section-value">${r.right.obtainMethod||'—'}</div></div>
+                        ${r.rightAdvantages.length ? '<ul class="adv-list">' + r.rightAdvantages.map(a => `<li>${a}</li>`).join('') + '</ul>' : '<p style="color:#999;font-size:12px;">无明显优势</p>'}
+                    </div>
+                    <div class="compare-verdict">
+                        <h4>📊 对比结论</h4>
+                        <p><strong>类型：</strong>${r.typeVerdict}</p>
+                        <p><strong>属性：</strong>${r.statsVerdict}</p>
+                        <p><strong>适用舰种：</strong>${r.applicableVerdict}</p>
+                        <p><strong>获取：</strong>${r.obtainVerdict}</p>
+                        <p><strong>评级：</strong>${r.tierVerdict}</p>
+                        <p style="margin-top:8px;color:#1565C0;font-weight:bold;">${r.verdict}</p>
+                    </div>
+                    <div style="grid-column:1 / -1;text-align:center;margin-top:8px;">
+                        <button class="compare-btn" onclick="saveFavorite('compare','碧蓝装备对比：${escapeJs(r.left.name)} vs ${escapeJs(r.right.name)}','${escapeJs(JSON.stringify(r))}','azur-lane','${escapeJs(r.left.name)} vs ${escapeJs(r.right.name)}',['Compare','碧蓝航线'])" style="margin-right:8px;">⭐ 收藏对比</button>
+                        <button class="clear-btn" onclick="copyText('${escapeJs(r.verdict)}')">📋 复制结论</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== 舰队编成 ====================
+        function switchScene(btn) {
+            document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadFleet(btn.dataset.scene);
+        }
+
+        async function loadFleet(scene) {
+            const resultDiv = document.getElementById('fleet-result');
+            resultDiv.innerHTML = '<div class="loading">编队推荐中...</div>';
+            try {
+                const res = await fetch(`${API_BASE}/fleet-recommend?scene=${scene}`);
+                const data = await res.json();
+                if (data.success) renderFleetResult(data.data);
+                else resultDiv.innerHTML = `<div class="error">${data.error || '推荐失败'}</div>`;
+            } catch (e) { resultDiv.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        function renderFleetResult(r) {
+            const renderShip = s => s ? `
+                <div class="fleet-card" onclick="showShipDetail('${s.name}')" style="cursor:pointer;">
+                    <div class="fleet-name">${s.name}</div>
+                    <span class="fleet-type">${s.type?.displayName||''}</span>
+                    <div class="fleet-role">${s.role||''}</div>
+                </div>
+            ` : '<div class="fleet-card" style="opacity:0.5"><div class="fleet-name">—</div></div>';
+
+            document.getElementById('fleet-result').innerHTML = `
+                <div style="background:#f0f7ff;border-radius:10px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:16px;font-weight:bold;color:#1e3c72;margin-bottom:4px;">${r.name}</div>
+                    <div style="font-size:13px;color:#666;">${r.sceneDesc}</div>
+                </div>
+                <div class="fleet-section">
+                    <div class="fleet-section-title">🛡️ 前排</div>
+                    <div class="fleet-grid">${(r.frontLine||[]).map(renderShip).join('')}</div>
+                </div>
+                <div class="fleet-section">
+                    <div class="fleet-section-title">⚓ 后排</div>
+                    <div class="fleet-grid">${(r.backLine||[]).map(renderShip).join('')}</div>
+                </div>
+                <div class="fleet-tips">
+                    <h4>📦 装备建议</h4>
+                    <ul>${(r.equipmentTips||[]).map(t => `<li>${t}</li>`).join('')}</ul>
+                </div>
+                <div class="fleet-strategy">
+                    <h4>📖 编成思路</h4>
+                    <p>${r.strategy}</p>
+                </div>
+                <div style="margin-top:12px;text-align:center;">
+                    <button class="compare-btn" onclick="saveFavorite('team','碧蓝航线编队：${escapeJs(r.name)}','${escapeJs(JSON.stringify(r))}','azur-lane','${escapeJs(r.name)}',['Team','碧蓝航线'])">⭐ 收藏编队</button>
+                </div>
+            `;
+        }
+
+        // ==================== 装备推荐 ====================
+        function populateEquipRecSelect() {
+            const sel = document.getElementById('equiprec-ship');
+            sel.innerHTML = '<option value="">选择舰船</option>' + allShips.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+        }
+
+        async function doEquipRecommend() {
+            const ship = document.getElementById('equiprec-ship').value;
+            if (!ship) { alert('请选择舰船'); return; }
+            const resultDiv = document.getElementById('equiprec-result');
+            resultDiv.classList.add('show');
+            resultDiv.innerHTML = '<div class="loading">装备推荐中...</div>';
+            try {
+                const res = await fetch(`${API_BASE}/equip-recommend?ship=${encodeURIComponent(ship)}`);
+                const data = await res.json();
+                if (data.success) renderEquipRecResult(data.data);
+                else resultDiv.innerHTML = `<div class="error">${data.error || '推荐失败'}</div>`;
+            } catch (e) { resultDiv.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        function renderEquipRecResult(r) {
+            const renderEquipList = list => {
+                if (!list || list.length === 0) return '<p style="color:#999;font-size:12px;">无推荐装备</p>';
+                return '<div class="equip-slot-grid">' + list.map(e => `
+                    <div class="equip-rec-card ${e.tier==='T0'?'t0':''}">
+                        <div class="rec-name">${e.name}</div>
+                        <div class="rec-stats">${e.mainStats||''}</div>
+                        <div class="rec-obtain">${e.obtainMethod||''}</div>
+                    </div>
+                `).join('') + '</div>';
+            };
+
+            const ship = r.targetShip;
+            document.getElementById('equiprec-result').innerHTML = `
+                <div style="background:#f0f7ff;border-radius:10px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:16px;font-weight:bold;color:#1e3c72;">
+                        ${ship.name}
+                        <span style="font-size:13px;color:#666;font-weight:normal;">（${ship.type?.displayName||''} · ${ship.role||''}）</span>
+                    </div>
+                </div>
+                ${r.mainGuns?.length ? `<div class="equip-slot"><div class="equip-slot-title">🔫 主炮</div>${renderEquipList(r.mainGuns)}</div>` : ''}
+                ${r.secondaryWeapons?.length ? `<div class="equip-slot"><div class="equip-slot-title">💥 鱼雷/副炮</div>${renderEquipList(r.secondaryWeapons)}</div>` : ''}
+                ${r.antiAirGuns?.length ? `<div class="equip-slot"><div class="equip-slot-title">🛡️ 防空炮</div>${renderEquipList(r.antiAirGuns)}</div>` : ''}
+                ${r.aircrafts?.length ? `<div class="equip-slot"><div class="equip-slot-title">✈️ 飞机</div>${renderEquipList(r.aircrafts)}</div>` : ''}
+                ${r.devices?.length ? `<div class="equip-slot"><div class="equip-slot-title">⚙️ 设备</div>${renderEquipList(r.devices)}</div>` : ''}
+                <div class="equip-strategy">
+                    <h4>📖 推荐思路</h4>
+                    <p>${r.strategy}</p>
+                </div>
+                <div style="margin-top:12px;text-align:center;">
+                    <button class="equip-rec-btn" onclick="saveFavorite('equipment','碧蓝航线装备推荐：${escapeJs(ship.name)}','${escapeJs(JSON.stringify(r))}','azur-lane','${escapeJs(ship.name)}',['Equipment','碧蓝航线'])">⭐ 收藏推荐</button>
+                </div>
+            `;
         }
 
         // ==================== 装备图鉴 ====================
@@ -535,14 +1294,49 @@
             const grid = document.getElementById('equip-grid');
             document.getElementById('equip-count').textContent = `共 ${equips.length} 件`;
             if (equips.length === 0) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#999;padding:40px">没有找到匹配的装备</div>'; return; }
-            grid.innerHTML = equips.map(e => `
-                <div class="equip-card">
-                    <div class="equip-name">${e.name}</div>
-                    <span class="equip-type">${e.type?.displayName || e.type || ''}</span>
+            grid.innerHTML = equips.map(e => {
+                const imgHtml = e.imageUrl
+                    ? `<img src="${e.imageUrl}" alt="${e.name}" style="width:40px;height:40px;border-radius:6px;object-fit:cover;margin-bottom:6px;background:#f0f0f0;">`
+                    : `<div style="width:40px;height:40px;border-radius:6px;background:linear-gradient(135deg,#9C27B0,#7B1FA2);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;margin-bottom:6px;">${e.name.charAt(0)}</div>`;
+                return `<div class="equip-card" onclick="showEquipDetail('${e.name.replace(/'/g,"\\'")}')" style="cursor:pointer;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        ${imgHtml}
+                        <div style="flex:1;min-width:0;">
+                            <div class="equip-name">${e.name}</div>
+                            <span class="equip-type">${e.type?.displayName || e.type || ''}</span>
+                        </div>
+                    </div>
                     <div class="equip-stats">${e.mainStats || ''}</div>
                     <div class="equip-obtain">${e.obtainMethod || ''}</div>
+                </div>`;
+            }).join('');
+        }
+
+        async function showEquipDetail(name) {
+            try {
+                const res = await fetch(`${API_BASE}/equipments/${encodeURIComponent(name)}`);
+                const result = await res.json();
+                if (result.success && result.data) {
+                    renderEquipModal(result.data);
+                    return;
+                }
+            } catch (e) { console.warn('后端API调用失败', e); }
+        }
+
+        function renderEquipModal(equip) {
+            document.getElementById('modal-title').textContent = equip.name;
+            const types = (equip.applicableShipTypes || []).join('、') || '—';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="modal-tags">
+                    <span class="modal-tag" style="background:#e3f2fd;color:#1565c0">${equip.type?.displayName || equip.type || ''}</span>
+                    <span class="modal-tag" style="background:#fff3e0;color:#e65100">${equip.tier || ''}</span>
                 </div>
-            `).join('');
+                <div class="modal-section"><div class="modal-section-label">适用舰种</div><div class="modal-section-value">${types}</div></div>
+                <div class="modal-section"><div class="modal-section-label">主属性</div><div class="modal-section-value">${equip.mainStats || '—'}</div></div>
+                <div class="modal-section"><div class="modal-section-label">获取方式</div><div class="modal-section-value">${equip.obtainMethod || '—'}</div></div>
+                <div class="modal-section"><div class="modal-section-label">BWIKI</div><div class="modal-section-value"><a href="${equip.wikiUrl}" target="_blank" style="color:#4FC3F7">查看详情 →</a></div></div>
+            `;
+            document.getElementById('ship-modal').classList.add('show');
         }
 
         function filterEquipments() {
@@ -562,6 +1356,108 @@
             renderEquipments(allEquipments);
         }
 
+        // ==================== 科研 & 建造规划 ====================
+        function switchPlan(btn) {
+            document.querySelectorAll('#panel-planning .scene-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadPlanning(btn.dataset.plan);
+        }
+
+        async function loadPlanning(plan) {
+            const resultDiv = document.getElementById('planning-result');
+            resultDiv.innerHTML = '<div class="loading">规划中...</div>';
+            try {
+                if (plan === 'research') {
+                    const res = await fetch(`${API_BASE}/research/recommend?limit=12`);
+                    const data = await res.json();
+                    if (data.success) renderResearchResult(data.data);
+                    else resultDiv.innerHTML = `<div class="error">${data.error || '推荐失败'}</div>`;
+                } else {
+                    const pool = plan.replace('build-', '');
+                    const res = await fetch(`${API_BASE}/build/recommend?pool=${pool}&limit=12`);
+                    const data = await res.json();
+                    if (data.success) renderBuildResult(data.data, pool);
+                    else resultDiv.innerHTML = `<div class="error">${data.error || '推荐失败'}</div>`;
+                }
+            } catch (e) { resultDiv.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        function renderResearchResult(list) {
+            const div = document.getElementById('planning-result');
+            div.innerHTML = `
+                <div class="equip-slot-grid" style="margin-bottom:12px;">
+                    ${list.map(s => `
+                        <div class="equip-rec-card" onclick="showShipDetail('${s.name}')" style="cursor:pointer;">
+                            <div class="rec-name">${s.name} <span style="font-size:11px;color:#888;">${s.rarity}</span></div>
+                            <div class="rec-stats">${s.type} · ${s.role}</div>
+                            <div class="rec-obtain">⏱️ ${s.timeEstimate}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="fleet-strategy">
+                    <h4>📖 科研规划建议</h4>
+                    <p>优先追赶高强度科研船（彩船优先级最高），根据自身前排/后排缺口选择目标。科研周期较长，建议每天完成科研任务，优先选择耗时短、收益高的项目以加速积累。</p>
+                </div>
+            `;
+        }
+
+        function renderBuildResult(list, pool) {
+            const poolName = { heavy: '重型', light: '轻型', special: '特型' }[pool] || pool;
+            const div = document.getElementById('planning-result');
+            div.innerHTML = `
+                <div class="equip-slot-grid" style="margin-bottom:12px;">
+                    ${list.map(s => `
+                        <div class="equip-rec-card" onclick="showShipDetail('${s.name}')" style="cursor:pointer;">
+                            <div class="rec-name">${s.name} <span style="font-size:11px;color:#888;">${s.rarity}</span></div>
+                            <div class="rec-stats">${s.type} · ${s.role}</div>
+                            <div class="rec-obtain">${s.pool}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="fleet-strategy">
+                    <h4>📖 ${poolName}建造建议</h4>
+                    <p>以上舰船为${poolName}建造池中推荐优先获取的目标。建议结合自身船坞缺口和当前活动UP池合理分配魔方资源，切勿上头。</p>
+                </div>
+            `;
+        }
+
+        // ==================== 新手 FAQ ====================
+        const FAQ_DATA = [
+            { q: '新手开局应该怎么选初始舰？', a: '推荐选择拉菲、标枪或Z23。拉菲输出高、标枪机动好、Z23炮击强，三者各有千秋。前期差距不大，按XP选即可。' },
+            { q: '每天应该做哪些日常？', a: '每日任务、每日副本（商船护卫、战术研修等）、每日建造1发轻型池完成任务、后宅收菜、委托。大舰队任务和每周任务也不要漏。' },
+            { q: '前期推图阵容怎么配？', a: '前排1承伤+1输出+1辅助/防空，后排1战列+2航母或1航母+1奶航。萌新之友：企业、萨拉托加、海伦娜、克利夫兰、波特兰等。' },
+            { q: '资源应该优先投入哪里？', a: '优先升级主力舰队等级和技能，装备强化+6即可。石油优先推主线开图，物资留够突破和强化。心智单元留给真正需要的船。' },
+            { q: '装备怎么选择？', a: '前期有啥用啥，优先强化主炮和飞机。T0装备优先，但不必刻意追求。承伤前排带舵机/维修工具，输出带链式装弹机/火控。' },
+            { q: '科研船什么时候开始追？', a: '通关主线3-4后解锁科研系统。萌新不建议过早投入大量资源，先培养一队能稳定推图的主力，再逐步追赶高强度科研船。' },
+            { q: '什么是低耗队？', a: '低耗队是用0破低稀有度舰船省油刷图的队伍，适合活动图D图或主线打捞。前期不建议玩低耗，先保证推图效率。' }
+        ];
+
+        function renderFaq() {
+            const div = document.getElementById('faq-list');
+            div.innerHTML = FAQ_DATA.map((f, i) => `
+                <div style="background:#f8fbff;border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid #e3f2fd;">
+                    <div style="font-weight:bold;color:#1e3c72;cursor:pointer;display:flex;justify-content:space-between;align-items:center;" onclick="toggleFaq(${i})">
+                        <span>Q：${f.q}</span>
+                        <span id="faq-icon-${i}">▼</span>
+                    </div>
+                    <div id="faq-ans-${i}" style="display:none;margin-top:10px;color:#333;line-height:1.7;padding-top:10px;border-top:1px dashed #e3f2fd;">
+                        ${renderMarkdown(f.a)}
+                        <div style="margin-top:10px;">
+                            <button class="clear-btn" onclick="askQuick('${escapeJs(f.q)}')" style="font-size:12px;">🤖 让AI详细解答</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFaq(i) {
+            const ans = document.getElementById(`faq-ans-${i}`);
+            const icon = document.getElementById(`faq-icon-${i}`);
+            const show = ans.style.display === 'none';
+            ans.style.display = show ? 'block' : 'none';
+            icon.textContent = show ? '▲' : '▼';
+        }
+
         // ==================== Markdown 渲染 ====================
         function renderMarkdown(text) {
             if (!text) return '';
@@ -578,6 +1474,36 @@
             html = html.replace(/^\d+\. (.*$)/gim, '<li>$1</li>');
             html = html.replace(/\n/g, '<br>');
             return html;
+        }
+
+        function formatFleetContent(r) {
+            const front = (r.frontLine || []).map(m => m ? m.name + '（' + (m.type?.displayName||'') + '）' : '—').join(' / ');
+            const back = (r.backLine || []).map(m => m ? m.name + '（' + (m.type?.displayName||'') + '）' : '—').join(' / ');
+            return `编队：${r.name}\\n场景：${r.sceneDesc}\\n前排：${front}\\n后排：${back}\\n\\n思路：${r.strategy}`;
+        }
+
+        function formatAzurEquipContent(r) {
+            const mainGuns = (r.mainGuns || []).map(e => '• ' + e.name).join('\\n');
+            const aircrafts = (r.aircrafts || []).map(e => '• ' + e.name).join('\\n');
+            const devices = (r.devices || []).map(e => '• ' + e.name).join('\\n');
+            return `角色：${r.targetShip.name}\\n\\n主炮：\\n${mainGuns}\\n\\n飞机：\\n${aircrafts}\\n\\n设备：\\n${devices}\\n\\n思路：${r.strategy}`;
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => showToast('已复制到剪贴板'));
+        }
+
+        function showToast(msg) {
+            let t = document.getElementById('toast');
+            if (!t) {
+                t = document.createElement('div');
+                t.id = 'toast';
+                t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.8);color:white;padding:10px 20px;border-radius:20px;font-size:13px;z-index:2000;opacity:0;transition:opacity 0.3s;pointer-events:none;';
+                document.body.appendChild(t);
+            }
+            t.textContent = msg;
+            t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 2000);
         }
 
         function escapeHtml(text) {

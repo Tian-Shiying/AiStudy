@@ -1,0 +1,301 @@
+[ {
+  "name" : "沉日劫明",
+  "type" : "ECHO_SET",
+  "element" : "HAVOC",
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "湮灭伤害加成",
+  "setBonus" : "2件:湮灭伤害+10%；5件:普攻/重击后湮灭伤害+7.5%，可叠加4层",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%B2%89%E6%97%A5%E5%8A%AB%E6%98%8E"
+}, {
+  "name" : "熔山裂谷",
+  "type" : "ECHO_SET",
+  "element" : "FUSION",
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "热熔伤害加成",
+  "setBonus" : "2件:热熔伤害+10%；5件:共鸣技能伤害+30%，退场后效果转移",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E7%86%94%E5%B1%B1%E8%A3%82%E8%B0%B7"
+}, {
+  "name" : "彻响冥雷",
+  "type" : "ECHO_SET",
+  "element" : "ELECTRO",
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "导电伤害加成",
+  "setBonus" : "2件:导电伤害+10%；5件:重击命中后导电伤害+15%，可叠加2层",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E5%BD%BB%E5%93%8D%E5%86%A5%E9%9B%B7"
+}, {
+  "name" : "凝夜白霜",
+  "type" : "ECHO_SET",
+  "element" : "GLACIO",
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "冷凝伤害加成",
+  "setBonus" : "2件:冷凝伤害+10%；5件:普攻/重击后冷凝伤害+10%，可叠加3层",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E5%87%9D%E5%A4%9C%E7%99%BD%E9%9C%9C"
+}, {
+  "name" : "浮星祛暗",
+  "type" : "ECHO_SET",
+  "element" : "SPECTRO",
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "衍射伤害加成",
+  "setBonus" : "2件:衍射伤害+10%；5件:变奏技能后衍射伤害+30%，持续15秒",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%B5%AE%E6%98%9F%E7%A5%9B%E6%9A%97"
+}, {
+  "name" : "啸谷长风",
+  "type" : "ECHO_SET",
+  "element" : "AERO",
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "气动伤害加成",
+  "setBonus" : "2件:气动伤害+10%；5件:共鸣解放后气动伤害+30%，持续15秒",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E5%95%B8%E8%B0%B7%E9%95%BF%E9%A3%8E"
+}, {
+  "name" : "隐世回音",
+  "type" : "ECHO_SET",
+  "element" : null,
+  "suitRoles" : [ "HEALER" ],
+  "mainStats" : "治疗效果加成",
+  "setBonus" : "2件:治疗效果+10%；5件:治疗队友时攻击+15%，持续10秒",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E9%9A%90%E4%B8%96%E5%9B%9E%E9%9F%B3"
+}, {
+  "name" : "不绝余音",
+  "type" : "ECHO_SET",
+  "element" : null,
+  "suitRoles" : [ "SUPPORT", "HEALER" ],
+  "mainStats" : "共鸣效率加成",
+  "setBonus" : "2件:共鸣效率+10%；5件:离场时下一个角色攻击+22.5%，持续15秒",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T1",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E4%B8%8D%E7%BB%9D%E4%BD%99%E9%9F%B3"
+}, {
+  "name" : "轻云出月",
+  "type" : "ECHO_SET",
+  "element" : null,
+  "suitRoles" : [ "SUPPORT", "SUB_DPS" ],
+  "mainStats" : "协同攻击加成",
+  "setBonus" : "2件:共鸣技能伤害+10%；5件:使用延奏技能后下一个角色共鸣解放伤害+22.5%",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T1",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E8%BD%BB%E4%BA%91%E5%87%BA%E6%9C%88"
+}, {
+  "name" : "凌冽决断之心",
+  "type" : "ECHO_SET",
+  "element" : "GLACIO",
+  "suitRoles" : [ "MAIN_DPS" ],
+  "mainStats" : "冷凝伤害+普攻加成",
+  "setBonus" : "2件:冷凝伤害+10%；5件:普攻和重击暴击率+10%，冷凝伤害+20%",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E5%87%8C%E5%86%BD%E5%86%B3%E6%96%AD%E4%B9%8B%E5%BF%83"
+}, {
+  "name" : "无惧浪涛之勇",
+  "type" : "ECHO_SET",
+  "element" : "FUSION",
+  "suitRoles" : [ "MAIN_DPS" ],
+  "mainStats" : "热熔伤害+共鸣效率",
+  "setBonus" : "2件:热熔伤害+10%；5件:共鸣效率+20%，热熔伤害+15%",
+  "obtainMethod" : "无音区/大世界掉落",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%97%A0%E6%83%A7%E6%B5%AA%E6%B6%9B%E4%B9%8B%E5%8B%87"
+}, {
+  "name" : "浩境粼光",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "攻击+攻击百分比",
+  "setBonus" : "释放共鸣解放后攻击提升，可叠加",
+  "obtainMethod" : "常驻唤取",
+  "tier" : "T1",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%B5%A9%E5%A2%83%E7%B2%BC%E5%85%89"
+}, {
+  "name" : "苍鳞千嶂",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS" ],
+  "mainStats" : "暴击伤害+攻击百分比",
+  "setBonus" : "忌炎专武，施放变奏技能后气动伤害+",
+  "obtainMethod" : "限定唤取",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E8%8B%8D%E9%B3%9E%E5%8D%83%E5%B6%82"
+}, {
+  "name" : "时和岁稔",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS" ],
+  "mainStats" : "暴击率+攻击百分比",
+  "setBonus" : "今汐专武，施放共鸣技能后衍射伤害+",
+  "obtainMethod" : "限定唤取",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%97%B6%E5%92%8C%E5%B2%81%E7%A8%94"
+}, {
+  "name" : "冬风裁雪",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "攻击+共鸣效率",
+  "setBonus" : "4星活动武器，施放共鸣解放后攻击提升",
+  "obtainMethod" : "活动获取",
+  "tier" : "T2",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E5%86%AC%E9%A3%8E%E8%A3%81%E9%9B%AA"
+}, {
+  "name" : "千古洑流",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "暴击率+共鸣效率",
+  "setBonus" : "常驻5星迅刀，共鸣效率提升",
+  "obtainMethod" : "常驻唤取",
+  "tier" : "T1",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E5%8D%83%E5%8F%A4%E6%B4%91%E6%B5%81"
+}, {
+  "name" : "赫奕流明",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS" ],
+  "mainStats" : "暴击伤害+攻击百分比",
+  "setBonus" : "长离专武，热熔伤害加成",
+  "obtainMethod" : "限定唤取",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E8%B5%AB%E5%A5%95%E6%B5%81%E6%98%8E"
+}, {
+  "name" : "血誓盟约",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS" ],
+  "mainStats" : "暴击率+湮灭伤害",
+  "setBonus" : "椿专武，湮灭伤害加成",
+  "obtainMethod" : "限定唤取",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E8%A1%80%E8%AA%93%E7%9B%9F%E7%BA%A6"
+}, {
+  "name" : "飞景",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "攻击+普攻加成",
+  "setBonus" : "大月卡4星迅刀，普攻伤害提升",
+  "obtainMethod" : "先约电台",
+  "tier" : "T2",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E9%A3%9E%E6%99%AF"
+}, {
+  "name" : "停驻之烟",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "暴击率+共鸣效率",
+  "setBonus" : "常驻5星佩枪，施放变奏技能后攻击提升",
+  "obtainMethod" : "常驻唤取",
+  "tier" : "T1",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E5%81%9C%E9%A9%BB%E4%B9%8B%E7%83%9F"
+}, {
+  "name" : "死与舞",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS" ],
+  "mainStats" : "暴击伤害+冷凝伤害",
+  "setBonus" : "珂莱塔专武，冷凝伤害加成",
+  "obtainMethod" : "限定唤取",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%AD%BB%E4%B8%8E%E8%88%9E"
+}, {
+  "name" : "无眠烈火",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "攻击+共鸣技能加成",
+  "setBonus" : "4星常驻佩枪，共鸣技能伤害提升",
+  "obtainMethod" : "常驻唤取",
+  "tier" : "T2",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%97%A0%E7%9C%A0%E7%83%88%E7%81%AB"
+}, {
+  "name" : "擎渊怒涛",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS" ],
+  "mainStats" : "攻击+共鸣技能加成",
+  "setBonus" : "常驻5星臂铠，共鸣技能伤害提升",
+  "obtainMethod" : "常驻唤取",
+  "tier" : "T1",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%93%8E%E6%B8%8A%E6%80%92%E6%B6%9B"
+}, {
+  "name" : "悲喜剧",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS" ],
+  "mainStats" : "暴击率+导电伤害",
+  "setBonus" : "5星限定臂铠",
+  "obtainMethod" : "限定唤取",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%82%B2%E5%96%9C%E5%89%A7"
+}, {
+  "name" : "金掌",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "SUPPORT", "HEALER" ],
+  "mainStats" : "攻击+治疗加成",
+  "setBonus" : "4星常驻臂铠，治疗效果提升",
+  "obtainMethod" : "常驻唤取",
+  "tier" : "T2",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E9%87%91%E6%8E%8C"
+}, {
+  "name" : "漪澜浮录",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS", "SUB_DPS", "HEALER" ],
+  "mainStats" : "攻击+共鸣效率",
+  "setBonus" : "常驻5星音感仪，共鸣效率提升",
+  "obtainMethod" : "常驻唤取",
+  "tier" : "T1",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%BC%AA%E6%BE%9C%E6%B5%AE%E5%BD%95"
+}, {
+  "name" : "掣傀之手",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "SUB_DPS" ],
+  "mainStats" : "暴击率+攻击百分比",
+  "setBonus" : "吟霖专武，导电伤害加成",
+  "obtainMethod" : "限定唤取",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%8E%A3%E5%82%80%E4%B9%8B%E6%89%8B"
+}, {
+  "name" : "星序协响",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "HEALER", "SUPPORT" ],
+  "mainStats" : "攻击+治疗加成",
+  "setBonus" : "守岸人专武，治疗效果+共鸣效率",
+  "obtainMethod" : "限定唤取",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E6%98%9F%E5%BA%8F%E5%8D%8F%E5%93%8D"
+}, {
+  "name" : "和光回唱",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "MAIN_DPS", "SUPPORT" ],
+  "mainStats" : "暴击伤害+衍射伤害",
+  "setBonus" : "菲比专武，衍射伤害加成",
+  "obtainMethod" : "限定唤取",
+  "tier" : "T0",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E5%92%8C%E5%85%89%E5%9B%9E%E5%94%B1"
+}, {
+  "name" : "奇幻变奏",
+  "type" : "WEAPON",
+  "element" : null,
+  "suitRoles" : [ "HEALER", "SUPPORT" ],
+  "mainStats" : "共鸣效率+攻击",
+  "setBonus" : "4星常驻音感仪，共鸣效率提升",
+  "obtainMethod" : "常驻唤取",
+  "tier" : "T1",
+  "wikiUrl" : "https://wiki.kurogames.com/wutheringwaves/%E5%A5%87%E5%B9%BB%E5%8F%98%E5%A5%8F"
+} ]

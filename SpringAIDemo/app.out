@@ -1,0 +1,131 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.12)
+
+2026-06-09T20:44:19.781+08:00  INFO 41992 --- [SpringAIStart] [           main] c.example.demo.SpringAiStartApplication  : Starting SpringAiStartApplication v0.0.1-SNAPSHOT using Java 25.0.2 with PID 41992 (D:\Program Files\workspace\AiStudy\SpringAIDemo\target\demo-0.0.1-SNAPSHOT.jar started by Lenovo in D:\Program Files\workspace\AiStudy\SpringAIDemo)
+2026-06-09T20:44:19.784+08:00  INFO 41992 --- [SpringAIStart] [           main] c.example.demo.SpringAiStartApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-06-09T20:44:20.558+08:00  INFO 41992 --- [SpringAIStart] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8090 (http)
+2026-06-09T20:44:20.570+08:00  INFO 41992 --- [SpringAIStart] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-09T20:44:20.571+08:00  INFO 41992 --- [SpringAIStart] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.52]
+2026-06-09T20:44:20.599+08:00  INFO 41992 --- [SpringAIStart] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-09T20:44:20.600+08:00  INFO 41992 --- [SpringAIStart] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 782 ms
+2026-06-09T20:44:21.088+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.service.wiki.ShipDatabaseService   : [ShipDB] 舰船数据库加载完成，共 108 艘舰船
+2026-06-09T20:44:21.095+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.wiki.EquipmentDatabaseService    : [EquipDB] 装备数据库加载完成，共 51 件装备
+2026-06-09T20:44:21.100+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.MultiGameKnowledgeBaseService    : [MultiGameKB] 加载游戏 [原神]: 10 条文档
+2026-06-09T20:44:21.101+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.MultiGameKnowledgeBaseService    : [MultiGameKB] 加载游戏 [崩坏：星穹铁道]: 10 条文档
+2026-06-09T20:44:21.111+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.MultiGameKnowledgeBaseService    : [MultiGameKB] 索引构建完成: 20 文档, 5430 术语
+2026-06-09T20:44:21.112+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.MultiGameKnowledgeBaseService    : [MultiGameKB] 多游戏知识库初始化完成: 2 个游戏, 20 个文档, 5430 个术语
+2026-06-09T20:44:21.127+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.w.ResonatorDatabaseService       : [ResonatorDB] 已导出角色数据到 D:\Program Files\workspace\AiStudy\SpringAIDemo\src\main\resources\resonators.json
+2026-06-09T20:44:21.127+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.w.ResonatorDatabaseService       : [ResonatorDB] 角色数据库加载完成，共 26 名共鸣者
+2026-06-09T20:44:21.135+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.wuthering.EchoDatabaseService    : [EchoDB] 已导出声骸/武器数据到 D:\Program Files\workspace\AiStudy\SpringAIDemo\src\main\resources\echoes.json
+2026-06-09T20:44:21.136+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.wuthering.EchoDatabaseService    : [EchoDB] 声骸/武器数据库加载完成，共 30 件
+2026-06-09T20:44:21.144+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.y.YanyunKnowledgeBaseService     : [YanyunKB] 从 classpath 加载 martial_arts.json: 20 条
+2026-06-09T20:44:21.146+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.y.YanyunKnowledgeBaseService     : [YanyunKB] 从 classpath 加载 heart_methods.json: 15 条
+2026-06-09T20:44:21.148+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.y.YanyunKnowledgeBaseService     : [YanyunKB] 从 classpath 加载 equipments.json: 20 条
+2026-06-09T20:44:21.150+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.y.YanyunKnowledgeBaseService     : [YanyunKB] 从 classpath 加载 skills.json: 15 条
+2026-06-09T20:44:21.153+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.y.YanyunKnowledgeBaseService     : [YanyunKB] 从 classpath 加载 dungeons.json: 11 条
+2026-06-09T20:44:21.154+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.y.YanyunKnowledgeBaseService     : [YanyunKB] 从 classpath 加载 quests.json: 12 条
+2026-06-09T20:44:21.176+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.y.YanyunKnowledgeBaseService     : [YanyunKB] 索引构建完成: 93 文档, 12648 术语
+2026-06-09T20:44:21.177+08:00  INFO 41992 --- [SpringAIStart] [           main] c.e.d.s.y.YanyunKnowledgeBaseService     : [YanyunKB] 知识库初始化完成: 20 武学, 15 心法, 20 装备, 15 奇术, 11 副本, 12 任务, 93 文档
+2026-06-09T20:44:21.211+08:00  INFO 41992 --- [SpringAIStart] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-06-09T20:44:21.422+08:00  INFO 41992 --- [SpringAIStart] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8090 (http) with context path '/'
+2026-06-09T20:44:21.439+08:00  INFO 41992 --- [SpringAIStart] [           main] c.example.demo.SpringAiStartApplication  : Started SpringAiStartApplication in 1.942 seconds (process running for 2.318)
+2026-06-09T20:45:13.691+08:00  INFO 41992 --- [SpringAIStart] [nio-8090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-09T20:45:13.692+08:00  INFO 41992 --- [SpringAIStart] [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-09T20:45:13.693+08:00  INFO 41992 --- [SpringAIStart] [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-06-09T20:45:42.544+08:00  INFO 41992 --- [SpringAIStart] [nio-8090-exec-5] com.example.demo.aspect.LoggingAspect    : [Wiki-Crawl] 调用方法: fetchWikiInfo, 参数个数: 0
+2026-06-09T20:45:42.551+08:00  INFO 41992 --- [SpringAIStart] [nio-8090-exec-5] c.e.d.service.wiki.WikiCrawlerService    : [Wiki-Crawl] 开始抓取 WIKI 数据, URL: https://wiki.biligame.com/blhx/首页
+2026-06-09T20:45:44.308+08:00  INFO 41992 --- [SpringAIStart] [nio-8090-exec-5] c.e.d.service.wiki.WikiCrawlerService    : [Wiki-Crawl] WIKI 数据解析完成, 耗时: 1756ms, 提醒: '今天是周二，可以打海域突进和战术研修...', 活动数: 12, 日志数: 10
+2026-06-09T20:45:44.309+08:00  INFO 41992 --- [SpringAIStart] [nio-8090-exec-5] c.e.d.service.wiki.WikiCrawlerService    : [Wiki-Crawl] 第 1 次尝试成功，结果质量良好
+2026-06-09T20:45:44.312+08:00  INFO 41992 --- [SpringAIStart] [nio-8090-exec-5] com.example.demo.aspect.LoggingAspect    : [Wiki-Crawl] 方法 fetchWikiInfo 执行成功, 耗时: 1766ms
+2026-06-09T20:46:26.406+08:00 ERROR 41992 --- [SpringAIStart] [nio-8090-exec-9] c.e.d.exception.GlobalExceptionHandler   : [UnhandledException] ServletOutputStream failed to flush: java.io.IOException: Connection reset by peer
+
+org.springframework.web.context.request.async.AsyncRequestNotUsableException: ServletOutputStream failed to flush: java.io.IOException: Connection reset by peer
+	at org.springframework.web.context.request.async.StandardServletAsyncWebRequest$LifecycleHttpServletResponse.handleIOException(StandardServletAsyncWebRequest.java:346) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.context.request.async.StandardServletAsyncWebRequest$LifecycleServletOutputStream.flush(StandardServletAsyncWebRequest.java:418) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at java.base/java.io.FilterOutputStream.flush(FilterOutputStream.java:155) ~[na:na]
+	at com.fasterxml.jackson.core.json.UTF8JsonGenerator.flush(UTF8JsonGenerator.java:1205) ~[jackson-core-2.19.4.jar!/:2.19.4]
+	at com.fasterxml.jackson.databind.ObjectWriter.writeValue(ObjectWriter.java:1063) ~[jackson-databind-2.19.4.jar!/:2.19.4]
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.writeInternal(AbstractJackson2HttpMessageConverter.java:485) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.springframework.http.converter.AbstractGenericHttpMessageConverter.write(AbstractGenericHttpMessageConverter.java:124) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodProcessor.writeWithMessageConverters(AbstractMessageConverterMethodProcessor.java:344) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.handleReturnValue(RequestResponseBodyMethodProcessor.java:208) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.method.support.HandlerMethodReturnValueHandlerComposite.handleReturnValue(HandlerMethodReturnValueHandlerComposite.java:78) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:136) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.2.17.jar!/:6.2.17]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.52.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.17.jar!/:6.2.17]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1775) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+Caused by: org.apache.catalina.connector.ClientAbortException: java.io.IOException: Connection reset by peer
+	at org.apache.catalina.connector.OutputBuffer.doFlush(OutputBuffer.java:302) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.connector.OutputBuffer.flush(OutputBuffer.java:264) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.connector.CoyoteOutputStream.flush(CoyoteOutputStream.java:130) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.springframework.web.context.request.async.StandardServletAsyncWebRequest$LifecycleServletOutputStream.flush(StandardServletAsyncWebRequest.java:415) ~[spring-web-6.2.17.jar!/:6.2.17]
+	... 52 common frames omitted
+Caused by: java.io.IOException: Connection reset by peer
+	at java.base/sun.nio.ch.SocketDispatcher.write0(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.SocketDispatcher.write(SocketDispatcher.java:57) ~[na:na]
+	at java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(IOUtil.java:137) ~[na:na]
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:102) ~[na:na]
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:58) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.implWrite(SocketChannelImpl.java:562) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.write(SocketChannelImpl.java:614) ~[na:na]
+	at org.apache.tomcat.util.net.NioChannel.write(NioChannel.java:129) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.util.net.NioEndpoint$NioSocketWrapper.doWrite(NioEndpoint.java:1414) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.util.net.SocketWrapperBase.doWrite(SocketWrapperBase.java:748) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.util.net.SocketWrapperBase.flushBlocking(SocketWrapperBase.java:714) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.tomcat.util.net.SocketWrapperBase.flush(SocketWrapperBase.java:699) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.coyote.http11.Http11OutputBuffer$SocketOutputBuffer.flush(Http11OutputBuffer.java:574) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.coyote.http11.filters.ChunkedOutputFilter.flush(ChunkedOutputFilter.java:154) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.coyote.http11.Http11OutputBuffer.flush(Http11OutputBuffer.java:216) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.coyote.http11.Http11Processor.flush(Http11Processor.java:1283) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.coyote.AbstractProcessor.action(AbstractProcessor.java:408) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.coyote.Response.action(Response.java:201) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	at org.apache.catalina.connector.OutputBuffer.doFlush(OutputBuffer.java:298) ~[tomcat-embed-core-10.1.52.jar!/:na]
+	... 55 common frames omitted
+

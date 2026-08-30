@@ -1,13 +1,15 @@
 package com.example.demo.service.yanyun;
 
 import com.example.demo.config.YanyunAssistantConfig;
+import com.example.demo.model.common.KnowledgeDocument;
 import com.example.demo.model.yanyun.*;
+import com.example.demo.service.common.GameDataProvider;
+import com.example.demo.service.common.TfidfIndexEngine;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import jakarta.annotation.PostConstruct;
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -18,16 +20,17 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * 燕云十六声知识库服务
  * 管理结构化数据加载、倒排索引构建、TF-IDF 检索
+ * 底层索引基于通用 TfidfIndexEngine
  */
 @Slf4j
 @Service
-public class YanyunKnowledgeBaseService {
+public class YanyunKnowledgeBaseService implements GameDataProvider {
+
+    private static final String GAME_KEY = "yanyun";
 
     // ========== 结构化数据存储 ==========
     private final Map<String, MartialArt> martialArtMap = new LinkedHashMap<>();
@@ -38,13 +41,7 @@ public class YanyunKnowledgeBaseService {
     private final Map<String, Quest> questMap = new LinkedHashMap<>();
 
     // ========== RAG 索引 ==========
-    private final Map<String, YanyunDocument> documentStore = new HashMap<>();
-    private final Map<String, List<Posting>> invertedIndex = new HashMap<>();
-    private final Map<String, Double> idfCache = new HashMap<>();
-    private int totalDocs = 0;
-
-    private static final Pattern CHINESE_PATTERN = Pattern.compile("[\\u4e00-\\u9fa5]{2,}");
-    private static final Pattern ALNUM_PATTERN = Pattern.compile("[a-zA-Z0-9]{2,}");
+    private final TfidfIndexEngine indexEngine = new TfidfIndexEngine(3.0, YanyunAssistantConfig.MIN_RELEVANCE_SCORE);
 
     private final Path externalDataDir;
     private final ObjectMapper mapper;
@@ -65,7 +62,7 @@ public class YanyunKnowledgeBaseService {
         buildIndex();
         log.info("[YanyunKB] 知识库初始化完成: {} 武学, {} 心法, {} 装备, {} 奇术, {} 副本, {} 任务, {} 文档",
                 martialArtMap.size(), heartMethodMap.size(), equipmentMap.size(),
-                skillMap.size(), dungeonMap.size(), questMap.size(), totalDocs);
+                skillMap.size(), dungeonMap.size(), questMap.size(), indexEngine.getTotalDocs());
     }
 
     // ========== 数据加载 ==========
@@ -136,6 +133,34 @@ public class YanyunKnowledgeBaseService {
 
     // ========== 数据持久化 ==========
 
+    @Override
+    public String getGameKey() {
+        return GAME_KEY;
+    }
+
+    @Override
+    public String getGameName() {
+        return "燕云十六声";
+    }
+
+    @Override
+    public List<Map<String, Object>> listCategories() {
+        return List.of(
+                Map.of("key", "martialArts", "name", "武学", "count", martialArtMap.size(),
+                        "icon", "⚔️", "fields", List.of("name", "weaponType", "faction", "difficulty", "suitFor")),
+                Map.of("key", "heartMethods", "name", "心法", "count", heartMethodMap.size(),
+                        "icon", "📿", "fields", List.of("name", "type", "rarity")),
+                Map.of("key", "equipments", "name", "装备", "count", equipmentMap.size(),
+                        "icon", "🛡️", "fields", List.of("name", "slot", "rarity", "setName")),
+                Map.of("key", "skills", "name", "奇术", "count", skillMap.size(),
+                        "icon", "🔮", "fields", List.of("name", "type", "category")),
+                Map.of("key", "dungeons", "name", "副本", "count", dungeonMap.size(),
+                        "icon", "🏰", "fields", List.of("name", "type", "difficulty")),
+                Map.of("key", "quests", "name", "任务", "count", questMap.size(),
+                        "icon", "📜", "fields", List.of("name", "type", "location"))
+        );
+    }
+
     public synchronized void saveAllData() {
         saveToFile("martial_arts.json", new ArrayList<>(martialArtMap.values()));
         saveToFile("heart_methods.json", new ArrayList<>(heartMethodMap.values()));
@@ -144,6 +169,11 @@ public class YanyunKnowledgeBaseService {
         saveToFile("dungeons.json", new ArrayList<>(dungeonMap.values()));
         saveToFile("quests.json", new ArrayList<>(questMap.values()));
         log.info("[YanyunKB] 所有数据已保存到 {}", externalDataDir);
+    }
+
+    @Override
+    public void persistAllData() {
+        saveAllData();
     }
 
     private <T> void saveToFile(String filename, List<T> data) {
@@ -209,13 +239,142 @@ public class YanyunKnowledgeBaseService {
         buildIndex();
     }
 
+    // ========== GameDataProvider 实现 ==========
+
+    @Override
+    public List<?> listItems(String category) {
+        return switch (category) {
+            case "martialArts" -> new ArrayList<>(martialArtMap.values());
+            case "heartMethods" -> new ArrayList<>(heartMethodMap.values());
+            case "equipments" -> new ArrayList<>(equipmentMap.values());
+            case "skills" -> new ArrayList<>(skillMap.values());
+            case "dungeons" -> new ArrayList<>(dungeonMap.values());
+            case "quests" -> new ArrayList<>(questMap.values());
+            default -> Collections.emptyList();
+        };
+    }
+
+    @Override
+    public Optional<?> getItem(String category, String name) {
+        return switch (category) {
+            case "martialArts" -> Optional.ofNullable(martialArtMap.get(name));
+            case "heartMethods" -> Optional.ofNullable(heartMethodMap.get(name));
+            case "equipments" -> Optional.ofNullable(equipmentMap.get(name));
+            case "skills" -> Optional.ofNullable(skillMap.get(name));
+            case "dungeons" -> Optional.ofNullable(dungeonMap.get(name));
+            case "quests" -> Optional.ofNullable(questMap.get(name));
+            default -> Optional.empty();
+        };
+    }
+
+    @Override
+    public boolean saveItem(String category, Map<String, Object> data) {
+        try {
+            switch (category) {
+                case "martialArts" -> {
+                    MartialArt obj = mapper.convertValue(data, MartialArt.class);
+                    if (obj.getName() == null || obj.getName().isBlank()) return false;
+                    putMartialArt(obj);
+                }
+                case "heartMethods" -> {
+                    HeartMethod obj = mapper.convertValue(data, HeartMethod.class);
+                    if (obj.getName() == null || obj.getName().isBlank()) return false;
+                    putHeartMethod(obj);
+                }
+                case "equipments" -> {
+                    YanyunEquipment obj = mapper.convertValue(data, YanyunEquipment.class);
+                    if (obj.getName() == null || obj.getName().isBlank()) return false;
+                    putEquipment(obj);
+                }
+                case "skills" -> {
+                    Skill obj = mapper.convertValue(data, Skill.class);
+                    if (obj.getName() == null || obj.getName().isBlank()) return false;
+                    putSkill(obj);
+                }
+                case "dungeons" -> {
+                    Dungeon obj = mapper.convertValue(data, Dungeon.class);
+                    if (obj.getName() == null || obj.getName().isBlank()) return false;
+                    putDungeon(obj);
+                }
+                case "quests" -> {
+                    Quest obj = mapper.convertValue(data, Quest.class);
+                    if (obj.getName() == null || obj.getName().isBlank()) return false;
+                    putQuest(obj);
+                }
+                default -> { return false; }
+            }
+            return true;
+        } catch (Exception e) {
+            log.error("[YanyunKB] 保存失败: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
+    public boolean deleteItem(String category, String name) {
+        return switch (category) {
+            case "martialArts" -> { removeMartialArt(name); yield true; }
+            case "heartMethods" -> { removeHeartMethod(name); yield true; }
+            case "equipments" -> { removeEquipment(name); yield true; }
+            case "skills" -> { removeSkill(name); yield true; }
+            case "dungeons" -> { removeDungeon(name); yield true; }
+            case "quests" -> { removeQuest(name); yield true; }
+            default -> false;
+        };
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public boolean importItems(String category, String json) {
+        try {
+            switch (category) {
+                case "martialArts" -> {
+                    List<MartialArt> list = mapper.readValue(json, new TypeReference<>() {});
+                    list.forEach(this::putMartialArt);
+                }
+                case "heartMethods" -> {
+                    List<HeartMethod> list = mapper.readValue(json, new TypeReference<>() {});
+                    list.forEach(this::putHeartMethod);
+                }
+                case "equipments" -> {
+                    List<YanyunEquipment> list = mapper.readValue(json, new TypeReference<>() {});
+                    list.forEach(this::putEquipment);
+                }
+                case "skills" -> {
+                    List<Skill> list = mapper.readValue(json, new TypeReference<>() {});
+                    list.forEach(this::putSkill);
+                }
+                case "dungeons" -> {
+                    List<Dungeon> list = mapper.readValue(json, new TypeReference<>() {});
+                    list.forEach(this::putDungeon);
+                }
+                case "quests" -> {
+                    List<Quest> list = mapper.readValue(json, new TypeReference<>() {});
+                    list.forEach(this::putQuest);
+                }
+                default -> { return false; }
+            }
+            return true;
+        } catch (Exception e) {
+            log.error("[YanyunKB] 导入失败: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
+    public String exportItems(String category) {
+        try {
+            List<?> items = listItems(category);
+            return mapper.writeValueAsString(items);
+        } catch (Exception e) {
+            log.error("[YanyunKB] 导出失败: {}", e.getMessage());
+            return "[]";
+        }
+    }
+
     // ========== 索引构建 ==========
 
     public synchronized void buildIndex() {
-        invertedIndex.clear();
-        documentStore.clear();
-        idfCache.clear();
-
         List<YanyunDocument> allDocs = new ArrayList<>();
         martialArtMap.values().forEach(a -> allDocs.add(YanyunDocument.fromMartialArt(a)));
         heartMethodMap.values().forEach(h -> allDocs.add(YanyunDocument.fromHeartMethod(h)));
@@ -224,59 +383,33 @@ public class YanyunKnowledgeBaseService {
         dungeonMap.values().forEach(d -> allDocs.add(YanyunDocument.fromDungeon(d)));
         questMap.values().forEach(q -> allDocs.add(YanyunDocument.fromQuest(q)));
 
-        totalDocs = allDocs.size();
-        if (totalDocs == 0) {
-            log.warn("[YanyunKB] 无文档可索引");
-            return;
-        }
+        List<KnowledgeDocument> knowledgeDocs = allDocs.stream()
+                .map(this::toKnowledgeDocument)
+                .toList();
+        indexEngine.buildIndex(knowledgeDocs);
+    }
 
-        // 文档频率统计
-        Map<String, Integer> docFreq = new HashMap<>();
+    private KnowledgeDocument toKnowledgeDocument(YanyunDocument doc) {
+        return KnowledgeDocument.builder()
+                .id(doc.getId())
+                .game(GAME_KEY)
+                .category(doc.getCategory())
+                .title(doc.getTitle())
+                .content(doc.getContent())
+                .metadata(doc.getMetadata())
+                .weight(doc.getWeight())
+                .build();
+    }
 
-        for (YanyunDocument doc : allDocs) {
-            documentStore.put(doc.getId(), doc);
-
-            Set<String> contentTerms = extractTerms(doc.getContent());
-            Set<String> titleTerms = extractTerms(doc.getTitle());
-
-            // 统计文档频率（内容 + 标题各算一次）
-            Set<String> allTerms = new HashSet<>();
-            allTerms.addAll(contentTerms);
-            allTerms.addAll(titleTerms);
-            for (String term : allTerms) {
-                docFreq.merge(term, 1, Integer::sum);
-            }
-            // 标题额外加权统计
-            for (String term : titleTerms) {
-                docFreq.merge(term, 1, Integer::sum);
-            }
-
-            // 建立倒排索引：计算 TF
-            Map<String, Integer> termCount = new HashMap<>();
-            for (String term : contentTerms) {
-                termCount.merge(term, 1, Integer::sum);
-            }
-            for (String term : titleTerms) {
-                termCount.merge(term, 3, Integer::sum); // 标题权重 = 3
-            }
-
-            int totalTermsInDoc = contentTerms.size() + titleTerms.size() * 3;
-            if (totalTermsInDoc == 0) totalTermsInDoc = 1;
-
-            for (Map.Entry<String, Integer> entry : termCount.entrySet()) {
-                double tf = (double) entry.getValue() / totalTermsInDoc;
-                invertedIndex.computeIfAbsent(entry.getKey(), k -> new ArrayList<>())
-                        .add(new Posting(doc.getId(), tf));
-            }
-        }
-
-        // 预计算 IDF
-        for (Map.Entry<String, Integer> entry : docFreq.entrySet()) {
-            double idf = Math.log((double) (totalDocs + 1) / (entry.getValue() + 1)) + 1; // smoothed IDF
-            idfCache.put(entry.getKey(), idf);
-        }
-
-        log.info("[YanyunKB] 索引构建完成: {} 文档, {} 术语", totalDocs, idfCache.size());
+    private YanyunDocument fromKnowledgeDocument(KnowledgeDocument doc) {
+        return YanyunDocument.builder()
+                .id(doc.getId())
+                .category(doc.getCategory())
+                .title(doc.getTitle())
+                .content(doc.getContent())
+                .metadata(doc.getMetadata())
+                .weight(doc.getWeight())
+                .build();
     }
 
     // ========== 检索 ==========
@@ -285,68 +418,10 @@ public class YanyunKnowledgeBaseService {
      * 基于关键词的 TF-IDF 检索
      */
     public List<SearchResult> search(String query, int topK) {
-        if (query == null || query.isBlank() || totalDocs == 0) {
-            return Collections.emptyList();
-        }
-
-        Set<String> queryTerms = extractTerms(query);
-        if (queryTerms.isEmpty()) {
-            return Collections.emptyList();
-        }
-
-        Map<String, Double> scores = new HashMap<>();
-
-        for (String term : queryTerms) {
-            List<Posting> postings = invertedIndex.get(term);
-            if (postings == null) continue;
-
-            Double idf = idfCache.get(term);
-            if (idf == null) continue;
-
-            for (Posting posting : postings) {
-                YanyunDocument doc = documentStore.get(posting.docId);
-                if (doc == null) continue;
-                double score = posting.tf * idf * doc.getWeight();
-                scores.merge(posting.docId, score, Double::sum);
-            }
-        }
-
-        return scores.entrySet().stream()
-                .filter(e -> e.getValue() >= YanyunAssistantConfig.MIN_RELEVANCE_SCORE)
-                .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
-                .limit(topK)
-                .map(e -> new SearchResult(documentStore.get(e.getKey()), e.getValue()))
+        List<TfidfIndexEngine.SearchResult> results = indexEngine.search(query, GAME_KEY, topK);
+        return results.stream()
+                .map(r -> new SearchResult(fromKnowledgeDocument(r.getDocument()), r.getScore()))
                 .toList();
-    }
-
-    /**
-     * 提取检索术语（中文 2-4 gram + 英文单词）
-     */
-    private Set<String> extractTerms(String text) {
-        Set<String> terms = new HashSet<>();
-        if (text == null || text.isBlank()) return terms;
-
-        String cleaned = text.replaceAll("[【】：、，。！？；\\s\\n\\r]+", "");
-
-        // 中文 2-4 gram
-        Matcher cm = CHINESE_PATTERN.matcher(cleaned);
-        while (cm.find()) {
-            String ch = cm.group();
-            int maxLen = Math.min(4, ch.length());
-            for (int len = 2; len <= maxLen; len++) {
-                for (int i = 0; i <= ch.length() - len; i++) {
-                    terms.add(ch.substring(i, i + len));
-                }
-            }
-        }
-
-        // 英文/数字词
-        Matcher am = ALNUM_PATTERN.matcher(cleaned);
-        while (am.find()) {
-            terms.add(am.group().toLowerCase());
-        }
-
-        return terms;
     }
 
     // ========== 数据访问 ==========
@@ -376,17 +451,10 @@ public class YanyunKnowledgeBaseService {
     }
 
     public int getTotalDocs() {
-        return totalDocs;
+        return indexEngine.getTotalDocs();
     }
 
     // ========== 内部类 ==========
-
-    @Data
-    @AllArgsConstructor
-    public static class Posting {
-        private String docId;
-        private double tf;
-    }
 
     @Getter
     @AllArgsConstructor

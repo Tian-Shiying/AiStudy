@@ -94,7 +94,11 @@ java -jar target/demo-0.0.1-SNAPSHOT.jar
 
 ### 5. 访问应用
 打开浏览器访问：
-- **前端界面**: http://localhost:8090/game-assistant.html
+- **统一门户**: http://localhost:8090/index.html
+- **碧蓝航线助手**: http://localhost:8090/azur-lane-assistant.html
+- **燕云十六声助手**: http://localhost:8090/yanyun-assistant.html
+- **通用 RPG 助手**: http://localhost:8090/game-assistant.html
+- **燕云管理后台**: http://localhost:8090/yanyun-admin.html
 - **API文档**: 见下方API接口说明
 
 ## 📡 API 接口说明
@@ -104,90 +108,83 @@ java -jar target/demo-0.0.1-SNAPSHOT.jar
 http://localhost:8090/game-assistant
 ```
 
-### 1. 攻略问答
+## 📡 API 接口说明
 
-**GET** `/guide`
-```
-参数:
-- game: 游戏名称（可选）
-- question: 玩家问题（必填）
+### 通用 RPG 助手 `/game-assistant`
 
-示例:
-http://localhost:8090/game-assistant/guide?game=原神&question=如何快速提升冒险等级？
-```
+| 端点 | 方法 | 说明 |
+|------|------|------|
+| `/game-assistant/guide` | GET | 攻略问答（同步），支持 `history` 多轮对话 |
+| `/game-assistant/guide/stream` | GET | 攻略问答（流式 SSE），支持 `history` 多轮对话 |
+| `/game-assistant/dialogue` | POST/GET | NPC 对话生成 |
+| `/game-assistant/equipment` | POST | 装备推荐 |
+| `/game-assistant/build` | POST | Build 建议 |
+| `/game-assistant/dungeon` | POST | 副本攻略 |
+| `/game-assistant/beginner` | POST | 新手引导 |
 
-**GET** `/guide/stream` (流式响应)
-```
-参数同上，返回SSE流
-```
+### 碧蓝航线助手 `/azur-lane`
 
-### 2. 装备推荐
+| 端点 | 方法 | 说明 |
+|------|------|------|
+| `/azur-lane/guide` | GET | 攻略问答（同步），支持 `history` 多轮对话 |
+| `/azur-lane/guide/stream` | GET | 攻略问答（流式 SSE），支持 `history` 多轮对话 |
+| `/azur-lane/wiki-info` | GET | BWIKI 缓存信息 |
+| `/azur-lane/wiki-info/refresh` | POST | 强制刷新 WIKI 缓存 |
+| `/azur-lane/ships` | GET | 舰船列表（支持 keyword/type/faction/rarity/buildable 筛选） |
+| `/azur-lane/ships/{name}` | GET | 舰船详情 |
+| `/azur-lane/equipments` | GET | 装备列表 |
+| `/azur-lane/equipments/{name}` | GET | 装备详情 |
+| `/azur-lane/compare` | GET | 舰船对比器（`left` + `right`） |
+| `/azur-lane/fleet-recommend` | GET | 舰队编成推荐（`scene`: general/boss/farming/exercise/sub） |
+| `/azur-lane/equip-recommend` | GET | 装备推荐（`ship` 舰船名称） |
+| `/azur-lane/wiki-data/stats` | GET | 统计数据 |
 
-**POST** `/equipment`
-```json
-{
-  "gameName": "暗黑破坏神4",
-  "profession": "野蛮人",
-  "level": "60级",
-  "budget": "传说品质",
-  "specialNeeds": "PVP向，高暴击"
-}
-```
+### 燕云十六声助手 `/yanyun`
 
-### 3. 角色Build
+| 端点 | 方法 | 说明 |
+|------|------|------|
+| `/yanyun/guide` | POST/GET | RAG 增强问答（同步），支持 `history` 多轮对话 |
+| `/yanyun/guide/stream` | GET | RAG 增强问答（流式 SSE），支持 `history` 多轮对话 |
+| `/yanyun/martial-arts` | GET | 武学图鉴 |
+| `/yanyun/heart-methods` | GET | 心法大全 |
+| `/yanyun/equipments` | GET | 装备百科 |
+| `/yanyun/skills` | GET | 奇术技能 |
+| `/yanyun/dungeons` | GET | 副本攻略 |
+| `/yanyun/quests` | GET | 探索任务 |
+| `/yanyun/build/recommend` | GET | Build 推荐 |
+| `/yanyun/compare` | GET | 装备对比 |
 
-**POST** `/build`
-```json
-{
-  "gameName": "流放之路",
-  "profession": "元素使",
-  "playstyle": "PVE",
-  "difficulty": "NORMAL"
-}
-```
+### 鸣潮助手 `/wuthering`
 
-### 4. 副本攻略
+| 端点 | 方法 | 说明 |
+|------|------|------|
+| `/wuthering/guide` | GET | 攻略问答（同步），支持 `history` 多轮对话 |
+| `/wuthering/guide/stream` | GET | 攻略问答（流式 SSE），支持 `history` 多轮对话 |
+| `/wuthering/compare/resonators` | GET | 角色对比（`left` + `right`） |
+| `/wuthering/compare/echoes` | GET | 声骸/武器对比（`left` + `right`） |
+| `/wuthering/compare/options` | GET | 获取可用于对比的实体名称列表 |
 
-**POST** `/dungeon`
-```json
-{
-  "gameName": "魔兽世界",
-  "dungeonName": "熔火之心",
-  "teamComp": "2坦克3治疗5输出",
-  "difficulty": "HARD"
-}
-```
+### 通用游戏数据管理后台 `/{game}/admin`
 
-### 5. 新手引导
+| 端点 | 方法 | 说明 |
+|------|------|------|
+| `/{game}/admin/games` | GET | 获取已注册游戏列表 |
+| `/{game}/admin/categories` | GET | 获取某游戏分类列表 |
+| `/{game}/admin/items/{category}` | GET | 获取某分类数据列表 |
+| `/{game}/admin/items/{category}/{name}` | GET | 获取单条数据详情 |
+| `/{game}/admin/items/{category}` | POST | 保存数据 |
+| `/{game}/admin/items/{category}/{name}` | DELETE | 删除数据 |
+| `/{game}/admin/items/{category}/import` | POST | 批量导入 JSON |
+| `/{game}/admin/items/{category}/export` | GET | 导出 JSON |
+| `/{game}/admin/save` | POST | 持久化并重建索引 |
+| `/{game}/admin/rebuild` | POST | 仅重建索引 |
 
-**POST** `/beginner`
-```json
-{
-  "gameName": "原神",
-  "playerBackground": "完全新手",
-  "focusArea": "快速升级、资源获取"
-}
-```
+### 基础对话 `/deepseek`
 
-### 6. NPC对话生成
-
-**GET** `/dialogue`
-```
-参数:
-- scenario: 场景类型（CASUAL_CHAT, TASK_QUEST, SHOP_TRADE等）
-- style: 对话风格（FRIENDLY, FORMAL, MYSTERIOUS等）
-- input: 玩家输入
-
-示例:
-http://localhost:8090/game-assistant/dialogue?scenario=TASK_QUEST&style=MYSTERIOUS&input=你有什么任务给我吗？
-```
-
-**POST** `/dialogue` (支持请求体)
-```json
-{
-  "input": "你好，我想了解一下这个世界"
-}
-```
+| 端点 | 方法 | 说明 |
+|------|------|------|
+| `/deepseek/ai/generate` | GET | DeepSeek 同步对话 |
+| `/deepseek/ai/generateStream` | GET | DeepSeek 流式对话 |
 
 ## 🎨 使用示例
 
@@ -220,23 +217,101 @@ curl "http://localhost:8090/game-assistant/dialogue?scenario=SHOP_TRADE&style=HU
 SpringAIDemo/
 ├── src/main/java/com/example/demo/
 │   ├── config/
-│   │   └── GameAssistantConfig.java      # 配置类（提示词模板、枚举）
+│   │   ├── GameAssistantConfig.java      # RPG 助手提示词模板 + 枚举
+│   │   ├── YanyunAssistantConfig.java    # 燕云配置 + 枚举
+│   │   └── LoggingAspect.java            # AOP 日志切面
 │   ├── controller/
-│   │   ├── GameAssistantController.java  # 主控制器
-│   │   ├── ChatController.java           # 通用聊天控制器
-│   │   ├── KimiChatController.java       # Kimi聊天控制器
-│   │   └── ZhiPuChatController.java      # 智谱聊天控制器
-│   ├── service/
-│   │   ├── GameAssistantService.java     # 服务接口
-│   │   └── impl/
-│   │       └── GameAssistantServiceImpl.java  # 服务实现
-│   └── SpringAiStartApplication.java     # 启动类
+│   │   ├── ChatController.java           # DeepSeek 基础对话
+│   │   ├── GameAssistantController.java  # 通用 RPG 助手
+│   │   ├── AzurLaneAssistantController.java  # 碧蓝航线 AI 问答 + WIKI
+│   │   ├── AzurLaneFeatureController.java    # 碧蓝航线对比/编成/装备推荐
+│   │   ├── WikiDataController.java       # 碧蓝舰船/装备数据查询
+│   │   ├── YanyunAssistantController.java    # 燕云 AI 问答
+│   │   ├── YanyunDataController.java     # 燕云数据查询
+│   │   ├── YanyunBuildController.java    # 燕云 Build 推荐
+│   │   ├── YanyunCompareController.java  # 燕云装备对比
+│   │   └── YanyunAdminController.java    # 燕云管理后台
+│   ├── model/
+│   │   ├── wiki/                         # 碧蓝航线数据模型
+│   │   │   ├── ShipInfo.java
+│   │   │   ├── EquipmentInfo.java
+│   │   │   ├── ShipQuery.java
+│   │   │   ├── ShipComparison.java
+│   │   │   ├── FleetRecommendation.java
+│   │   │   ├── EquipmentRecommendation.java
+│   │   │   └── ... 枚举
+│   │   └── yanyun/                       # 燕云十六声数据模型
+│   │       ├── MartialArt.java
+│   │       ├── HeartMethod.java
+│   │       └── ...
+│   └── service/
+│       ├── game/
+│       │   └── GameAssistantService.java
+│       ├── azurlane/
+│       │   ├── AzurLaneAssistantService.java
+│       │   ├── AzurLaneCompareService.java
+│       │   ├── FleetBuildService.java
+│       │   └── EquipmentRecommendService.java
+│       ├── wiki/
+│       │   ├── WikiCrawlerService.java   # BWIKI 爬虫（重试+降级）
+│       │   ├── ShipDatabaseService.java  # 舰船内存数据库（108艘）
+│       │   └── EquipmentDatabaseService.java # 装备内存数据库（52件）
+│       └── yanyun/
+│           ├── YanyunAssistantService.java
+│           ├── YanyunRagService.java
+│           └── ...
 ├── src/main/resources/
 │   ├── static/
-│   │   └── game-assistant.html           # 前端界面
-│   └── application.properties            # 配置文件
-└── pom.xml                                # Maven配置
+│   │   ├── index.html                    # 统一门户首页
+│   │   ├── game-assistant.html           # 通用 RPG 助手
+│   │   ├── azur-lane-assistant.html      # 碧蓝航线助手（7 Tab）
+│   │   ├── yanyun-assistant.html         # 燕云十六声助手
+│   │   └── yanyun-admin.html             # 燕云管理后台
+│   ├── application.properties            # 配置文件
+│   ├── ships.json                        # 碧蓝航线舰船静态数据
+│   └── equipments.json                   # 碧蓝航线装备静态数据
+└── pom.xml                               # Maven 配置
 ```
+
+## 👤 跨助手用户系统
+
+项目已实现统一的匿名用户数据系统，支持在各助手页面收藏结果并保存 AI 问答历史。
+
+### 核心能力
+- **⭐ 我的收藏**：Build、配队、装备推荐、装备对比、AI 答案等结果可一键收藏
+- **💬 问答历史**：每次 AI 问答完成后自动保存，可在用户中心查看、复制、删除
+- **🔑 无需登录**：通过浏览器 localStorage 中的 `deviceId` 区分用户，数据保存在服务端 `.data/user/`
+
+### 数据来源标识
+| sourceGame / game | 含义 |
+| --- | --- |
+| `yanyun` / `燕云十六声` | 燕云十六声助手 |
+| `azur-lane` / `碧蓝航线` | 碧蓝航线助手 |
+| `wuthering` / `鸣潮` | 鸣潮助手 |
+| `game` / `通用助手` | 通用 RPG 助手 |
+
+### 后端 API
+| 方法 | 端点 | 说明 |
+| --- | --- | --- |
+| POST | `/user/favorites` | 添加收藏（Body 含 deviceId, type, title, content, sourceGame） |
+| GET | `/user/favorites?deviceId=&sourceGame=` | 查询收藏列表 |
+| DELETE | `/user/favorites/{id}?deviceId=` | 删除单条收藏 |
+| POST | `/user/history` | 添加问答历史（Body 含 deviceId, game, question, answer） |
+| GET | `/user/history?deviceId=&game=` | 查询历史列表 |
+| DELETE | `/user/history/{id}?deviceId=` | 删除单条历史 |
+| DELETE | `/user/history?deviceId=` | 清空全部历史 |
+| GET | `/user/stats?deviceId=` | 统计收藏数和历史数 |
+| POST | `/user/favorites/import?deviceId=` | 从 JSON 导入收藏 |
+| POST | `/user/favorites/tags/rename?deviceId=&oldTag=&newTag=` | 重命名标签 |
+| POST | `/user/favorites/tags/merge?deviceId=&sourceTag=&targetTag=` | 合并标签 |
+| DELETE | `/user/favorites/tags?deviceId=&tag=` | 删除标签 |
+| GET | `/user/history/search?deviceId=&keyword=` | 搜索问答历史 |
+| POST | `/user/feedback?deviceId=` | 提交用户反馈 |
+
+### 前端入口
+- 统一门户 `index.html` 新增「用户中心」入口卡片
+- 各助手页面导航栏均加入「👤 用户中心」切换选项
+- 独立页面 `user-center.html` 提供收藏/历史两个 Tab，支持筛选、复制、删除
 
 ## 🔧 自定义开发
 

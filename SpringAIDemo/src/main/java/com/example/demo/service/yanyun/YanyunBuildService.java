@@ -1,6 +1,7 @@
 package com.example.demo.service.yanyun;
 
 import com.example.demo.model.yanyun.*;
+import com.example.demo.service.common.SceneBasedRecommendationEngine;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,16 +14,19 @@ import java.util.stream.Collectors;
  */
 @Service
 @RequiredArgsConstructor
-public class YanyunBuildService {
+public class YanyunBuildService implements SceneBasedRecommendationEngine<YanyunBuildRequest, BuildRecommendation> {
 
     private final YanyunDatabaseService databaseService;
 
     /**
      * 智能推荐 Build
      */
-    public Optional<BuildRecommendation> recommend(String weaponType, String faction, String scene) {
+    @Override
+    public BuildRecommendation recommend(YanyunBuildRequest request) {
+        String weaponType = request != null ? request.getWeaponType() : null;
+        String faction = request != null ? request.getFaction() : null;
         // 默认场景
-        String targetScene = (scene == null || scene.isBlank()) ? "通用" : scene;
+        String targetScene = (request == null || request.getScene() == null || request.getScene().isBlank()) ? "通用" : request.getScene();
 
         // 1. 选择核心武学
         List<MartialArt> candidates = databaseService.listAllMartialArts();
@@ -44,7 +48,7 @@ public class YanyunBuildService {
         });
 
         if (candidates.isEmpty()) {
-            return Optional.empty();
+            return null;
         }
 
         MartialArt coreArt = candidates.get(0);
@@ -105,7 +109,7 @@ public class YanyunBuildService {
         // 计算综合评分
         double overallScore = calculateOverallScore(coreArt, selectedHearts, selectedEquips, targetScene);
 
-        return Optional.of(BuildRecommendation.builder()
+        return BuildRecommendation.builder()
                 .name(buildName)
                 .scene(targetScene)
                 .coreMartialArt(coreArt)
@@ -116,7 +120,12 @@ public class YanyunBuildService {
                 .difficulty(coreArt.getDifficulty())
                 .statPriority(statPriority)
                 .overallScore(overallScore)
-                .build());
+                .build();
+    }
+
+    @Override
+    public List<String> getSupportedScenes() {
+        return List.of("通用", "PVE", "PVP");
     }
 
     /**
@@ -135,7 +144,11 @@ public class YanyunBuildService {
         };
 
         for (String[] p : presets) {
-            recommend(p[0], p[1], p[2]).ifPresent(builds::add);
+            BuildRecommendation build = recommend(YanyunBuildRequest.builder()
+                    .weaponType(p[0]).faction(p[1]).scene(p[2]).build());
+            if (build != null) {
+                builds.add(build);
+            }
         }
 
         return builds;

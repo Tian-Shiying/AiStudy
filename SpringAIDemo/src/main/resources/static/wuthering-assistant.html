@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸣潮攻略助手</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #1a0b2e 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 20px; }
+        header h1 { font-size: 2em; margin-bottom: 6px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        header p { font-size: 1em; opacity: 0.9; }
+
+        /* Tab 导航 */
+        .tab-nav { display: flex; gap: 4px; background: rgba(255,255,255,0.1); padding: 4px; border-radius: 10px; margin-bottom: 15px; backdrop-filter: blur(10px); }
+        .tab-btn { flex: 1; padding: 10px 6px; background: transparent; border: none; border-radius: 8px; color: rgba(255,255,255,0.8); font-size: 13px; cursor: pointer; transition: all 0.3s; white-space: nowrap; }
+        .tab-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+        .tab-btn.active { background: linear-gradient(135deg, #9C27B0, #673AB7); color: white; font-weight: bold; box-shadow: 0 2px 8px rgba(156,39,176,0.4); }
+
+        /* 面板通用 */
+        .panel { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: none; }
+        .panel.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 统计面板 */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
+        .stat-card { background: linear-gradient(135deg, #f3e5f5, #e1bee7); border-radius: 10px; padding: 14px; text-align: center; }
+        .stat-card .stat-value { font-size: 1.6em; font-weight: bold; color: #4a148c; }
+        .stat-card .stat-label { font-size: 0.8em; color: #666; margin-top: 4px; }
+
+        /* AI 问答 */
+        textarea { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; transition: border-color 0.3s; resize: vertical; min-height: 90px; font-family: inherit; }
+        textarea:focus { outline: none; border-color: #9C27B0; }
+        .submit-btn { background: linear-gradient(135deg, #9C27B0 0%, #673AB7 100%); color: white; padding: 12px 28px; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; transition: all 0.3s; width: 100%; font-weight: bold; margin-top: 10px; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(156,39,176,0.4); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .result-container { margin-top: 20px; padding: 18px; background: #f3e5f5; border-radius: 8px; border-left: 4px solid #9C27B0; display: none; }
+        .result-container.show { display: block; animation: slideIn 0.3s; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-15px); } to { opacity: 1; transform: translateX(0); } }
+        .result-title { font-size: 16px; font-weight: bold; color: #4a148c; margin-bottom: 12px; }
+        .result-content { line-height: 1.8; color: #333; }
+        .loading { text-align: center; padding: 18px; color: #9C27B0; }
+        .loading::after { content: '...'; animation: dots 1.5s steps(4, end) infinite; }
+        @keyframes dots { 0%,20% { content: '.'; } 40% { content: '..'; } 60% { content: '...'; } 80%,100% { content: ''; } }
+        .error { color: #c62828; padding: 12px; background: #ffebee; border-radius: 6px; border-left: 4px solid #c62828; }
+        .tips { margin-top: 15px; padding: 14px; background: #f3e5f5; border-radius: 8px; font-size: 13px; color: #4a148c; }
+        .tips strong { display: block; margin-bottom: 6px; }
+        .tips ul { margin-left: 16px; }
+        .tips li { margin: 3px 0; }
+
+        /* 筛选栏 */
+        .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; align-items: center; }
+        .filter-bar input, .filter-bar select { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; min-width: 120px; }
+        .filter-bar input:focus, .filter-bar select:focus { outline: none; border-color: #9C27B0; }
+        .filter-bar .search-box { flex: 1; min-width: 200px; }
+        .filter-bar .count-badge { margin-left: auto; font-size: 13px; color: #666; }
+        .clear-btn { padding: 8px 14px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; cursor: pointer; }
+        .clear-btn:hover { background: #eee; }
+
+        /* 角色卡片 */
+        .resonator-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+        .resonator-card { background: white; border-radius: 10px; padding: 12px; border: 2px solid #e0e0e0; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+        .resonator-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); border-color: #9C27B0; }
+        .resonator-card .rarity-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+        .rarity-5 .rarity-bar { background: linear-gradient(90deg, #FFD700, #FFA000); }
+        .rarity-4 .rarity-bar { background: linear-gradient(90deg, #9C27B0, #CE93D8); }
+        .resonator-card .res-name { font-weight: bold; font-size: 15px; margin: 8px 0 4px; color: #333; }
+        .resonator-card .res-element { font-size: 11px; color: #fff; display: inline-block; padding: 2px 8px; border-radius: 10px; margin-right: 4px; }
+        .resonator-card .res-weapon { font-size: 12px; color: #666; display: inline-block; background: #f0f0f0; padding: 2px 8px; border-radius: 10px; }
+        .resonator-card .res-role { font-size: 11px; color: #9C27B0; margin-top: 4px; }
+        .resonator-card .res-obtain { font-size: 11px; color: #999; margin-top: 3px; }
+        .tag-limited { display: inline-block; background: #fff3e0; color: #e65100; font-size: 10px; padding: 1px 5px; border-radius: 4px; margin-left: 4px; }
+
+        /* 声骸/武器卡片 */
+        .echo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+        .echo-card { background: white; border-radius: 10px; padding: 14px; border: 2px solid #e0e0e0; transition: all 0.2s; cursor: pointer; }
+        .echo-card:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-color: #9C27B0; }
+        .echo-card .echo-name { font-weight: bold; font-size: 14px; color: #333; margin-bottom: 6px; }
+        .echo-card .echo-type { font-size: 12px; color: #666; display: inline-block; background: #f0f0f0; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; }
+        .echo-card .echo-stats { font-size: 12px; color: #4CAF50; margin-bottom: 4px; }
+        .echo-card .echo-obtain { font-size: 11px; color: #999; }
+        .echo-card.t0 { border-color: #ff9800; }
+        .echo-card.t0 .echo-name { color: #e65100; }
+
+        /* 详情弹窗 */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+        .modal-overlay.show { display: flex; }
+        .modal-content { background: white; border-radius: 16px; padding: 24px; max-width: 480px; width: 100%; max-height: 80vh; overflow-y: auto; position: relative; animation: modalIn 0.3s; }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .modal-close { position: absolute; top: 12px; right: 16px; font-size: 24px; cursor: pointer; color: #999; background: none; border: none; }
+        .modal-close:hover { color: #333; }
+        .modal-title { font-size: 20px; font-weight: bold; margin-bottom: 16px; color: #4a148c; }
+        .modal-section { margin-bottom: 14px; }
+        .modal-section-label { font-size: 12px; color: #888; margin-bottom: 4px; text-transform: uppercase; }
+        .modal-section-value { font-size: 14px; color: #333; }
+        .modal-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+        .modal-tag { padding: 3px 10px; border-radius: 12px; font-size: 12px; color: white; }
+
+        /* 配队推荐 */
+        .scene-select { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .scene-btn { padding: 8px 16px; border: 2px solid #ddd; border-radius: 20px; background: white; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+        .scene-btn:hover { border-color: #9C27B0; }
+        .scene-btn.active { background: linear-gradient(135deg, #9C27B0 0%, #673AB7 100%); color: white; border-color: #673AB7; }
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+        .team-card { background: white; border-radius: 10px; padding: 14px; border: 2px solid #e0e0e0; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .team-card:hover { border-color: #9C27B0; transform: translateY(-2px); }
+        .team-card .team-pos { font-size: 11px; color: #9C27B0; margin-bottom: 4px; font-weight: bold; }
+        .team-card .team-name { font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+        .team-card .team-ele { font-size: 11px; color: #fff; display: inline-block; padding: 2px 8px; border-radius: 10px; }
+        .team-card .team-role { font-size: 11px; color: #666; margin-top: 4px; }
+        .team-resonance { background: #f3e5f5; border-radius: 8px; padding: 10px; margin: 8px 0; font-size: 12px; color: #4a148c; }
+        .team-strategy { background: #e8f5e9; border-radius: 8px; padding: 12px; margin-top: 12px; }
+        .team-strategy h4 { color: #2e7d32; margin-bottom: 6px; font-size: 14px; }
+        .team-strategy p { font-size: 13px; color: #333; line-height: 1.7; }
+        .team-tips { background: #fff8e1; border-radius: 8px; padding: 10px; margin-top: 10px; }
+        .team-tips h4 { color: #e65100; margin-bottom: 6px; font-size: 13px; }
+        .team-tips ul { margin-left: 16px; font-size: 12px; color: #333; }
+
+        /* 装备推荐 */
+        .equiprec-input { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .equiprec-input select { flex: 1; min-width: 180px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+        .equiprec-btn { background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%); color: white; padding: 10px 24px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: bold; }
+        .equiprec-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,152,0,0.4); }
+        .equiprec-result { display: none; }
+        .equiprec-result.show { display: block; }
+        .equip-slot { margin-bottom: 14px; }
+        .equip-slot-title { font-size: 14px; font-weight: bold; color: #4a148c; margin-bottom: 8px; }
+        .equip-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+        .equip-rec-card { background: white; border-radius: 8px; padding: 10px; border: 2px solid #e0e0e0; font-size: 13px; }
+        .equip-rec-card.t0 { border-color: #ff9800; }
+        .equip-rec-card .rec-name { font-weight: bold; color: #333; margin-bottom: 3px; }
+        .equip-rec-card .rec-stats { color: #4CAF50; font-size: 12px; }
+        .equip-rec-card .rec-obtain { color: #999; font-size: 11px; margin-top: 3px; }
+        .equip-strategy { background: #f3e5f5; border-radius: 8px; padding: 12px; margin-top: 12px; }
+        .equip-strategy h4 { color: #7b1fa2; margin-bottom: 6px; font-size: 14px; }
+        .equip-strategy p { font-size: 13px; color: #333; line-height: 1.7; white-space: pre-wrap; }
+        .stat-priority { background: #e3f2fd; border-radius: 8px; padding: 10px; margin-top: 10px; }
+        .stat-priority h4 { color: #1565C0; margin-bottom: 6px; font-size: 13px; }
+        .stat-priority p { font-size: 12px; color: #333; margin: 3px 0; }
+
+        @media (max-width: 600px) {
+            .tab-btn { font-size: 12px; padding: 8px 4px; }
+            .resonator-grid { grid-template-columns: repeat(2, 1fr); }
+            .echo-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .filter-bar { flex-direction: column; align-items: stretch; }
+            .filter-bar .search-box { min-width: auto; }
+        }
+
+        /* 统一导航栏 */
+        .global-nav { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; margin-bottom: 20px; background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); }
+        .global-nav .nav-home { color: rgba(255,255,255,0.95); text-decoration: none; font-size: 0.9em; padding: 6px 14px; border-radius: 6px; background: rgba(255,255,255,0.2); transition: all 0.3s; }
+        .global-nav .nav-home:hover { background: rgba(255,255,255,0.3); }
+        .global-nav .nav-title { font-weight: bold; font-size: 1.05em; color: #fff; }
+        .global-nav .nav-switch select { padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.2); color: #fff; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .global-nav .nav-switch select option { background: #2d1b4e; color: #fff; }
+        @media (max-width: 600px) {
+            .global-nav { flex-wrap: wrap; gap: 8px; justify-content: center; }
+            .global-nav .nav-title { font-size: 0.95em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 统一导航栏 -->
+        <nav class="global-nav">
+            <a href="index.html" class="nav-home">🏠 首页</a>
+            <span class="nav-title">鸣潮</span>
+            <div class="nav-switch">
+                <select onchange="if(this.value) location.href=this.value">
+                    <option value="">切换游戏</option>
+                    <option value="yanyun-assistant.html">燕云十六声</option>
+                    <option value="azur-lane-assistant.html">碧蓝航线</option>
+                    <option value="wuthering-assistant.html" selected>鸣潮</option>
+                    <option value="game-assistant.html">通用助手</option>
+                    <option value="user-center.html">👤 用户中心</option>
+                </select>
+            </div>
+        </nav>
+
+        <header>
+            <h1>🌊 鸣潮攻略助手</h1>
+            <p>角色数据库 · 3人配队推荐 · 声骸武器搭配 · DeepSeek AI 智能分析</p>
+        </header>
+
+        <!-- Tab 导航 -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('info')">📋 数据库</button>
+            <button class="tab-btn" onclick="switchTab('chat')">💬 AI问答</button>
+            <button class="tab-btn" onclick="switchTab('resonators')">🎭 角色</button>
+            <button class="tab-btn" onclick="switchTab('echoes')">🌑 声骸</button>
+            <button class="tab-btn" onclick="switchTab('team')">⚔️ 配队</button>
+            <button class="tab-btn" onclick="switchTab('equiprec')">🎯 装备</button>
+        </div>
+
+        <!-- 版本信息面板 -->
+        <div id="panel-info" class="panel active">
+            <h3 style="color:#4a148c;margin-bottom:12px;">📋 鸣潮数据库概览</h3>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-value" id="stat-resonators">—</div><div class="stat-label">收录角色</div></div>
+                <div class="stat-card"><div class="stat-value" id="stat-echoes">—</div><div class="stat-label">声骸套装</div></div>
+                <div class="stat-card"><div class="stat-value" id="stat-weapons">—</div><div class="stat-label">武器</div></div>
+                <div class="stat-card"><div class="stat-value" id="stat-elements">—</div><div class="stat-label">属性种类</div></div>
+            </div>
+            <div class="tips">
+                <strong>💡 数据库说明</strong>
+                <ul>
+                    <li>角色数据覆盖5星限定/常驻和4星角色，包含属性、武器、定位等完整信息</li>
+                    <li>声骸套装包含全部6大属性对应套装和通用辅助/治疗套装</li>
+                    <li>武器数据覆盖5星常驻/限定和4星大月卡/锻造武器</li>
+                    <li>数据基于游戏当前版本，后续可更新扩展</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- AI 问答面板 -->
+        <div id="panel-chat" class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <strong style="font-size:1.1em;color:#333;">AI 攻略问答</strong>
+                <a href="user-center.html?tab=history" style="font-size:13px;color:#6a1b9a;text-decoration:none;background:#f3e5f5;padding:4px 10px;border-radius:6px;">💬 问答历史</a>
+            </div>
+            <div class="form-group">
+                <label>你的问题</label>
+                <textarea id="question-input" placeholder="例如：推荐一个新手配队&#10;例如：忌炎用什么声骸？&#10;例如：深境怎么打？"></textarea>
+            </div>
+            <button class="submit-btn" id="submit-btn" onclick="submitQuestion()">获取攻略</button>
+            <div id="result-container" class="result-container">
+                <div class="result-title">攻略答案</div>
+                <div class="result-content" id="result-content"></div>
+            </div>
+            <div class="tips" style="margin-top:20px">
+                <strong>💡 提问小贴士</strong>
+                <ul>
+                    <li>可以询问角色培养、声骸搭配、3人配队、BOSS打法等</li>
+                    <li>AI 会结合内置角色数据库给出针对性建议</li>
+                    <li>也可以问游戏机制、资源获取、活动攻略等通用问题</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 角色图鉴面板 -->
+        <div id="panel-resonators" class="panel">
+            <div class="filter-bar">
+                <input type="text" class="search-box" id="res-search" placeholder="🔍 搜索角色名称..." oninput="filterResonators()">
+                <select id="res-element-filter" onchange="filterResonators()"><option value="">全部属性</option></select>
+                <select id="res-weapon-filter" onchange="filterResonators()"><option value="">全部武器</option></select>
+                <select id="res-role-filter" onchange="filterResonators()"><option value="">全部定位</option></select>
+                <select id="res-rarity-filter" onchange="filterResonators()"><option value="">全部星级</option><option value="5">5星</option><option value="4">4星</option></select>
+                <label style="display:flex;align-items:center;gap:6px;color:#333;font-size:0.9em;cursor:pointer;"><input type="checkbox" id="res-limited-filter" onchange="filterResonators()" style="cursor:pointer;">仅限定</label>
+                <button class="clear-btn" onclick="clearResFilters()">清除筛选</button>
+                <span class="count-badge" id="res-count">加载中...</span>
+            </div>
+            <div class="resonator-grid" id="res-grid">加载中...</div>
+        </div>
+
+        <!-- 声骸图鉴面板 -->
+        <div id="panel-echoes" class="panel">
+            <div class="filter-bar">
+                <input type="text" class="search-box" id="echo-search" placeholder="🔍 搜索声骸/武器名称..." oninput="filterEchoes()">
+                <select id="echo-type-filter" onchange="filterEchoes()"><option value="">全部类型</option></select>
+                <button class="clear-btn" onclick="clearEchoFilters()">清除筛选</button>
+                <span class="count-badge" id="echo-count">加载中...</span>
+            </div>
+            <div class="echo-grid" id="echo-grid">加载中...</div>
+        </div>
+
+        <!-- 配队推荐面板 -->
+        <div id="panel-team" class="panel">
+            <h3 style="color:#4a148c;margin-bottom:12px;">⚔️ 3人配队推荐</h3>
+            <div class="scene-select">
+                <button class="scene-btn active" data-scene="general" onclick="switchScene(this)">📖 通用推图</button>
+                <button class="scene-btn" data-scene="abyss" onclick="switchScene(this)">🔥 深境逆境</button>
+                <button class="scene-btn" data-scene="boss" onclick="switchScene(this)">👹 BOSS战</button>
+                <button class="scene-btn" data-scene="explore" onclick="switchScene(this)">🗺️ 大世界</button>
+            </div>
+            <div id="team-result"></div>
+            <div class="tips" style="margin-top:16px">
+                <strong>💡 配队说明</strong>
+                <ul>
+                    <li>鸣潮队伍为3人编制，推荐 1主C + 1副C/辅助 + 1治疗/辅助</li>
+                    <li>同属性2人可触发「属性共鸣」，同武器2人可触发「武器共鸣」</li>
+                    <li>深境逆境追求极限输出，BOSS战重视生存，大世界以舒适为主</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 装备推荐面板 -->
+        <div id="panel-equiprec" class="panel">
+            <h3 style="color:#4a148c;margin-bottom:12px;">🎯 声骸+武器推荐</h3>
+            <div class="equiprec-input">
+                <select id="equiprec-res"><option value="">选择角色</option></select>
+                <button class="equiprec-btn" onclick="doEquipRecommend()">获取推荐</button>
+            </div>
+            <div id="equiprec-result" class="equiprec-result"></div>
+            <div class="tips" style="margin-top:16px">
+                <strong>💡 推荐说明</strong>
+                <ul>
+                    <li>根据角色属性和定位推荐对应声骸套装</li>
+                    <li>武器按星级和契合度排序，5星优先</li>
+                    <li>主词条优先级根据角色定位自动调整</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div class="modal-overlay" id="detail-modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-title" id="modal-title"></div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = `${window.location.protocol}//${window.location.host}/wuthering`;
+        let allResonators = [];
+        let allEchoes = [];
+        let elements = [];
+        let weaponTypes = [];
+        let roles = [];
+        let echoTypes = [];
+
+        const ELEMENT_COLORS = {
+            'AERO': '#4CAF50', 'FUSION': '#F44336', 'ELECTRO': '#9C27B0',
+            'GLACIO': '#2196F3', 'SPECTRO': '#FF9800', 'HAVOC': '#673AB7'
+        };
+
+        // ==================== Tab 切换 ====================
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('panel-' + tab).classList.add('active');
+            if (tab === 'resonators' && allResonators.length === 0) loadResonators();
+            if (tab === 'echoes' && allEchoes.length === 0) loadEchoes();
+            if (tab === 'team') loadTeam('general');
+            if (tab === 'equiprec' && allResonators.length === 0) loadResonators().then(() => populateEquipRecSelect());
+            if (tab === 'equiprec' && allResonators.length > 0) populateEquipRecSelect();
+        }
+
+        // ==================== 数据库概览 ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+        });
+
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API_BASE}/wiki-data/stats`);
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('stat-resonators').textContent = data.data.resonatorCount || 0;
+                    document.getElementById('stat-echoes').textContent = data.data.echoSetCount || 0;
+                    document.getElementById('stat-weapons').textContent = data.data.weaponCount || 0;
+                }
+            } catch (e) { console.warn('加载统计失败', e); }
+            try {
+                const res = await fetch(`${API_BASE}/resonators/elements`);
+                const data = await res.json();
+                if (data.success) document.getElementById('stat-elements').textContent = data.data.length || 0;
+            } catch (e) { console.warn('加载属性统计失败', e); }
+        }
+
+        // ==================== AI 问答（流式响应） ====================
+        async function submitQuestion() {
+            const question = document.getElementById('question-input').value.trim();
+            if (!question) { alert('请输入问题'); return; }
+            const btn = document.getElementById('submit-btn');
+            const container = document.getElementById('result-container');
+            const content = document.getElementById('result-content');
+            btn.disabled = true;
+            container.classList.add('show');
+            content.innerHTML = '<div class="loading">AI 思考中</div>';
+            await submitStream(question);
+            btn.disabled = false;
+        }
+
+        async function submitStream(question) {
+            const content = document.getElementById('result-content');
+            let fullText = '';
+            chatHistory.push({ role: 'user', content: question });
+            try {
+                const historyJson = JSON.stringify(chatHistory.slice(-6));
+                const res = await fetch(`${API_BASE}/guide/stream?question=${encodeURIComponent(question)}&history=${encodeURIComponent(historyJson)}`);
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder();
+                content.innerHTML = '';
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    const chunk = decoder.decode(value, { stream: true });
+                    for (const line of chunk.split('\n')) {
+                        if (line.startsWith('data:')) {
+                            const ds = line.substring(5).trim();
+                            if (ds === '[DONE]') continue;
+                            try {
+                                const json = JSON.parse(ds);
+                                const c = extractContent(json);
+                                if (c) { fullText += c; content.innerHTML = renderMarkdown(fullText) + renderAnswerActions(question, fullText); }
+                            } catch (e) {}
+                        }
+                    }
+                }
+                if (fullText) {
+                    chatHistory.push({ role: 'assistant', content: fullText });
+                    saveChatHistory('鸣潮', question, fullText);
+                }
+            } catch (e) { if (!fullText) content.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        function renderAnswerActions(question, answer) {
+            const title = 'AI问答：' + (question.length > 20 ? question.substring(0, 20) + '...' : question);
+            return `<div style="margin-top:12px;">
+                <button class="item-btn btn-copy" onclick="copyText('${escapeJs(answer)}')" style="padding:6px 14px;background:#f3e5f5;color:#4a148c;border:none;border-radius:6px;cursor:pointer;margin-right:8px;">📋 复制</button>
+                <button class="item-btn btn-fav" onclick="saveFavorite('answer','${escapeJs(title)}','${escapeJs(answer)}','wuthering','')" style="padding:6px 14px;background:#fff8e1;color:#e65100;border:none;border-radius:6px;cursor:pointer;">⭐ 收藏</button>
+            </div>`;
+        }
+
+        function extractContent(json) {
+            if (json.result?.output?.message?.content) return json.result.output.message.content;
+            if (json.choices?.[0]?.delta?.content) return json.choices[0].delta.content;
+            return '';
+        }
+
+        // ==================== 角色图鉴 ====================
+        async function loadResonators() {
+            try {
+                const [resRes, eleRes, wepRes, roleRes] = await Promise.all([
+                    fetch(`${API_BASE}/resonators`),
+                    fetch(`${API_BASE}/resonators/elements`),
+                    fetch(`${API_BASE}/resonators/weapon-types`),
+                    fetch(`${API_BASE}/resonators/roles`)
+                ]);
+                const resData = await resRes.json();
+                const eleData = await eleRes.json();
+                const wepData = await wepRes.json();
+                const roleData = await roleRes.json();
+
+                if (resData.success) allResonators = resData.data.resonators;
+                if (eleData.success) { elements = eleData.data; populateSelect('res-element-filter', elements, 'displayName'); }
+                if (wepData.success) { weaponTypes = wepData.data; populateSelect('res-weapon-filter', weaponTypes, 'displayName'); }
+                if (roleData.success) { roles = roleData.data; populateSelect('res-role-filter', roles, 'displayName'); }
+
+                renderResonators(allResonators);
+            } catch (e) { document.getElementById('res-grid').innerHTML = `<div class="error">加载失败：${e.message}</div>`; }
+        }
+
+        function populateSelect(id, items, labelKey) {
+            const sel = document.getElementById(id);
+            const firstText = sel.options[0].text;
+            sel.innerHTML = `<option value="">${firstText}</option>`;
+            items.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.displayName;
+                opt.textContent = item.displayName;
+                sel.appendChild(opt);
+            });
+        }
+
+        function renderResonators(list) {
+            const grid = document.getElementById('res-grid');
+            document.getElementById('res-count').textContent = `共 ${list.length} 名`;
+            if (list.length === 0) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#999;padding:40px">没有找到匹配的角色</div>'; return; }
+
+            grid.innerHTML = list.map(r => {
+                const rarityClass = 'rarity-' + r.rarity;
+                const eleColor = ELEMENT_COLORS[r.element?.code] || '#999';
+                const tags = r.limited ? '<span class="tag-limited">限定</span>' : '';
+                return `<div class="resonator-card ${rarityClass}" onclick="showResonatorDetail('${r.name}')">
+                    <div class="rarity-bar"></div>
+                    <div class="res-name">${r.name}${tags}</div>
+                    <span class="res-element" style="background:${eleColor}">${r.element?.displayName || ''}</span>
+                    <span class="res-weapon">${r.weaponType?.displayName || ''}</span>
+                    <div class="res-role">${r.role?.displayName || ''} · ${r.roleDesc || ''}</div>
+                    <div class="res-obtain">${r.obtainMethod || ''}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function filterResonators() {
+            const kw = document.getElementById('res-search').value.trim().toLowerCase();
+            const element = document.getElementById('res-element-filter').value;
+            const weapon = document.getElementById('res-weapon-filter').value;
+            const role = document.getElementById('res-role-filter').value;
+            const rarity = document.getElementById('res-rarity-filter').value;
+            const limited = document.getElementById('res-limited-filter').checked;
+
+            const filtered = allResonators.filter(r => {
+                if (kw && !r.name.toLowerCase().includes(kw)) return false;
+                if (element && r.element?.displayName !== element) return false;
+                if (weapon && r.weaponType?.displayName !== weapon) return false;
+                if (role && r.role?.displayName !== role) return false;
+                if (rarity && r.rarity !== parseInt(rarity)) return false;
+                if (limited && !r.limited) return false;
+                return true;
+            });
+            renderResonators(filtered);
+        }
+
+        function clearResFilters() {
+            document.getElementById('res-search').value = '';
+            document.getElementById('res-element-filter').value = '';
+            document.getElementById('res-weapon-filter').value = '';
+            document.getElementById('res-role-filter').value = '';
+            document.getElementById('res-rarity-filter').value = '';
+            document.getElementById('res-limited-filter').checked = false;
+            renderResonators(allResonators);
+        }
+
+        async function showResonatorDetail(name) {
+            try {
+                const res = await fetch(`${API_BASE}/resonators/${encodeURIComponent(name)}`);
+                const result = await res.json();
+                if (result.success && result.data) { renderResModal(result.data); return; }
+            } catch (e) { console.warn('后端API调用失败', e); }
+            const r = allResonators.find(x => x.name === name);
+            if (r) renderResModal(r);
+        }
+
+        function renderResModal(r) {
+            const eleColor = ELEMENT_COLORS[r.element?.code] || '#999';
+            document.getElementById('modal-title').textContent = r.name;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="modal-tags">
+                    <span class="modal-tag" style="background:${eleColor}">${r.element?.displayName || ''}</span>
+                    <span class="modal-tag" style="background:#e1bee7;color:#4a148c">${r.weaponType?.displayName || ''}</span>
+                    <span class="modal-tag" style="background:#673AB7">${r.role?.displayName || ''}</span>
+                    <span class="modal-tag" style="background:${r.rarity===5?'#ff9800':'#9c27b0'}">${r.rarity}星</span>
+                    ${r.limited ? '<span class="modal-tag" style="background:#e65100">限定</span>' : ''}
+                </div>
+                <div class="modal-section"><div class="modal-section-label">定位</div><div class="modal-section-value">${r.roleDesc || '—'}</div></div>
+                <div class="modal-section"><div class="modal-section-label">获取方式</div><div class="modal-section-value">${r.obtainMethod || '—'}</div></div>
+                <div class="modal-section"><div class="modal-section-label">技能</div><div class="modal-section-value">${r.skillDesc || '—'}</div></div>
+                <div class="modal-section"><div class="modal-section-label">WIKI</div><div class="modal-section-value"><a href="${r.wikiUrl}" target="_blank" style="color:#9C27B0">查看详情 →</a></div></div>
+            `;
+            document.getElementById('detail-modal').classList.add('show');
+        }
+
+        // ==================== 声骸图鉴 ====================
+        async function loadEchoes() {
+            try {
+                const [echoRes, typeRes] = await Promise.all([
+                    fetch(`${API_BASE}/echoes`),
+                    fetch(`${API_BASE}/echoes/types`)
+                ]);
+                const echoData = await echoRes.json();
+                const typeData = await typeRes.json();
+                if (echoData.success) allEchoes = echoData.data.echoes;
+                if (typeData.success) { echoTypes = typeData.data; populateSelect('echo-type-filter', echoTypes, 'displayName'); }
+                renderEchoes(allEchoes);
+            } catch (e) { document.getElementById('echo-grid').innerHTML = `<div class="error">加载失败：${e.message}</div>`; }
+        }
+
+        function renderEchoes(list) {
+            const grid = document.getElementById('echo-grid');
+            document.getElementById('echo-count').textContent = `共 ${list.length} 件`;
+            if (list.length === 0) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#999;padding:40px">没有找到匹配的装备</div>'; return; }
+            grid.innerHTML = list.map(e => `
+                <div class="echo-card ${e.tier==='T0'?'t0':''}" onclick="showEchoDetail('${e.name.replace(/'/g,"\\'")}')">
+                    <div class="echo-name">${e.name}</div>
+                    <span class="echo-type">${e.type?.displayName || ''}</span>
+                    <div class="echo-stats">${e.mainStats || ''}</div>
+                    <div class="echo-obtain">${e.obtainMethod || ''}</div>
+                </div>
+            `).join('');
+        }
+
+        async function showEchoDetail(name) {
+            try {
+                const res = await fetch(`${API_BASE}/echoes/${encodeURIComponent(name)}`);
+                const result = await res.json();
+                if (result.success && result.data) { renderEchoModal(result.data); return; }
+            } catch (e) { console.warn('后端API调用失败', e); }
+        }
+
+        function renderEchoModal(e) {
+            document.getElementById('modal-title').textContent = e.name;
+            const roles = (e.suitRoles || []).map(r => r.displayName).join('、') || '—';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="modal-tags">
+                    <span class="modal-tag" style="background:#e1bee7;color:#4a148c">${e.type?.displayName || ''}</span>
+                    <span class="modal-tag" style="background:${e.tier==='T0'?'#ff9800':'#9e9e9e'}">${e.tier || ''}</span>
+                </div>
+                <div class="modal-section"><div class="modal-section-label">适用定位</div><div class="modal-section-value">${roles}</div></div>
+                <div class="modal-section"><div class="modal-section-label">主属性</div><div class="modal-section-value">${e.mainStats || '—'}</div></div>
+                <div class="modal-section"><div class="modal-section-label">套装效果/特效</div><div class="modal-section-value">${e.setBonus || '—'}</div></div>
+                <div class="modal-section"><div class="modal-section-label">获取方式</div><div class="modal-section-value">${e.obtainMethod || '—'}</div></div>
+                <div class="modal-section"><div class="modal-section-label">WIKI</div><div class="modal-section-value"><a href="${e.wikiUrl}" target="_blank" style="color:#9C27B0">查看详情 →</a></div></div>
+            `;
+            document.getElementById('detail-modal').classList.add('show');
+        }
+
+        function filterEchoes() {
+            const kw = document.getElementById('echo-search').value.trim().toLowerCase();
+            const type = document.getElementById('echo-type-filter').value;
+            const filtered = allEchoes.filter(e => {
+                if (kw && !e.name.toLowerCase().includes(kw)) return false;
+                if (type && e.type?.displayName !== type) return false;
+                return true;
+            });
+            renderEchoes(filtered);
+        }
+
+        function clearEchoFilters() {
+            document.getElementById('echo-search').value = '';
+            document.getElementById('echo-type-filter').value = '';
+            renderEchoes(allEchoes);
+        }
+
+        // ==================== 配队推荐 ====================
+        function switchScene(btn) {
+            document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadTeam(btn.dataset.scene);
+        }
+
+        async function loadTeam(scene) {
+            const resultDiv = document.getElementById('team-result');
+            resultDiv.innerHTML = '<div class="loading">配队推荐中...</div>';
+            try {
+                const res = await fetch(`${API_BASE}/team-recommend?scene=${scene}`);
+                const data = await res.json();
+                if (data.success) renderTeamResult(data.data);
+                else resultDiv.innerHTML = `<div class="error">${data.error || '推荐失败'}</div>`;
+            } catch (e) { resultDiv.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        function renderTeamResult(r) {
+            const renderMember = (m, pos) => m ? `
+                <div class="team-card" onclick="showResonatorDetail('${m.name}')">
+                    <div class="team-pos">${pos}</div>
+                    <div class="team-name">${m.name}</div>
+                    <span class="team-ele" style="background:${ELEMENT_COLORS[m.element?.code]||'#999'}">${m.element?.displayName||''}</span>
+                    <div class="team-role">${m.role?.displayName||''} · ${m.weaponType?.displayName||''}</div>
+                </div>
+            ` : '<div class="team-card" style="opacity:0.5"><div class="team-name">—</div></div>';
+
+            document.getElementById('team-result').innerHTML = `
+                <div style="background:#f3e5f5;border-radius:10px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:16px;font-weight:bold;color:#4a148c;margin-bottom:4px;">${r.name}</div>
+                    <div style="font-size:13px;color:#666;">${r.sceneDesc}</div>
+                </div>
+                <div class="team-grid">
+                    ${renderMember(r.mainDps, '主C')}
+                    ${renderMember(r.subDps, '副C / 辅助')}
+                    ${renderMember(r.support, '治疗 / 辅助')}
+                </div>
+                <div class="team-resonance">
+                    <strong>属性共鸣：</strong>${r.elementResonance || '—'}<br>
+                    <strong>武器共鸣：</strong>${r.weaponResonance || '—'}
+                </div>
+                <div class="team-tips">
+                    <h4>📦 声骸建议</h4>
+                    <ul>${(r.echoTips||[]).map(t => `<li>${t}</li>`).join('')}</ul>
+                </div>
+                <div class="team-strategy">
+                    <h4>📖 配队思路</h4>
+                    <p>${r.strategy}</p>
+                </div>
+                <div style="margin-top:12px;text-align:center;">
+                    <button class="equiprec-btn" onclick="saveFavorite('team','鸣潮配队：${escapeJs(r.name)}','${escapeJs(formatTeamContent(r))}','wuthering','')">⭐ 收藏配队</button>
+                </div>
+            `;
+        }
+
+        // ==================== 装备推荐 ====================
+        function populateEquipRecSelect() {
+            const sel = document.getElementById('equiprec-res');
+            sel.innerHTML = '<option value="">选择角色</option>' + allResonators.map(r => `<option value="${r.name}">${r.name}</option>`).join('');
+        }
+
+        async function doEquipRecommend() {
+            const resonator = document.getElementById('equiprec-res').value;
+            if (!resonator) { alert('请选择角色'); return; }
+            const resultDiv = document.getElementById('equiprec-result');
+            resultDiv.classList.add('show');
+            resultDiv.innerHTML = '<div class="loading">装备推荐中...</div>';
+            try {
+                const res = await fetch(`${API_BASE}/echo-recommend?resonator=${encodeURIComponent(resonator)}`);
+                const data = await res.json();
+                if (data.success) renderEquipRecResult(data.data);
+                else resultDiv.innerHTML = `<div class="error">${data.error || '推荐失败'}</div>`;
+            } catch (e) { resultDiv.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        function renderEquipRecResult(r) {
+            const renderList = list => {
+                if (!list || list.length === 0) return '<p style="color:#999;font-size:12px;">无推荐</p>';
+                return '<div class="equip-slot-grid">' + list.map(e => `
+                    <div class="equip-rec-card ${e.tier==='T0'?'t0':''}">
+                        <div class="rec-name">${e.name}</div>
+                        <div class="rec-stats">${e.mainStats||''}</div>
+                        <div class="rec-obtain">${e.obtainMethod||''}</div>
+                    </div>
+                `).join('') + '</div>';
+            };
+
+            const target = r.target;
+            document.getElementById('equiprec-result').innerHTML = `
+                <div style="background:#f3e5f5;border-radius:10px;padding:14px;margin-bottom:12px;">
+                    <div style="font-size:16px;font-weight:bold;color:#4a148c;">
+                        ${target.name}
+                        <span style="font-size:13px;color:#666;font-weight:normal;">（${target.element?.displayName||''} · ${target.weaponType?.displayName||''} · ${target.role?.displayName||''}）</span>
+                    </div>
+                </div>
+                <div class="equip-slot"><div class="equip-slot-title">🌑 推荐声骸套装</div>${renderList(r.echoSets)}</div>
+                <div class="equip-slot"><div class="equip-slot-title">⚔️ 推荐武器</div>${renderList(r.weapons)}</div>
+                <div class="stat-priority">
+                    <h4>📊 词条优先级</h4>
+                    <p><strong>主词条：</strong>${r.mainStatPriority}</p>
+                    <p><strong>副词条：</strong>${r.subStatPriority}</p>
+                </div>
+                <div class="equip-strategy">
+                    <h4>📖 搭配思路</h4>
+                    <p>${r.echoStrategy}</p>
+                </div>
+                <div style="margin-top:12px;text-align:center;">
+                    <button class="equiprec-btn" onclick="saveFavorite('equipment','鸣潮装备推荐：${escapeJs(target.name)}','${escapeJs(formatEquipContent(r))}','wuthering','${escapeJs(target.name)}')">⭐ 收藏推荐</button>
+                </div>
+            `;
+        }
+
+        // ==================== 通用 ====================
+        function closeModal(e) {
+            if (!e || e.target.id === 'detail-modal') document.getElementById('detail-modal').classList.remove('show');
+        }
+
+        function renderMarkdown(text) {
+            if (!text) return '';
+            let html = escapeHtml(text);
+            html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+            html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            html = html.replace(/`(.*?)`/g, '<code>$1</code>');
+            html = html.replace(/^\- (.*$)/gim, '<li>$1</li>');
+            html = html.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
+            html = html.replace(/<\/ul>\s*<ul>/g, '');
+            html = html.replace(/^\d+\. (.*$)/gim, '<li>$1</li>');
+            html = html.replace(/\n/g, '<br>');
+            return html;
+        }
+
+        function formatTeamContent(r) {
+            const members = (r.members || []).map(m => m ? m.name + '（' + (m.element?.displayName||'') + '/' + (m.role?.displayName||'') + '）' : '—').join(' / ');
+            return `配队：${r.name}\\n场景：${r.sceneDesc}\\n成员：${members}\\n属性共鸣：${r.elementResonance || '—'}\\n武器共鸣：${r.weaponResonance || '—'}\\n\\n思路：${r.strategy}`;
+        }
+
+        function formatEquipContent(r) {
+            const target = r.target;
+            const echoes = (r.echoSets || []).map(e => '• ' + e.name + ' ' + (e.tier||'')).join('\\n');
+            const weapons = (r.weapons || []).map(w => '• ' + w.name + ' ' + (w.tier||'')).join('\\n');
+            return `角色：${target.name}（${target.element?.displayName||''}/${target.weaponType?.displayName||''}）\\n\\n推荐声骸：\\n${echoes}\\n\\n推荐武器：\\n${weapons}\\n\\n主词条：${r.mainStatPriority}\\n副词条：${r.subStatPriority}\\n\\n思路：${r.echoStrategy}`;
+        }
+
+        async function saveFavorite(type, title, content, sourceGame, relatedName) {
+            const deviceId = getDeviceId();
+            try {
+                const res = await fetch(`${API_BASE.replace('/wuthering','')}/user/favorites`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ deviceId, type, title, content, sourceGame, relatedName })
+                });
+                const data = await res.json();
+                if (data.success) showToast('已收藏到用户中心');
+                else showToast('收藏失败：' + (data.error || '未知错误'));
+            } catch (e) { showToast('收藏失败'); }
+        }
+
+        async function saveChatHistory(game, question, answer) {
+            const deviceId = getDeviceId();
+            try {
+                await fetch(`${API_BASE.replace('/wuthering','')}/user/history`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ deviceId, game, question, answer })
+                });
+            } catch (e) { console.warn('保存问答历史失败', e); }
+        }
+
+        function getDeviceId() {
+            let id = localStorage.getItem('game_assistant_device_id');
+            if (!id) {
+                id = 'dev_' + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+                localStorage.setItem('game_assistant_device_id', id);
+            }
+            return id;
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => showToast('已复制到剪贴板'));
+        }
+
+        function showToast(msg) {
+            let t = document.getElementById('toast');
+            if (!t) {
+                t = document.createElement('div');
+                t.id = 'toast';
+                t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.8);color:white;padding:10px 20px;border-radius:20px;font-size:13px;z-index:2000;opacity:0;transition:opacity 0.3s;pointer-events:none;';
+                document.body.appendChild(t);
+            }
+            t.textContent = msg;
+            t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 2000);
+        }
+
+        function escapeJs(text) {
+            return text.replace(/\\\\/g, '\\\\\\\\').replace(/'/g, "\\\\'").replace(/\n/g, '\\\\n').replace(/\r/g, '').replace(/"/g, '\\\\"');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

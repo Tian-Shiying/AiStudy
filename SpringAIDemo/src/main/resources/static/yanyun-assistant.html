@@ -206,12 +206,6 @@
             cursor: not-allowed;
         }
 
-        .typing-indicator {
-            color: #8b0000;
-            font-style: italic;
-            padding: 10px;
-        }
-
         /* ===== Filter & Search Bar ===== */
         .filter-bar {
             display: flex;
@@ -513,7 +507,9 @@
                     <option value="">切换游戏</option>
                     <option value="yanyun-assistant.html" selected>燕云十六声</option>
                     <option value="azur-lane-assistant.html">碧蓝航线</option>
+                    <option value="wuthering-assistant.html">鸣潮</option>
                     <option value="game-assistant.html">通用助手</option>
+                    <option value="user-center.html">👤 用户中心</option>
                 </select>
             </div>
         </nav>
@@ -537,7 +533,7 @@
 
         <!-- AI 问答面板 -->
         <div id="chat" class="tab-content active">
-            <div class="panel-title">AI 攻略问答</div>
+            <div class="panel-title" style="display:flex;justify-content:space-between;align-items:center;">AI 攻略问答 <a href="user-center.html?tab=history" style="font-size:13px;font-weight:normal;color:#8b0000;text-decoration:none;background:#fff8e1;padding:4px 10px;border-radius:6px;">💬 问答历史</a></div>
             <div class="chat-container">
                 <div class="chat-messages" id="chatMessages"></div>
                 <div class="chat-input-area">
@@ -779,7 +775,7 @@
         let compareLoaded = false;
         let chatHistory = [];
 
-        // ===== AI 问答 =====
+        // ===== AI 问答（流式响应） =====
         async function sendQuestion() {
             const input = document.getElementById('chatInput');
             const btn = document.getElementById('btnSend');
@@ -789,28 +785,48 @@
             btn.disabled = true;
             input.value = '';
             addMessage('user', question);
-            showTyping();
+
+            const { bubble, messageEl } = addStreamMessage();
+            let fullText = '';
 
             try {
-                const response = await fetch(`${API_BASE}/guide`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ question })
-                });
-                const result = await response.json();
-                hideTyping();
+                const historyJson = JSON.stringify(chatHistory.slice(-6));
+                const res = await fetch(`${API_BASE}/guide/stream?question=${encodeURIComponent(question)}&history=${encodeURIComponent(historyJson)}`);
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder();
 
-                if (result.success) {
-                    addMessage('ai', result.data.content);
-                } else {
-                    addMessage('ai', '抱歉，请求失败：' + result.error);
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    const chunk = decoder.decode(value, { stream: true });
+                    for (const line of chunk.split('\n')) {
+                        if (line.startsWith('data:')) {
+                            const ds = line.substring(5).trim();
+                            if (ds === '[DONE]') continue;
+                            try {
+                                const json = JSON.parse(ds);
+                                const c = extractContent(json);
+                                if (c) {
+                                    fullText += c;
+                                    bubble.innerHTML = escapeHtml(fullText);
+                                    scrollToBottom();
+                                }
+                            } catch (e) {}
+                        }
+                    }
                 }
             } catch (e) {
-                hideTyping();
-                addMessage('ai', '网络错误，请稍后重试。');
+                if (!fullText) {
+                    bubble.innerHTML = '网络错误，请稍后重试。';
+                }
             } finally {
                 btn.disabled = false;
                 input.focus();
+                // 将最终内容加入历史
+                const time = messageEl.querySelector('.message-time').textContent;
+                chatHistory.push({ role: 'ai', content: fullText || bubble.textContent, time });
+                // 同步到后端用户中心
+                if (fullText) saveChatHistory('燕云十六声', question, fullText);
             }
         }
 
@@ -828,19 +844,32 @@
             chatHistory.push({ role, content, time });
         }
 
-        function showTyping() {
+        function addStreamMessage() {
             const container = document.getElementById('chatMessages');
+            const time = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
             const div = document.createElement('div');
-            div.className = 'typing-indicator';
-            div.id = 'typingIndicator';
-            div.textContent = '正在思考...';
+            div.className = 'message ai';
+            div.innerHTML = `
+                <div class="message-bubble"><span style="color:#999;font-style:italic;">思考中...</span></div>
+                <div class="message-time">${time}</div>
+            `;
             container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return {
+                bubble: div.querySelector('.message-bubble'),
+                messageEl: div
+            };
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById('chatMessages');
             container.scrollTop = container.scrollHeight;
         }
 
-        function hideTyping() {
-            const el = document.getElementById('typingIndicator');
-            if (el) el.remove();
+        function extractContent(json) {
+            if (json.result?.output?.message?.content) return json.result.output.message.content;
+            if (json.choices?.[0]?.delta?.content) return json.choices[0].delta.content;
+            return '';
         }
 
         // ===== 武学图鉴 =====
@@ -1301,6 +1330,9 @@
             }
 
             html += '</div>';
+            html += `<div style="margin-top:16px;text-align:center;">`;
+            html += `<button class="btn-search" onclick="saveFavorite('compare','装备对比：${escapeJs(data.left.name)} vs ${escapeJs(data.right.name)}','${escapeJs(formatCompareContent(data))}','yanyun','${escapeJs(data.left.name + ' vs ' + data.right.name)}')">⭐ 收藏对比结果</button>`;
+            html += `</div>`;
             document.getElementById('compareResult').innerHTML = html;
         }
 
@@ -1432,6 +1464,76 @@
             return html;
         }
 
+        // ===== 用户中心工具函数 =====
+        function getDeviceId() {
+            let deviceId = localStorage.getItem('game_assistant_device_id');
+            if (!deviceId) {
+                deviceId = 'dev_' + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+                localStorage.setItem('game_assistant_device_id', deviceId);
+            }
+            return deviceId;
+        }
+
+        async function saveFavorite(type, title, content, sourceGame, relatedName) {
+            const item = {
+                deviceId: getDeviceId(),
+                type,
+                title,
+                content,
+                sourceGame,
+                relatedName: relatedName || '',
+                createTime: Date.now()
+            };
+            try {
+                await fetch('/user/favorites', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(item)
+                });
+            } catch (e) {
+                console.warn('同步收藏失败', e);
+            }
+        }
+
+        async function saveChatHistory(game, question, answer) {
+            const item = {
+                deviceId: getDeviceId(),
+                game,
+                question,
+                answer,
+                timestamp: Date.now()
+            };
+            try {
+                await fetch('/user/history', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(item)
+                });
+            } catch (e) {
+                console.warn('同步历史失败', e);
+            }
+        }
+
+        function escapeJs(str) {
+            if (!str) return '';
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n').replace(/\r/g, '\\r');
+        }
+
+        function formatBuildContent(record) {
+            return JSON.stringify(record);
+        }
+
+        function formatCompareContent(data) {
+            return JSON.stringify({
+                leftName: data.left ? data.left.name : '',
+                rightName: data.right ? data.right.name : '',
+                leftOnlyStats: data.leftOnlyStats || [],
+                rightOnlyStats: data.rightOnlyStats || [],
+                advantages: data.advantages || [],
+                comparedAt: new Date().toISOString()
+            });
+        }
+
         // ===== Build 收藏 =====
         const FAVORITE_KEY = 'yanyun_favorite_builds';
 
@@ -1454,7 +1556,9 @@
             if (favorites.length > 20) favorites.pop(); // 最多保存20个
             localStorage.setItem(FAVORITE_KEY, JSON.stringify(favorites));
             loadFavoriteBuilds();
-            alert('已保存到收藏！');
+            // 同步到后端用户中心
+            saveFavorite('build', '燕云Build：' + record.name, formatBuildContent(record), 'yanyun', record.coreMartialArt ? record.coreMartialArt.name : '');
+            alert('已保存到本地和云端收藏！');
         }
 
         function loadFavoriteBuilds() {

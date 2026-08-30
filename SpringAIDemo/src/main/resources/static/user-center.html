@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户中心 - 游戏攻略助手</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 20px; }
+        header h1 { font-size: 2em; margin-bottom: 6px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        header p { font-size: 1em; opacity: 0.9; }
+
+        /* 统一导航栏 */
+        .global-nav { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; margin-bottom: 20px; background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); }
+        .global-nav .nav-home { color: rgba(255,255,255,0.95); text-decoration: none; font-size: 0.9em; padding: 6px 14px; border-radius: 6px; background: rgba(255,255,255,0.2); transition: all 0.3s; }
+        .global-nav .nav-home:hover { background: rgba(255,255,255,0.3); }
+        .global-nav .nav-title { font-weight: bold; font-size: 1.05em; color: #fff; }
+        .global-nav .nav-switch select { padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.2); color: #fff; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .global-nav .nav-switch select option { background: #302b63; color: #fff; }
+        @media (max-width: 600px) { .global-nav { flex-wrap: wrap; gap: 8px; justify-content: center; } .global-nav .nav-title { font-size: 0.95em; } }
+
+        /* Tab 导航 */
+        .tab-nav { display: flex; gap: 4px; background: rgba(255,255,255,0.1); padding: 4px; border-radius: 10px; margin-bottom: 15px; backdrop-filter: blur(10px); }
+        .tab-btn { flex: 1; padding: 10px; background: transparent; border: none; border-radius: 8px; color: rgba(255,255,255,0.8); font-size: 14px; cursor: pointer; transition: all 0.3s; }
+        .tab-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+        .tab-btn.active { background: linear-gradient(135deg, #64c8ff, #a855f7); color: white; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+
+        /* 面板 */
+        .panel { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: none; }
+        .panel.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 设备ID提示 */
+        .device-info { background: #e3f2fd; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 13px; color: #1565C0; }
+        .device-info strong { display: block; margin-bottom: 4px; }
+
+        /* 筛选栏 */
+        .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; align-items: center; }
+        .filter-bar select { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; }
+        .filter-bar select:focus { outline: none; border-color: #64c8ff; }
+        .clear-btn { padding: 8px 14px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; cursor: pointer; }
+        .clear-btn:hover { background: #eee; }
+        .count-badge { margin-left: auto; font-size: 13px; color: #666; }
+
+        /* 列表卡片 */
+        .item-list { display: flex; flex-direction: column; gap: 10px; }
+        .item-card { background: white; border-radius: 10px; padding: 14px; border: 2px solid #e0e0e0; transition: all 0.2s; }
+        .item-card:hover { border-color: #64c8ff; }
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+        .item-title { font-weight: bold; font-size: 15px; color: #333; }
+        .item-meta { font-size: 12px; color: #666; margin-bottom: 6px; }
+        .item-meta span { display: inline-block; margin-right: 10px; }
+        .item-tag { display: inline-block; background: #e3f2fd; color: #1565C0; padding: 2px 8px; border-radius: 10px; font-size: 11px; margin-right: 6px; }
+        .item-content { background: #f5f5f5; border-radius: 6px; padding: 10px; font-size: 13px; color: #333; line-height: 1.6; max-height: 200px; overflow-y: auto; white-space: pre-wrap; }
+        .item-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .item-btn { padding: 6px 14px; border: none; border-radius: 6px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+        .btn-copy { background: #e3f2fd; color: #1565C0; }
+        .btn-copy:hover { background: #bbdefb; }
+        .btn-delete { background: #ffebee; color: #c62828; }
+        .btn-delete:hover { background: #ffcdd2; }
+
+        .empty-tip { text-align: center; color: #999; padding: 40px; }
+        .loading { text-align: center; padding: 20px; color: #64c8ff; }
+        .error { text-align: center; padding: 20px; color: #c62828; background: #ffebee; border-radius: 8px; }
+
+        /* Toast */
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: white; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 2000; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 统一导航栏 -->
+        <nav class="global-nav">
+            <a href="index.html" class="nav-home">🏠 首页</a>
+            <span class="nav-title">用户中心</span>
+            <div class="nav-switch">
+                <select onchange="if(this.value) location.href=this.value">
+                    <option value="">切换游戏</option>
+                    <option value="yanyun-assistant.html">燕云十六声</option>
+                    <option value="azur-lane-assistant.html">碧蓝航线</option>
+                    <option value="wuthering-assistant.html">鸣潮</option>
+                    <option value="game-assistant.html">通用助手</option>
+                    <option value="user-center.html" selected>用户中心</option>
+                </select>
+            </div>
+        </nav>
+
+        <header>
+            <h1>👤 用户中心</h1>
+            <p>跨助手收藏夹与问答历史管理</p>
+        </header>
+
+        <!-- Tab 导航 -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('favorites')">⭐ 我的收藏</button>
+            <button class="tab-btn" onclick="switchTab('history')">💬 问答历史</button>
+        </div>
+
+        <!-- 收藏面板 -->
+        <div id="panel-favorites" class="panel active">
+            <div class="device-info">
+                <strong>🔑 设备标识</strong>
+                <span id="device-id-display">加载中...</span>
+                <div style="margin-top:4px;font-size:12px;opacity:0.8;">数据保存在当前设备，更换浏览器或清除缓存会丢失。</div>
+            </div>
+            <div class="filter-bar">
+                <select id="fav-game-filter" onchange="loadFavorites()">
+                    <option value="">全部游戏</option>
+                    <option value="yanyun">燕云十六声</option>
+                    <option value="azur-lane">碧蓝航线</option>
+                    <option value="wuthering">鸣潮</option>
+                    <option value="game">通用助手</option>
+                </select>
+                <select id="fav-type-filter" onchange="loadFavorites()">
+                    <option value="">全部类型</option>
+                    <option value="build">Build</option>
+                    <option value="team">配队</option>
+                    <option value="equipment">装备</option>
+                    <option value="answer">问答</option>
+                    <option value="compare">对比</option>
+                </select>
+                <select id="fav-tag-filter" onchange="loadFavorites()">
+                    <option value="">全部标签</option>
+                </select>
+                <input type="text" id="fav-search" placeholder="🔍 搜索标题/内容" oninput="applyFavFilters()" style="padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;min-width:160px;">
+                <button class="clear-btn" onclick="clearFavFilter()">清除筛选</button>
+                <button class="clear-btn" onclick="exportData('json')" style="background:#e3f2fd;color:#1565C0;border-color:#bbdefb;">📥 JSON</button>
+                <button class="clear-btn" onclick="exportData('markdown')" style="background:#f3e5f5;color:#4a148c;border-color:#e1bee7;">📥 Markdown</button>
+                <span class="count-badge" id="fav-count">加载中...</span>
+            </div>
+            <div id="favorites-list"><div class="loading">加载中...</div></div>
+        </div>
+
+        <!-- 历史面板 -->
+        <div id="panel-history" class="panel">
+            <div class="filter-bar">
+                <select id="hist-game-filter" onchange="loadHistories()">
+                    <option value="">全部游戏</option>
+                    <option value="燕云十六声">燕云十六声</option>
+                    <option value="碧蓝航线">碧蓝航线</option>
+                    <option value="鸣潮">鸣潮</option>
+                    <option value="通用助手">通用助手</option>
+                </select>
+                <button class="clear-btn" onclick="clearHistFilter()">清除筛选</button>
+                <button class="clear-btn" onclick="clearAllHistory()" style="background:#ffebee;color:#c62828;border-color:#ffcdd2;">清空全部</button>
+                <span class="count-badge" id="hist-count">加载中...</span>
+            </div>
+            <div id="history-list"><div class="loading">加载中...</div></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const API_BASE = `${window.location.protocol}//${window.location.host}`;
+        const USER_API = `${API_BASE}/user`;
+
+        // 设备ID管理
+        function getDeviceId() {
+            let id = localStorage.getItem('game_assistant_device_id');
+            if (!id) {
+                id = 'dev_' + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+                localStorage.setItem('game_assistant_device_id', id);
+            }
+            return id;
+        }
+
+        document.getElementById('device-id-display').textContent = getDeviceId();
+
+        // Tab切换
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('panel-' + tab).classList.add('active');
+            if (tab === 'favorites') loadFavorites();
+            if (tab === 'history') loadHistories();
+        }
+
+        // ==================== 收藏夹 ====================
+        async function loadFavorites() {
+            const game = document.getElementById('fav-game-filter').value;
+            const type = document.getElementById('fav-type-filter').value;
+            const tag = document.getElementById('fav-tag-filter').value;
+            const listDiv = document.getElementById('favorites-list');
+            listDiv.innerHTML = '<div class="loading">加载中...</div>';
+            try {
+                let url = `${USER_API}/favorites?deviceId=${getDeviceId()}`;
+                if (game) url += '&sourceGame=' + encodeURIComponent(game);
+                if (type) url += '&type=' + encodeURIComponent(type);
+                if (tag) url += '&tag=' + encodeURIComponent(tag);
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data.success) {
+                    renderFavorites(data.data.favorites);
+                    loadFavoriteTags();
+                }
+                else listDiv.innerHTML = `<div class="error">加载失败：${data.error}</div>`;
+            } catch (e) { listDiv.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        async function loadFavoriteTags() {
+            try {
+                const res = await fetch(`${USER_API}/favorites/tags?deviceId=${getDeviceId()}`);
+                const data = await res.json();
+                if (!data.success) return;
+                const select = document.getElementById('fav-tag-filter');
+                const current = select.value;
+                select.innerHTML = '<option value="">全部标签</option>';
+                for (const tag of data.data.tags) {
+                    select.innerHTML += `<option value="${escapeHtml(tag)}">${escapeHtml(tag)}</option>`;
+                }
+                select.value = current;
+            } catch (e) { console.warn('加载标签失败', e); }
+        }
+
+        function applyFavFilters() {
+            const keyword = document.getElementById('fav-search').value.trim().toLowerCase();
+            const cards = document.querySelectorAll('#favorites-list .item-card');
+            let visible = 0;
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                const show = !keyword || text.includes(keyword);
+                card.style.display = show ? 'block' : 'none';
+                if (show) visible++;
+            });
+            document.getElementById('fav-count').textContent = `显示 ${visible} 条`;
+        }
+
+        function renderFavorites(list) {
+            document.getElementById('fav-count').textContent = `共 ${list.length} 条`;
+            const listDiv = document.getElementById('favorites-list');
+            if (list.length === 0) { listDiv.innerHTML = '<div class="empty-tip">暂无收藏，去各助手页面收藏你喜欢的内容吧~</div>'; return; }
+
+            listDiv.innerHTML = list.map(item => `
+                <div class="item-card">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">${escapeHtml(item.title || '未命名收藏')}</div>
+                            <div class="item-meta">
+                                <span class="item-tag">${gameLabel(item.sourceGame)}</span>
+                                <span class="item-tag">${typeLabel(item.type)}</span>
+                                ${(item.tags || []).map(t => `<span class="item-tag" style="background:#e8f5e9;color:#2e7d32;">${escapeHtml(t)}</span>`).join('')}
+                                <span>${formatTime(item.createTime)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    ${item.relatedName ? `<div style="font-size:12px;color:#666;margin-bottom:6px;">关联：${escapeHtml(item.relatedName)}</div>` : ''}
+                    <div class="item-content">${renderFavoriteContent(item)}</div>
+                    <div class="item-actions">
+                        <button class="item-btn btn-copy" onclick="copyText('${escapeJs(item.content || '')}')">📋 复制原始数据</button>
+                        <button class="item-btn btn-delete" onclick="deleteFavorite('${item.id}')">🗑️ 删除</button>
+                    </div>
+                </div>
+            `).join('');
+            applyFavFilters();
+        }
+
+        async function deleteFavorite(id) {
+            if (!confirm('确定删除这条收藏吗？')) return;
+            try {
+                const res = await fetch(`${USER_API}/favorites/${id}?deviceId=${getDeviceId()}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) { showToast('已删除'); loadFavorites(); }
+                else showToast('删除失败：' + data.error);
+            } catch (e) { showToast('删除失败'); }
+        }
+
+        function clearFavFilter() {
+            document.getElementById('fav-game-filter').value = '';
+            document.getElementById('fav-type-filter').value = '';
+            document.getElementById('fav-tag-filter').value = '';
+            document.getElementById('fav-search').value = '';
+            loadFavorites();
+        }
+
+        // ==================== 问答历史 ====================
+        async function loadHistories() {
+            const game = document.getElementById('hist-game-filter').value;
+            const listDiv = document.getElementById('history-list');
+            listDiv.innerHTML = '<div class="loading">加载中...</div>';
+            try {
+                const url = `${USER_API}/history?deviceId=${getDeviceId()}${game ? '&game=' + encodeURIComponent(game) : ''}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data.success) renderHistories(data.data.histories);
+                else listDiv.innerHTML = `<div class="error">加载失败：${data.error}</div>`;
+            } catch (e) { listDiv.innerHTML = `<div class="error">请求失败：${e.message}</div>`; }
+        }
+
+        function renderHistories(list) {
+            document.getElementById('hist-count').textContent = `共 ${list.length} 条`;
+            const listDiv = document.getElementById('history-list');
+            if (list.length === 0) { listDiv.innerHTML = '<div class="empty-tip">暂无问答历史</div>'; return; }
+
+            listDiv.innerHTML = list.map(item => `
+                <div class="item-card">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">${escapeHtml(item.question || '')}</div>
+                            <div class="item-meta">
+                                <span class="item-tag">${escapeHtml(item.game || '通用')}</span>
+                                <span>${formatTime(item.timestamp)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item-content">${escapeHtml(item.answer || '')}</div>
+                    <div class="item-actions">
+                        <button class="item-btn btn-copy" onclick="copyText('${escapeJs(item.answer || '')}')">📋 复制答案</button>
+                        <button class="item-btn btn-delete" onclick="deleteHistory('${item.id}')">🗑️ 删除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function deleteHistory(id) {
+            if (!confirm('确定删除这条历史吗？')) return;
+            try {
+                const res = await fetch(`${USER_API}/history/${id}?deviceId=${getDeviceId()}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) { showToast('已删除'); loadHistories(); }
+                else showToast('删除失败：' + data.error);
+            } catch (e) { showToast('删除失败'); }
+        }
+
+        async function clearAllHistory() {
+            if (!confirm('确定清空全部问答历史吗？此操作不可恢复。')) return;
+            try {
+                const res = await fetch(`${USER_API}/history?deviceId=${getDeviceId()}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) { showToast('已清空'); loadHistories(); }
+                else showToast('清空失败：' + data.error);
+            } catch (e) { showToast('清空失败'); }
+        }
+
+        function clearHistFilter() {
+            document.getElementById('hist-game-filter').value = '';
+            loadHistories();
+        }
+
+        // ==================== 通用工具 ====================
+        function renderFavoriteContent(item) {
+            if (!item.content) return '';
+            let data;
+            try { data = JSON.parse(item.content); } catch (e) { return escapeHtml(item.content); }
+
+            switch (item.type) {
+                case 'build':
+                    return renderBuildContent(data);
+                case 'team':
+                    return renderTeamContent(data);
+                case 'equipment':
+                    return renderEquipmentContent(data);
+                case 'compare':
+                    return renderCompareContent(data);
+                case 'answer':
+                default:
+                    return escapeHtml(item.content);
+            }
+        }
+
+        function renderBuildContent(data) {
+            let html = '<table style="width:100%;border-collapse:collapse;font-size:13px;">';
+            if (data.name) html += `<tr><td style="padding:6px;border:1px solid #ddd;background:#f0f0f0;font-weight:bold;">名称</td><td style="padding:6px;border:1px solid #ddd;">${escapeHtml(data.name)}</td></tr>`;
+            if (data.scene) html += `<tr><td style="padding:6px;border:1px solid #ddd;background:#f0f0f0;font-weight:bold;">场景</td><td style="padding:6px;border:1px solid #ddd;">${escapeHtml(data.scene)}</td></tr>`;
+            if (data.coreMartialArt) html += `<tr><td style="padding:6px;border:1px solid #ddd;background:#f0f0f0;font-weight:bold;">核心武学</td><td style="padding:6px;border:1px solid #ddd;">${escapeHtml(data.coreMartialArt.name)}</td></tr>`;
+            if (data.heartMethods && data.heartMethods.length) html += `<tr><td style="padding:6px;border:1px solid #ddd;background:#f0f0f0;font-weight:bold;">心法</td><td style="padding:6px;border:1px solid #ddd;">${data.heartMethods.map(h => escapeHtml(h.name)).join('、')}</td></tr>`;
+            if (data.statPriority && data.statPriority.length) html += `<tr><td style="padding:6px;border:1px solid #ddd;background:#f0f0f0;font-weight:bold;">属性优先级</td><td style="padding:6px;border:1px solid #ddd;">${data.statPriority.map(s => escapeHtml(s)).join(' > ')}</td></tr>`;
+            html += '</table>';
+            return html;
+        }
+
+        function renderTeamContent(data) {
+            let html = '';
+            if (data.name) html += `<div style="margin-bottom:8px;font-weight:bold;">${escapeHtml(data.name)}</div>`;
+            if (data.members && data.members.length) {
+                html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
+                for (const m of data.members) {
+                    html += `<div style="background:#e3f2fd;color:#1565C0;padding:6px 12px;border-radius:16px;font-size:13px;">${escapeHtml(typeof m === 'string' ? m : (m.name || JSON.stringify(m)))}</div>`;
+                }
+                html += '</div>';
+            }
+            if (data.strategy) html += `<div style="margin-top:8px;color:#555;">${escapeHtml(data.strategy)}</div>`;
+            return html || escapeHtml(data);
+        }
+
+        function renderEquipmentContent(data) {
+            let html = '<table style="width:100%;border-collapse:collapse;font-size:13px;">';
+            if (data.recommendations && data.recommendations.length) {
+                html += '<tr><th style="padding:6px;border:1px solid #ddd;background:#f0f0f0;">位置</th><th style="padding:6px;border:1px solid #ddd;background:#f0f0f0;">推荐</th></tr>';
+                for (const rec of data.recommendations) {
+                    html += `<tr><td style="padding:6px;border:1px solid #ddd;">${escapeHtml(rec.slot || '')}</td><td style="padding:6px;border:1px solid #ddd;">${escapeHtml(rec.name || '')}</td></tr>`;
+                }
+            } else if (data.equipments && data.equipments.length) {
+                html += '<tr><th style="padding:6px;border:1px solid #ddd;background:#f0f0f0;">位置</th><th style="padding:6px;border:1px solid #ddd;background:#f0f0f0;">装备</th></tr>';
+                for (const e of data.equipments) {
+                    html += `<tr><td style="padding:6px;border:1px solid #ddd;">${escapeHtml(e.slot || '')}</td><td style="padding:6px;border:1px solid #ddd;">${escapeHtml(e.name || '')}</td></tr>`;
+                }
+            }
+            html += '</table>';
+            return html;
+        }
+
+        function renderCompareContent(data) {
+            let html = '';
+            if (data.leftName && data.rightName) {
+                html += `<div style="font-weight:bold;margin-bottom:8px;">${escapeHtml(data.leftName)} vs ${escapeHtml(data.rightName)}</div>`;
+            }
+            if (data.advantages && data.advantages.length) {
+                html += '<ul style="padding-left:18px;margin:0;">';
+                for (const adv of data.advantages) html += `<li>${escapeHtml(adv)}</li>`;
+                html += '</ul>';
+            }
+            return html || escapeHtml(JSON.stringify(data));
+        }
+
+        async function exportData(format) {
+            try {
+                const res = await fetch(`${USER_API}/export?deviceId=${getDeviceId()}&format=${format}`);
+                if (!res.ok) { showToast('导出失败'); return; }
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const header = res.headers.get('content-disposition');
+                const match = header && header.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+                a.download = match ? match[1].replace(/['"]/g, '') : `export.${format === 'markdown' ? 'md' : 'json'}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('导出成功');
+            } catch (e) { showToast('导出失败'); }
+        }
+
+        function gameLabel(code) {
+            return { 'yanyun': '燕云十六声', 'azur-lane': '碧蓝航线', 'wuthering': '鸣潮', 'game': '通用助手' }[code] || code || '未知';
+        }
+
+        function typeLabel(type) {
+            return { 'build': 'Build', 'team': '配队', 'equipment': '装备', 'answer': '问答', 'compare': '对比' }[type] || type || '其他';
+        }
+
+        function formatTime(ts) {
+            if (!ts) return '';
+            const d = new Date(ts);
+            return d.toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => showToast('已复制到剪贴板'));
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2000);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function escapeJs(text) {
+            if (!text) return '';
+            return String(text).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n').replace(/\r/g, '\\r');
+        }
+
+        // 初始加载
+        (function initFromUrl() {
+            const params = new URLSearchParams(location.search);
+            if (params.get('tab') === 'history') {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+                const histBtn = document.querySelectorAll('.tab-btn')[1];
+                if (histBtn) histBtn.classList.add('active');
+                document.getElementById('panel-history').classList.add('active');
+                loadHistories();
+            } else {
+                loadFavorites();
+            }
+        })();
+    </script>
+</body>
+</html>

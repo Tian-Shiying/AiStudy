@@ -8,10 +8,13 @@ import reactor.core.publisher.Flux;
 
 import lombok.RequiredArgsConstructor;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static java.time.format.DateTimeFormatter.ofPattern;
@@ -29,19 +32,24 @@ public class AzurLaneAssistantController {
 
     private final AzurLaneAssistantService azurLaneAssistantService;
 
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
     /**
      * 攻略问答 - 同步调用
      *
      * @param question 玩家问题
+     * @param history  JSON 格式的历史对话，如 [{"role":"user","content":"..."}, {"role":"assistant","content":"..."}]
      * @return 包含攻略的响应
      */
     @GetMapping("/guide")
     public Map<String, Object> askGuide(
-            @RequestParam(value = "question", defaultValue = "当前有什么活动？") String question) {
+            @RequestParam(value = "question", defaultValue = "当前有什么活动？") String question,
+            @RequestParam(value = "history", required = false) String history) {
 
         Map<String, Object> result = new HashMap<>();
         try {
-            String response = azurLaneAssistantService.askGuide(question);
+            List<Map<String, String>> historyList = parseHistory(history);
+            String response = azurLaneAssistantService.askGuide(question, historyList);
 
             result.put("success", true);
             result.put("data", Map.of(
@@ -65,14 +73,32 @@ public class AzurLaneAssistantController {
      * 攻略问答 - 流式响应
      *
      * @param question 玩家问题
+     * @param history  JSON 格式的历史对话
      * @return 流式响应
      */
     @GetMapping("/guide/stream")
     public Flux<ChatResponse> askGuideStream(
-            @RequestParam(value = "question", defaultValue = "当前有什么活动？") String question) {
+            @RequestParam(value = "question", defaultValue = "当前有什么活动？") String question,
+            @RequestParam(value = "history", required = false) String history) {
 
-        return azurLaneAssistantService.askGuideStream(question)
+        List<Map<String, String>> historyList = parseHistory(history);
+        return azurLaneAssistantService.askGuideStream(question, historyList)
                 .onErrorResume(e -> Flux.empty());
+    }
+
+    /**
+     * 解析前端传入的历史对话 JSON 字符串
+     */
+    @SuppressWarnings("unchecked")
+    private List<Map<String, String>> parseHistory(String history) {
+        if (history == null || history.isBlank()) {
+            return List.of();
+        }
+        try {
+            return objectMapper.readValue(history, List.class);
+        } catch (Exception e) {
+            return List.of();
+        }
     }
 
     /**

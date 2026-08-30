@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import com.example.demo.model.common.AssistantChatMessage;
+import com.example.demo.service.common.AssistantPromptBuilder;
 import com.example.demo.service.game.GameAssistantService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -8,6 +10,7 @@ import reactor.core.publisher.Flux;
 
 import java.time.Instant;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -33,11 +36,13 @@ public class GameAssistantController {
     @GetMapping("/guide")
     public Map<String, Object> askGuide(
             @RequestParam(value = "game", required = false, defaultValue = "") String game,
-            @RequestParam(value = "question", defaultValue = "怎么玩好这款游戏？") String question) {
+            @RequestParam(value = "question", defaultValue = "怎么玩好这款游戏？") String question,
+            @RequestParam(value = "history", required = false) String historyJson) {
         
         Map<String, Object> result = new HashMap<>();
         try {
-            String response = gameAssistantService.askGameGuide(game, question);
+            List<AssistantChatMessage> history = AssistantPromptBuilder.parseHistory(historyJson);
+            String response = gameAssistantService.askGameGuide(game, question, history);
             
             result.put("success", true);
             result.put("data", Map.of(
@@ -67,9 +72,11 @@ public class GameAssistantController {
     @GetMapping("/guide/stream")
     public Flux<ChatResponse> askGuideStream(
             @RequestParam(value = "game", required = false, defaultValue = "") String game,
-            @RequestParam(value = "question", defaultValue = "怎么玩好这款游戏？") String question) {
+            @RequestParam(value = "question", defaultValue = "怎么玩好这款游戏？") String question,
+            @RequestParam(value = "history", required = false) String historyJson) {
         
-        return gameAssistantService.askGameGuideStream(game, question);
+        List<AssistantChatMessage> history = AssistantPromptBuilder.parseHistory(historyJson);
+        return gameAssistantService.askGameGuideStream(game, question, history);
     }
     
     /**

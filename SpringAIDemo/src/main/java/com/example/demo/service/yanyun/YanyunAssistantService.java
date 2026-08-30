@@ -1,6 +1,8 @@
 package com.example.demo.service.yanyun;
 
 import com.example.demo.config.YanyunAssistantConfig;
+import com.example.demo.model.common.AssistantChatMessage;
+import com.example.demo.service.common.AssistantPromptBuilder;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.messages.UserMessage;
@@ -10,9 +12,12 @@ import org.springframework.ai.deepseek.DeepSeekChatModel;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
+import java.util.Collections;
+import java.util.List;
+
 /**
  * 燕云十六声 AI 攻略助手服务
- * 组合 RAG 检索与 DeepSeek AI 模型提供问答能力
+ * 组合 RAG 检索、多轮对话历史与 DeepSeek AI 模型提供问答能力
  */
 @Slf4j
 @Service
@@ -23,11 +28,18 @@ public class YanyunAssistantService {
     private final YanyunRagService ragService;
 
     /**
-     * 同步问答
+     * 同步问答（无历史，兼容旧调用）
      */
     public String askGuide(String question) {
+        return askGuide(question, Collections.emptyList());
+    }
+
+    /**
+     * 同步问答（支持多轮历史）
+     */
+    public String askGuide(String question, List<AssistantChatMessage> history) {
         log.info("[AI-Call] 准备调用 DeepSeek 模型, 问题: {}", question);
-        String promptText = buildPrompt(question);
+        String promptText = buildPrompt(question, history);
         long startTime = System.currentTimeMillis();
         try {
             String response = chatModel.call(promptText);
@@ -43,11 +55,18 @@ public class YanyunAssistantService {
     }
 
     /**
-     * 流式问答
+     * 流式问答（无历史，兼容旧调用）
      */
     public Flux<ChatResponse> askGuideStream(String question) {
+        return askGuideStream(question, Collections.emptyList());
+    }
+
+    /**
+     * 流式问答（支持多轮历史）
+     */
+    public Flux<ChatResponse> askGuideStream(String question, List<AssistantChatMessage> history) {
         log.info("[AI-Call] 准备调用 DeepSeek 流式模型, 问题: {}", question);
-        String promptText = buildPrompt(question);
+        String promptText = buildPrompt(question, history);
         Prompt prompt = new Prompt(new UserMessage(promptText));
         return chatModel.stream(prompt)
                 .doOnNext(response -> log.debug("[AI-Call] 接收到流式响应片段"))
@@ -60,14 +79,15 @@ public class YanyunAssistantService {
     /**
      * 构建 Prompt
      */
-    private String buildPrompt(String question) {
+    private String buildPrompt(String question, List<AssistantChatMessage> history) {
         String safeQuestion = (question != null && !question.isBlank()) ? question : "请介绍燕云十六声";
         String context = ragService.retrieveContext(safeQuestion);
+        String historyContext = AssistantPromptBuilder.buildHistoryContext(history);
 
         if (context != null && !context.isBlank()) {
-            return String.format(YanyunAssistantConfig.RAG_GUIDE_TEMPLATE, context, safeQuestion);
+            return String.format(YanyunAssistantConfig.RAG_GUIDE_TEMPLATE, context, historyContext, safeQuestion);
         } else {
-            return String.format(YanyunAssistantConfig.DIRECT_GUIDE_TEMPLATE, safeQuestion);
+            return String.format(YanyunAssistantConfig.DIRECT_GUIDE_TEMPLATE, historyContext, safeQuestion);
         }
     }
 

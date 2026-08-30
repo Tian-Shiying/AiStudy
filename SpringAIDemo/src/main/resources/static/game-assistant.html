@@ -295,7 +295,9 @@
                     <option value="">切换游戏</option>
                     <option value="yanyun-assistant.html">燕云十六声</option>
                     <option value="azur-lane-assistant.html">碧蓝航线</option>
+                    <option value="wuthering-assistant.html">鸣潮</option>
                     <option value="game-assistant.html" selected>通用助手</option>
+                    <option value="user-center.html">👤 用户中心</option>
                 </select>
             </div>
         </nav>
@@ -316,11 +318,20 @@
 
         <!-- 攻略问答 -->
         <div id="guide" class="tab-content active">
-            <h2 style="margin-bottom: 20px; color: #667eea;">游戏攻略问答</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                <h2 style="margin:0; color: #667eea;">游戏攻略问答</h2>
+                <a href="user-center.html?tab=history" style="font-size:13px;color:#667eea;text-decoration:none;background:#ede9fe;padding:6px 12px;border-radius:6px;">💬 问答历史</a>
+            </div>
             <form onsubmit="submitGuide(event)">
                 <div class="form-group">
-                    <label>游戏名称</label>
-                    <input type="text" id="guide-game" placeholder="例如：原神、魔兽世界、最终幻想14" required>
+                    <label>选择游戏</label>
+                    <select id="guide-game" onchange="updateRagStatus()" style="width:100%;padding:12px;border:2px solid #ddd;border-radius:8px;font-size:15px;font-family:inherit;">
+                        <option value="">通用 RPG（纯 AI 模式）</option>
+                        <option value="原神">原神（知识库增强）</option>
+                        <option value="崩坏：星穹铁道">崩坏：星穹铁道（知识库增强）</option>
+                        <option value="燕云十六声">燕云十六声（知识库增强）</option>
+                    </select>
+                    <div id="rag-status" style="margin-top:8px;font-size:0.85em;color:#2e7d32;display:none;"></div>
                 </div>
                 <div class="form-group">
                     <label>你的问题</label>
@@ -454,7 +465,10 @@
 
         <!-- NPC对话生成 -->
         <div id="dialogue" class="tab-content">
-            <h2 style="margin-bottom: 20px; color: #667eea;">NPC对话生成器</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                <h2 style="margin:0; color: #667eea;">NPC对话生成器</h2>
+                <a href="user-center.html?tab=history" style="font-size:13px;color:#667eea;text-decoration:none;background:#ede9fe;padding:6px 12px;border-radius:6px;">💬 问答历史</a>
+            </div>
             <form onsubmit="submitDialogue(event)">
                 <div class="form-group">
                     <label>场景类型</label>
@@ -515,6 +529,40 @@
     <script>
         const API_BASE = 'http://localhost:8090/game-assistant';
 
+        function getDeviceId() {
+            let id = localStorage.getItem('game_assistant_device_id');
+            if (!id) {
+                id = 'dev_' + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+                localStorage.setItem('game_assistant_device_id', id);
+            }
+            return id;
+        }
+
+        async function saveFavorite(type, title, content, sourceGame, relatedName) {
+            const item = { deviceId: getDeviceId(), type, title, content, sourceGame, relatedName: relatedName || '', createTime: Date.now() };
+            try {
+                await fetch('/user/favorites', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });
+                alert('已收藏到用户中心');
+            } catch (e) { console.warn('收藏失败', e); }
+        }
+
+        async function saveChatHistory(game, question, answer) {
+            const item = { deviceId: getDeviceId(), game, question, answer, timestamp: Date.now() };
+            try { await fetch('/user/history', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) }); }
+            catch (e) { console.warn('保存问答历史失败', e); }
+        }
+
+        function escapeJs(str) {
+            if (!str) return '';
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n').replace(/\r/g, '\\r');
+        }
+
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
         function switchTab(tabName) {
             // 隐藏所有内容
             document.querySelectorAll('.tab-content').forEach(content => {
@@ -533,6 +581,18 @@
             event.target.classList.add('active');
         }
 
+        function updateRagStatus() {
+            const game = document.getElementById('guide-game').value;
+            const statusEl = document.getElementById('rag-status');
+            const kbGames = ['原神', '崩坏：星穹铁道', '燕云十六声'];
+            if (kbGames.includes(game)) {
+                statusEl.style.display = 'block';
+                statusEl.innerHTML = '✅ 该游戏已加载本地知识库，回答将基于 <strong>RAG 检索 + AI 生成</strong>，事实性内容更准确';
+            } else {
+                statusEl.style.display = 'none';
+            }
+        }
+
         async function submitGuide(e) {
             e.preventDefault();
             const game = document.getElementById('guide-game').value;
@@ -545,7 +605,10 @@
                 const data = await response.json();
                 
                 if (data.success) {
-                    showResult('guide-result', '攻略答案', data.data.content);
+                    const kbGames = ['原神', '崩坏：星穹铁道', '燕云十六声'];
+                    const ragBadge = kbGames.includes(game) ? '<span style="display:inline-block;padding:3px 10px;background:#e8f5e9;color:#2e7d32;border-radius:10px;font-size:0.8em;margin-bottom:10px;">🧠 RAG 知识库增强</span>' : '';
+                    showResult('guide-result', '攻略答案', ragBadge + data.data.content, 'answer', game || '通用RPG', question);
+                    saveChatHistory(game || '通用助手', question, data.data.content);
                 } else {
                     showError('guide-result', data.error);
                 }
@@ -700,11 +763,13 @@
             container.classList.add('show');
         }
 
-        function showResult(containerId, title, content) {
+        function showResult(containerId, title, content, favType, favGame, favQuestion) {
             const container = document.getElementById(containerId);
+            const favHtml = favType ? `<div style="margin-top:12px;text-align:right;"><button type="button" onclick="saveFavorite('${favType}','${escapeJs('通用助手：' + (favQuestion || title))}','${escapeJs(stripHtml(content))}','game','${escapeJs(favGame || '')}')" style="padding:6px 14px;background:#fff8e1;color:#e65100;border:none;border-radius:6px;cursor:pointer;font-size:13px;">⭐ 收藏结果</button></div>` : '';
             container.innerHTML = `
                 <div class="result-title">${title}</div>
                 <div class="result-content">${content}</div>
+                ${favHtml}
             `;
             container.classList.add('show');
         }

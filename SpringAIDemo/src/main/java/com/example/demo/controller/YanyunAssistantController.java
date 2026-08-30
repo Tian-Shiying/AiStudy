@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import com.example.demo.model.common.AssistantChatMessage;
+import com.example.demo.service.common.AssistantPromptBuilder;
 import com.example.demo.service.yanyun.YanyunAssistantService;
 import com.example.demo.service.yanyun.YanyunDatabaseService;
 import com.example.demo.service.yanyun.YanyunKnowledgeBaseService;
@@ -10,11 +12,12 @@ import reactor.core.publisher.Flux;
 
 import java.time.Instant;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
  * 燕云十六声攻略助手控制器
- * 提供 AI 问答和知识库状态查询
+ * 提供 AI 问答（支持多轮对话历史）和知识库状态查询
  */
 @RestController
 @RequestMapping("/yanyun")
@@ -28,13 +31,14 @@ public class YanyunAssistantController {
     // ========== AI 问答 ==========
 
     /**
-     * 攻略问答 - 同步调用
+     * 攻略问答 - 同步调用（POST，支持历史）
      */
     @PostMapping("/guide")
     public Map<String, Object> askGuide(@RequestBody Map<String, String> request) {
         String question = request.getOrDefault("question", "请介绍燕云十六声");
+        List<AssistantChatMessage> history = AssistantPromptBuilder.parseHistory(request.get("history"));
         try {
-            String response = assistantService.askGuide(question);
+            String response = assistantService.askGuide(question, history);
             return success(Map.of(
                     "content", response,
                     "gameName", "燕云十六声",
@@ -47,13 +51,15 @@ public class YanyunAssistantController {
     }
 
     /**
-     * 攻略问答 - GET 方式（简化测试）
+     * 攻略问答 - GET 方式（简化测试，支持历史）
      */
     @GetMapping("/guide")
     public Map<String, Object> askGuideGet(
-            @RequestParam(value = "question", defaultValue = "请介绍燕云十六声") String question) {
+            @RequestParam(value = "question", defaultValue = "请介绍燕云十六声") String question,
+            @RequestParam(value = "history", required = false) String historyJson) {
         try {
-            String response = assistantService.askGuide(question);
+            List<AssistantChatMessage> history = AssistantPromptBuilder.parseHistory(historyJson);
+            String response = assistantService.askGuide(question, history);
             return success(Map.of(
                     "content", response,
                     "gameName", "燕云十六声",
@@ -66,12 +72,14 @@ public class YanyunAssistantController {
     }
 
     /**
-     * 攻略问答 - 流式响应 (SSE)
+     * 攻略问答 - 流式响应 (SSE，支持历史)
      */
     @GetMapping("/guide/stream")
     public Flux<ChatResponse> askGuideStream(
-            @RequestParam(value = "question", defaultValue = "请介绍燕云十六声") String question) {
-        return assistantService.askGuideStream(question)
+            @RequestParam(value = "question", defaultValue = "请介绍燕云十六声") String question,
+            @RequestParam(value = "history", required = false) String historyJson) {
+        List<AssistantChatMessage> history = AssistantPromptBuilder.parseHistory(historyJson);
+        return assistantService.askGuideStream(question, history)
                 .onErrorResume(e -> Flux.empty());
     }
 

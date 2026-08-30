@@ -110,6 +110,7 @@
 
         .game-card.yanyun::before { background: linear-gradient(90deg, #c9a227, #ffd700); }
         .game-card.azur::before { background: linear-gradient(90deg, #4FC3F7, #29B6F6); }
+        .game-card.wuthering::before { background: linear-gradient(90deg, #9C27B0, #673AB7); }
         .game-card.generic::before { background: linear-gradient(90deg, #a855f7, #667eea); }
 
         .game-icon {
@@ -124,6 +125,7 @@
 
         .game-card.yanyun h2 { color: #ffd700; }
         .game-card.azur h2 { color: #4FC3F7; }
+        .game-card.wuthering h2 { color: #ce93d8; }
         .game-card.generic h2 { color: #c084fc; }
 
         .game-desc {
@@ -170,8 +172,20 @@
             color: #0d1b2a;
         }
 
+        .game-card.wuthering .enter-btn {
+            background: linear-gradient(135deg, #9C27B0, #673AB7);
+            color: white;
+        }
+
         .game-card.generic .enter-btn {
             background: linear-gradient(135deg, #a855f7, #7c3aed);
+            color: white;
+        }
+
+        .game-card.user-center::before { background: linear-gradient(90deg, #64c8ff, #a855f7); }
+        .game-card.user-center h2 { color: #64c8ff; }
+        .game-card.user-center .enter-btn {
+            background: linear-gradient(135deg, #64c8ff, #a855f7);
             color: white;
         }
 
@@ -206,7 +220,7 @@
 
         <div class="stats-bar">
             <div class="stat-item">
-                <div class="stat-value">3</div>
+                <div class="stat-value">4</div>
                 <div class="stat-label">支持游戏</div>
             </div>
             <div class="stat-item">
@@ -214,13 +228,17 @@
                 <div class="stat-label">数据条目</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value">AI</div>
-                <div class="stat-label">智能问答</div>
+                <div class="stat-value">3+</div>
+                <div class="stat-label">知识库游戏</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value">RAG</div>
-                <div class="stat-label">知识增强</div>
+                <div class="stat-value">AI+RAG</div>
+                <div class="stat-label">混合问答</div>
             </div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:30px;">
+            <a href="user-center.html" class="enter-btn" style="background: linear-gradient(135deg, #64c8ff, #a855f7); color: white; font-size: 1.1em; padding: 14px 32px;">👤 用户中心 · 我的收藏与历史</a>
         </div>
 
         <div class="games-grid">
@@ -248,15 +266,32 @@
                 <div class="game-icon">🚢</div>
                 <h2>碧蓝航线</h2>
                 <p class="game-desc">
-                    舰船攻略与 WIKI 信息助手。支持 BWIKI 动态信息抓取、AI 攻略问答、舰船数据库查询，实时获取最新活动与更新动态。
+                    舰船攻略与 WIKI 信息助手。支持 BWIKI 动态信息抓取、AI 攻略问答、舰船/装备数据库查询、舰船对比器、舰队编成推荐、装备推荐系统。
                 </p>
                 <div class="feature-tags">
                     <span class="feature-tag">BWIKI 同步</span>
                     <span class="feature-tag">舰船数据</span>
+                    <span class="feature-tag">装备推荐</span>
+                    <span class="feature-tag">舰队编成</span>
                     <span class="feature-tag">AI 问答</span>
-                    <span class="feature-tag">活动追踪</span>
                 </div>
                 <a href="azur-lane-assistant.html" class="enter-btn">进入助手 →</a>
+            </div>
+
+            <!-- 鸣潮 -->
+            <div class="game-card wuthering" onclick="location.href='wuthering-assistant.html'">
+                <div class="game-icon">🌊</div>
+                <h2>鸣潮</h2>
+                <p class="game-desc">
+                    开放世界动作游戏攻略助手。支持角色图鉴查询、3人配队推荐、声骸套装搭配、武器选择推荐、AI智能攻略问答。
+                </p>
+                <div class="feature-tags">
+                    <span class="feature-tag">角色数据</span>
+                    <span class="feature-tag">3人配队</span>
+                    <span class="feature-tag">声骸推荐</span>
+                    <span class="feature-tag">AI 问答</span>
+                </div>
+                <a href="wuthering-assistant.html" class="enter-btn">进入助手 →</a>
             </div>
 
             <!-- 通用游戏助手 -->
@@ -264,15 +299,33 @@
                 <div class="game-icon">🎲</div>
                 <h2>通用游戏助手</h2>
                 <p class="game-desc">
-                    支持任意 RPG 游戏的通用攻略助手。提供攻略问答、装备推荐、角色 Build 构建、副本攻略、新手引导和 NPC 对话生成等六大功能模块。
+                    支持任意 RPG 游戏的通用攻略助手，现已接入多游戏本地知识库。攻略问答支持 RAG 检索增强（原神、星穹铁道等），装备推荐、Build 构建、副本攻略、新手引导和 NPC 对话生成等六大功能模块全覆盖。
                 </p>
                 <div class="feature-tags">
-                    <span class="feature-tag">全游戏通用</span>
+                    <span class="feature-tag">RAG 增强</span>
+                    <span class="feature-tag">多游戏知识库</span>
                     <span class="feature-tag">装备推荐</span>
                     <span class="feature-tag">Build 构建</span>
                     <span class="feature-tag">NPC 对话</span>
                 </div>
                 <a href="game-assistant.html" class="enter-btn">进入助手 →</a>
+            </div>
+
+            <!-- 用户中心 -->
+            <div class="game-card user-center" onclick="location.href='user-center.html'">
+                <div class="game-icon">👤</div>
+                <h2>用户中心</h2>
+                <p class="game-desc">
+                    跨助手收藏夹与问答历史管理中心。在各助手页面收藏的 Build、配队、装备、对比结果和 AI 问答记录都会汇总到这里，随时查看、复制或删除。
+                </p>
+                <div class="feature-tags">
+                    <span class="feature-tag">⭐ 我的收藏</span>
+                    <span class="feature-tag">💬 问答历史</span>
+                    <span class="feature-tag">跨助手同步</span>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="user-center.html" class="enter-btn" style="background: linear-gradient(135deg, #64c8ff, #a855f7); color: white;">进入用户中心 →</a>
+                </div>
             </div>
         </div>
 
@@ -280,5 +333,37 @@
             <p>基于 Spring AI + DeepSeek 构建 | 数据仅供学习和参考</p>
         </footer>
     </div>
+
+    <script>
+        function getDeviceId() {
+            let id = localStorage.getItem('game_assistant_device_id');
+            if (!id) {
+                id = 'dev_' + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+                localStorage.setItem('game_assistant_device_id', id);
+            }
+            return id;
+        }
+
+        async function loadUserStats() {
+            try {
+                const res = await fetch('/user/stats?deviceId=' + encodeURIComponent(getDeviceId()));
+                const data = await res.json();
+                if (data.success) {
+                    const bar = document.querySelector('.stats-bar');
+                    bar.innerHTML += `
+                        <div class="stat-item">
+                            <div class="stat-value" id="fav-count">${data.data.favoriteCount}</div>
+                            <div class="stat-label">我的收藏</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="hist-count">${data.data.historyCount}</div>
+                            <div class="stat-label">问答历史</div>
+                        </div>
+                    `;
+                }
+            } catch (e) { console.warn('加载用户统计失败', e); }
+        }
+        loadUserStats();
+    </script>
 </body>
 </html>

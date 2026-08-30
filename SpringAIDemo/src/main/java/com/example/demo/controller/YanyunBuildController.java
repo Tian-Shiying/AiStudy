@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import com.example.demo.model.yanyun.BuildRecommendation;
+import com.example.demo.model.yanyun.YanyunBuildRequest;
 import com.example.demo.service.yanyun.YanyunBuildService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -29,14 +30,21 @@ public class YanyunBuildController {
             @RequestParam(value = "faction", required = false) String faction,
             @RequestParam(value = "scene", required = false, defaultValue = "通用") String scene) {
 
-        return buildService.recommend(weaponType, faction, scene)
-                .map(data -> success(Map.of(
-                        "recommendation", data,
-                        "weaponType", weaponType != null ? weaponType : "不限",
-                        "faction", faction != null ? faction : "不限",
-                        "scene", scene
-                )))
-                .orElseGet(() -> error("未找到匹配的 Build 搭配，请尝试其他条件"));
+        YanyunBuildRequest request = YanyunBuildRequest.builder()
+                .weaponType(weaponType)
+                .faction(faction)
+                .scene(scene)
+                .build();
+        BuildRecommendation data = buildService.recommend(request);
+        if (data == null) {
+            return error("未找到匹配的 Build 搭配，请尝试其他条件");
+        }
+        return success(Map.of(
+                "recommendation", data,
+                "weaponType", weaponType != null ? weaponType : "不限",
+                "faction", faction != null ? faction : "不限",
+                "scene", scene
+        ));
     }
 
     /**
